@@ -1,0 +1,32 @@
+{
+  "id": "riverisbuilding/bokeh-drift",
+  "category": "effects",
+  "pack": "riverisbuilding/effects",
+  "itemId": "effect/bokeh-drift",
+  "name": {
+    "en": "Bokeh Drift",
+    "es": "Bokeh flotante",
+    "ja": "漂うボケ",
+    "ko": "보케 드리프트",
+    "zh-CN": "光斑漂浮"
+  },
+  "about": "Soft out-of-focus discs of warm and cool light drift slowly and breathe across the frame. For dreamy, romantic, night-city and festive shots.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "bokeh",
+    "lights",
+    "dreamy",
+    "romantic",
+    "soft",
+    "loop",
+    "overlay"
+  ],
+  "durationMs": 6000,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

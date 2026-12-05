@@ -1,0 +1,27 @@
+{
+  "id": "riverisbuilding/arrow-down",
+  "category": "stickers",
+  "pack": "riverisbuilding/stickers",
+  "itemId": "sticker/arrow-down",
+  "name": {
+    "en": "Arrow Down",
+    "es": "Flecha abajo",
+    "ja": "下向き矢印",
+    "ko": "아래 화살표",
+    "zh-CN": "向下箭头"
+  },
+  "about": "A bold yellow arrow pointing down. For links, buttons and what comes next.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "arrow",
+    "down",
+    "handdrawn"
+  ],
+  "durationMs": 3000,
+  "files": [
+    "files/sticker.html",
+    "files/sticker.png",
+    "saved.json"
+  ]
+}

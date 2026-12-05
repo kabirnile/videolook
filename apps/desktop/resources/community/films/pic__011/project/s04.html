@@ -1,0 +1,221 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<link rel="stylesheet" href="lib/base.css">
+<style>
+  body { background:#F2EDE3; }
+  .k { font-size:var(--t-kicker); letter-spacing:.14em; color:var(--sub); font-weight:500; line-height:1; }
+  .rule { position:absolute; background:var(--hair); height:1px; }
+  .big { font-family:"Geist"; font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
+  .lab { font-family:"Noto Serif SC"; font-weight:600; }
+  .bar { position:absolute; height:46px; border-radius:1px; }
+  .barlab { position:absolute; font-family:"Noto Serif SC"; font-weight:600; font-size:var(--t-body); }
+  .barval { position:absolute; font-family:"Geist"; font-variant-numeric:tabular-nums; font-size:var(--t-body); color:var(--ink); }
+  .cap { font-size:var(--t-label); color:var(--sub); letter-spacing:.03em; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="paper"></div>
+  <div class="grain"></div>
+  <canvas id="grid" width="780" height="780" style="position:absolute; left:130px; top:158px; width:780px; height:780px"></canvas>
+
+  <div class="rule" style="left:120px; top:104px; width:1680px"></div>
+  <div class="k" style="position:absolute; left:120px; top:70px">实验 01 · 一万次</div>
+  <div class="k" style="position:absolute; right:120px; top:70px; text-align:right">每次只记一件事：谁先动</div>
+
+  <div id="cntbox" style="position:absolute; left:1080px; top:150px; width:660px">
+    <div class="big" id="count" style="font-size:var(--t-stat); line-height:1; color:var(--ink)">0</div>
+    <div class="cap" style="margin-top:20px; color:var(--ink-2)">次模拟，三条队伍下一次推进的先后</div>
+  </div>
+
+  <div id="labrow" style="position:absolute; left:1080px; top:396px; width:660px; display:flex; justify-content:space-between; opacity:0">
+    <div class="cap" style="color:var(--blue); letter-spacing:.04em">A 最先 · 33.1%</div>
+    <div class="cap" style="color:var(--orange); letter-spacing:.04em">B 或 C · 66.9%</div>
+  </div>
+
+  <svg width="1920" height="1080" style="position:absolute; inset:0; pointer-events:none">
+    <g id="bracket"></g>
+  </svg>
+
+  <div id="bars" style="position:absolute; inset:0"></div>
+
+  <div id="res" style="position:absolute; left:1080px; top:648px; width:580px; opacity:0">
+    <div class="big" id="bigpct" style="font-size:var(--t-hero); line-height:1; color:var(--ink)">0%</div>
+    <div class="cap" id="bigcap" style="margin-top:22px; font-size:var(--t-body); color:var(--ink-2)">B 或 C，至少有一条先动</div>
+  </div>
+</div>
+<script type="module">
+import { fontsReady, S, clamp01, easeOut, lerp, io, rise, yIn, breath } from "./lib/util.js";
+
+const cv = document.getElementById("grid");
+const ctx = cv.getContext("2d");
+const D = 780, N = 100, PITCH = D / N, R = 2.35;
+
+// winner per trial, from the simulation (fixed seed 20261128)
+const counts = [3311, 3311, 3378];
+const N_TRIALS = 10000;
+const seq = new Array(N_TRIALS);
+{
+  let a = 0, b = 0, c = 0;
+  for (let i = 0; i < N_TRIALS; i++) {
+    if (b < counts[1]) { seq[i] = 1; b++; }
+    else if (a < counts[0]) { seq[i] = 0; a++; }
+    else { seq[i] = 2; c++; }
+  }
+  // scatter: a fixed shuffle of the 10,000 cells
+  let sd = 20261128 >>> 0;
+  const rnd = () => { sd = (sd * 1664525 + 1013904223) >>> 0; return sd / 4294967296; };
+  const order = new Array(N_TRIALS);
+  for (let i = 0; i < N_TRIALS; i++) order[i] = i;
+  for (let i = N_TRIALS - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+  }
+  const mixed = new Array(N_TRIALS);
+  for (let i = 0; i < N_TRIALS; i++) mixed[order[i]] = seq[i];
+  for (let i = 0; i < N_TRIALS; i++) seq[i] = mixed[i];
+}
+const COL = ["#2F5F8E", "#CE4E2B", "#4B5057"];
+
+const countEl = document.getElementById("count");
+const barsEl = document.getElementById("bars");
+const res = document.getElementById("res");
+const bigpct = document.getElementById("bigpct");
+const labrow = document.getElementById("labrow");
+
+// build bar elements
+const bars = [];
+["A", "B", "C"].forEach((L, i) => {
+  const b = document.createElement("div");
+  b.className = "bar";
+  b.style.background = COL[i];
+  barsEl.appendChild(b);
+  const lab = document.createElement("div");
+  lab.className = "barlab";
+  lab.textContent = L;
+  lab.style.color = COL[i];
+  barsEl.appendChild(lab);
+  const val = document.createElement("div");
+  val.className = "barval";
+  barsEl.appendChild(val);
+  bars.push({ b, lab, val });
+});
+
+function drawGrid(n, dim) {
+  ctx.clearRect(0, 0, D, D);
+  const paths = [new Path2D(), new Path2D(), new Path2D()];
+  for (let i = 0; i < n; i++) {
+    const cell = i;
+    const cx = (cell % N) * PITCH + PITCH / 2;
+    const cy = Math.floor(cell / N) * PITCH + PITCH / 2;
+    const p = paths[seq[i]];
+    p.moveTo(cx + R, cy);
+    p.arc(cx, cy, R, 0, Math.PI * 2);
+  }
+  for (let k = 0; k < 3; k++) {
+    ctx.fillStyle = COL[k];
+    ctx.globalAlpha = dim[k];
+    ctx.fill(paths[k]);
+  }
+  ctx.globalAlpha = 1;
+}
+
+const PH = {
+  fill0: 0.02, fill1: 1.90,
+  bars0: 0.30, bars1: 1.10,
+  morph0: 5.40, morph1: 6.30,
+  big0: 6.35, big1: 7.55,
+};
+
+function frame(t) {
+  const n = Math.round(N_TRIALS * easeOut(S(t, PH.fill0, PH.fill1)));
+  // dim A after the morph begins
+  const morph = io(S(t, PH.morph0, PH.morph1));
+  const dim = [
+    lerp(0.95, 0.45, morph),
+    lerp(0.95, 0.95, morph),
+    lerp(0.95, 0.95, morph),
+  ];
+  drawGrid(n, dim);
+
+  const cv2 = Math.round(n);
+  countEl.textContent = cv2.toLocaleString("en-US");
+  document.getElementById("cntbox").style.opacity = 1 - morph * 0.68;
+
+  // the plate drifts while the count runs
+  document.querySelector(".paper").style.backgroundPosition =
+    `${(-1.6 - 1.0 * breath(t, 15)).toFixed(2)}% ${(-0.6 * breath(t, 19)).toFixed(2)}%`;
+
+  // bars: three rows -> one stacked row
+  const bu = easeOut(S(t, PH.bars0, PH.bars1));
+  const maxV = counts[2];
+  const rowY = [488, 574, 660];
+  const baseX = 1080;
+  const maxW = 600;
+  const stackY = 470, stackH = 140, segW = 660;
+
+  for (let i = 0; i < 3; i++) {
+    const share = counts[i] / N_TRIALS;
+    const grow = clamp01((bu - i * 0.08) / 0.62);
+    const w0 = maxW * (counts[i] / maxV) * grow;
+    // stacked geometry
+    const sx = baseX + [0, counts[0] / N_TRIALS, (counts[0] + counts[1]) / N_TRIALS][i] * segW;
+    const sw = share * segW;
+    let x = lerp(baseX, sx, morph);
+    let y = lerp(rowY[i], stackY, morph);
+    let w = lerp(w0, sw, morph);
+    let h = lerp(46, stackH, morph);
+    const b = bars[i].b;
+    b.style.left = x + "px";
+    b.style.top = y + "px";
+    b.style.width = Math.max(0, w) + "px";
+    b.style.height = h + "px";
+    b.style.opacity = i === 0 ? (1 - morph * 0.12) : 1;
+
+    const lab = bars[i].lab;
+    lab.style.left = "1012px";
+    lab.style.top = (y + h / 2 - 22) + "px";
+    lab.style.opacity = bu * Math.max(0, 1 - morph * 2.2);
+
+    const val = bars[i].val;
+    val.textContent = (share * 100).toFixed(1) + "%";
+    val.style.left = (x + w + 18) + "px";
+    val.style.top = (y + h / 2 - 19) + "px";
+    val.style.opacity = bu * Math.max(0, 1 - morph * 2.2);
+  }
+
+  // the group's two labels arrive with the stack, the number after it
+  labrow.style.opacity = easeOut(S(t, PH.morph0 + 0.1, PH.morph1 + 0.05));
+
+  const bg = rise(t, PH.big0, 0);
+  res.style.opacity = bg;
+  res.style.transform = yIn(bg, 18);
+  bigpct.textContent = (66.89 * bg).toFixed(1) + "%";
+
+  // bracket over B+C, drawn from the left edge of the group
+  const br = document.getElementById("bracket");
+  br.innerHTML = "";
+  const bu2 = easeOut(S(t, 6.05, 6.55));
+  if (bu2 > 0.02) {
+    const x0 = baseX + (3311 / N_TRIALS) * segW;
+    const x1 = baseX + segW;
+    const y = 442;
+    const xe = lerp(x0, x1, bu2);
+    const ns = "http://www.w3.org/2000/svg";
+    const line = document.createElementNS(ns, "path");
+    line.setAttribute("d", `M${x0} ${y} H${xe} M${x0} ${y} V${y - 9} M${xe} ${y} V${y - 9}`);
+    line.setAttribute("stroke", "#2A2E33");
+    line.setAttribute("stroke-width", 1.6);
+    line.setAttribute("fill", "none");
+    line.setAttribute("opacity", bu2);
+    br.appendChild(line);
+  }
+}
+
+window.film = { frame, duration: 8.9, ready: fontsReady() };
+</script>
+</body>
+</html>

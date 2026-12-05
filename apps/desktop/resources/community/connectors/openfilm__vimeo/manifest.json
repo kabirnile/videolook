@@ -1,0 +1,7 @@
+{
+  "id": "openfilm/vimeo",
+  "category": "connectors",
+  "title": "Vimeo",
+  "description": "Publish with Vimeo: the agent uploads the film, sets its title and description, and reads how it does.",
+  "author": "Deducia Inc."
+}

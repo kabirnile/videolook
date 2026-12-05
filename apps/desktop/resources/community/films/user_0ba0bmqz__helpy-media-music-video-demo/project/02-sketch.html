@@ -1,0 +1,383 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html, body { margin: 0; background: #000; overflow: hidden }</style></head>
+<body>
+<script type="module">
+// 0:16 · World 2, the sketch. On the word "sketch" the night street drains into paper; the spark takes a pencil's body,
+// and the road it draws is the lyric itself. World x = World 1's street x − 415, so the first frame sits on its last one.
+import { L, W, H, clamp, ramp, ease, lerp, hash, sheet, type, script, trace, lens } from "./kit.js";
+
+const START = 15.9, SHIFT = 415, PLATE = 2020, INK = "38,40,52";
+const FONT = px => `italic ${px}px "Libre Baskerville"`;
+const { sin, cos, PI, hypot, floor, ceil, max, min, abs, sqrt } = Math;
+
+// ---- a pencil's marks -------------------------------------------------------------------------------------------------
+/** A line through points, the way a hand draws it: twice, never quite in the same place. */
+const wobbly = (c, pts, n, passes = 2) => {
+  for (let pass = 0; pass < passes; pass++) {
+    c.beginPath();
+    pts.forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](x + (hash(n + i * 3 + pass * 71) - .5) * 3.2, y + (hash(n + i * 5 + pass * 37 + 1) - .5) * 3.2));
+    c.stroke();
+  }
+};
+/** A ruled line that overshoots its ends, as construction lines do. */
+const seg = (c, x1, y1, x2, y2, n, over = 7) => {
+  const d = hypot(x2 - x1, y2 - y1), a = over * (.3 + hash(n)), b = over * (.3 + hash(n + 9)), m = max(1, ceil(d / 110));
+  wobbly(c, [...Array(m + 1)].map((_, i) => { const k = (-a + (d + a + b) * i / m) / d; return [lerp(x1, x2, k), lerp(y1, y2, k)]; }), n);
+};
+const box = (c, x, y, w, h, n) => { seg(c, x, y, x + w, y, n); seg(c, x + w, y, x + w, y + h, n + 1); seg(c, x + w, y + h, x, y + h, n + 2); seg(c, x, y + h, x, y, n + 3); };
+const ring = (c, x, y, rx, ry, n) => wobbly(c, [...Array(25)].map((_, i) => [x + rx * cos(i * .27), y + ry * sin(i * .27)]), n);
+const hatch = (c, x, y, w, h, n, gap = 13) => {
+  for (let u = -h + 4; u < w; u += gap) { const a = max(0, u), b = min(w, u + h); wobbly(c, [[x + a, y + h - (a - u)], [x + b, y + h - (b - u)]], n + u, 1); }
+};
+const arc = (x, y, rx, ry, a0, a1, m = 24) => [...Array(m + 1)].map((_, i) => { const a = lerp(a0, a1, i / m); return [x + rx * cos(a), y + ry * sin(a)]; });
+const bez = (p, m = 24) => [...Array(m + 1)].map((_, i) => { const k = i / m, j = 1 - k; return [0, 1].map(d => j * j * j * p[0][d] + 3 * j * j * k * p[1][d] + 3 * j * k * k * p[2][d] + k * k * k * p[3][d]); });
+/** Strokes with their total length: anything trace() can draw a part of. */
+const measure = strokes => ({ strokes, len: strokes.reduce((s, q) => s + q.slice(1).reduce((a, b, i) => a + hypot(b[0] - q[i][0], b[1] - q[i][1]), 0), 0) });
+
+// Words in the pen's handwriting on a baseline starting at (x, y); each keeps where it starts and when it is written.
+function hand(row, from, to, x, y, size) {
+  return L[row].slice(from, to).map(([text, at], i, all) => {
+    const w = script(text, size), here = x;
+    x += w.width + .378 * size;
+    return { ...w, x: here, y, at, end: at + clamp((all[i + 1]?.[1] ?? at + .4) - at - .02, .1, .42) };
+  });
+}
+
+// ---- the one line: out of the jar, along the pavement, into "one line at a time", and on ------------------------------
+const XS = 2150, SIZE = 165, BASE = 786, JOIN = BASE - .158 * SIZE;            // where the road turns into handwriting; letters join at JOIN
+let E = 0;                                                                     // where the handwriting ends; all that follows is placed from here
+const gy = x => 800 - (800 - JOIN) * ease(ramp(x, 1950, 2110)) - 44 * sin((x - E - 40) / 260) * ease(ramp(x, E + 40, E + 340));
+const road = [], dots = [];                                                    // [x, y, when the pencil is there]; and its pen lifts (i dots, t bars)
+function lay(pts, t0, t1, pace = u => u) {
+  const d = [0];
+  for (let i = 1; i < pts.length; i++) d.push(d[i - 1] + hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  pts.forEach((q, i) => road.push([q[0], q[1], lerp(t0, t1, pace(d[i] / (d.at(-1) || 1)))]));
+}
+const run = (x0, x1) => [...Array(ceil((x1 - x0) / 20) + 1)].map((_, i, a) => { const x = lerp(x0, x1, i / (a.length - 1)); return [x, gy(x)]; });
+function route() {
+  let x = XS;
+  const written = L[2].slice(6).map(([text, at], i, all) => {                  // one · line · at · a · time, each on its sung time
+    const w = script(text, SIZE), main = [], end = min((all[i + 1]?.[1] ?? at + .6) - .05, at + .52);
+    for (const s of w.strokes) {
+      const ys = s.map(q => q[1]), there = s.map(q => [q[0] + x, q[1] + BASE]);
+      if (max(...ys) - min(...ys) < .08 * SIZE) dots.push({ ...measure([there]), at: end }); else main.push(...there);
+    }
+    x += w.width + .378 * SIZE;
+    return [main, at, end];
+  });
+  E = x - .378 * SIZE;
+  road.push([1245, 652, 0]);                                                   // the spark, home in its jar
+  lay([...bez([[1245, 652], [1238, 500], [1372, 470], [1405, 640]], 16), ...bez([[1405, 640], [1422, 730], [1440, 800], [1500, 800]], 12).slice(1)], START + .03, 16.12);
+  lay(run(1520, XS - 20), 16.12, 17.42);
+  for (const [main, at, end] of written) lay(main, at, end);
+  lay(run(E + 50, E + 490), 19.3, 20.6, u => lerp(u, 1 - sqrt(1 - u), .6));    // slowing to a stop: it is about to get a face
+  road.push([E + 490, gy(E + 490), 21.4]);
+  lay(run(E + 490, E + 940), 21.4, 21.98, u => lerp(u, sqrt(u), .6));
+  lay(run(E + 960, E + 1440), 21.98, 22.78);
+  lay(run(E + 1460, E + 2100), 22.78, 23.8);
+}
+function tipAt(T) {
+  let a = 0, b = road.length - 1;
+  if (T <= road[0][2]) return [road[0][0], road[0][1], 0];
+  if (T >= road[b][2]) return [road[b][0], road[b][1], b];
+  while (b - a > 1) { const m = (a + b) >> 1; road[m][2] <= T ? a = m : b = m; }
+  const k = (T - road[a][2]) / (road[b][2] - road[a][2] || 1);
+  return [lerp(road[a][0], road[b][0], k), lerp(road[a][1], road[b][1], k), a];
+}
+const offset = T => lerp(1245, 960, ease(ramp(T, 16.3, 18.6)));                // where on screen the pencil rides
+const follow = T => { let s = 0; for (let i = -4; i <= 4; i++) s += tipAt(T + i * .08)[0]; return s / 9 - offset(T); };
+const camAt = T => max(0, lerp(50 * (T - START), follow(T), ease(ramp(T, START, START + .8))));   // leaves on World 1's slow drift
+const steps = [...Array(400)].map((_, j) => START + j * .02);
+const passed = (f, x) => steps.find(T => f(T) > x) ?? 99;                      // the first moment f goes past x
+const farLimit = T => offset(T) - 40 + .35 * camAt(T);
+const ridge = X => 548 - 62 * sin(X / 230) - 26 * sin(X / 97 + 1.3);
+
+// ---- the shopfront of World 1, redrawn in pencil (street coordinates); dark = the night it drains out of ---------------
+function shop(c, dark) {
+  let n = 500;
+  const id = () => n += 13, pen = (w, a) => { c.lineWidth = w; c.strokeStyle = dark ? `rgba(214,224,240,${a})` : `rgba(${INK},${a})`; };
+  const B = (x, y, w, h) => box(c, x, y, w, h, id()), S = (x1, y1, x2, y2) => seg(c, x1, y1, x2, y2, id());
+  const fill = (col, x, y, w, h) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
+  c.save(); c.translate(-SHIFT, 0); c.lineCap = c.lineJoin = "round";
+  if (dark) {
+    fill("#0a0d18", SHIFT, 0, PLATE, H); fill("#15121c", SHIFT, 0, PLATE, 800);
+    fill("#0f2a31", 250, 60, 1650, 740); fill("#0b2026", 236, 42, 1678, 22); fill("#0c2329", 1940, 100, 320, 700);
+    const amber = c.createLinearGradient(0, 225, 0, 700);
+    amber.addColorStop(0, "#4a2c10"); amber.addColorStop(.3, "#b67a2c"); amber.addColorStop(.75, "#8a5a20"); amber.addColorStop(1, "#33200e");
+    fill(amber, 330, 225, 1500, 475); fill("#5d4117", 1990, 160, 220, 400);
+    for (let i = 0; i < 10; i++) fill("#3d2b14", 340 + i * 149, 168, 139, 42);
+    const wet = c.createLinearGradient(0, 800, 0, H);
+    wet.addColorStop(0, "rgba(200,130,50,.3)"); wet.addColorStop(1, "rgba(200,130,50,0)");
+    fill(wet, 330, 800, 1500, 280);
+  }
+  pen(1.2, .3); S(360, 60, 2470, 60); S(360, 800, 2470, 800); S(1900, 20, 1900, 840); S(2260, 60, 2260, 830);       // construction lines, left in
+  pen(2.8, .9); S(395, 800, 2420, 800); B(250, 60, 1650, 740); B(236, 42, 1678, 22); B(330, 225, 1500, 475);
+  S(250, 152, 1900, 152); S(250, 162, 1900, 162); S(322, 700, 1838, 700); S(322, 716, 1838, 716);
+  B(1830, 162, 70, 638); B(1940, 100, 320, 700);
+  for (const x of [700, 1460]) {                                                                                     // the gooseneck lamps over the name
+    c.beginPath(); c.moveTo(x - 30, 46); c.bezierCurveTo(x - 30, -6, x, -6, x, 34); c.stroke();
+    wobbly(c, [[x - 9, 32], [x + 9, 32], [x + 27, 58], [x - 27, 58], [x - 9, 32]], id()); ring(c, x, 60, 19, 5, id());
+  }
+  pen(2, .75); B(1844, 240, 42, 420); B(1824, 162, 82, 22); B(1824, 760, 82, 40);
+  for (let i = 0; i < 4; i++) B(346 + i * 372, 728, 356, 60);
+  for (let i = 0; i < 10; i++) B(340 + i * 149, 168, 139, 42);
+  B(1962, 122, 276, 678); B(1990, 160, 220, 400); B(1990, 590, 220, 180); B(1972, 776, 256, 16); B(1971, 490, 9, 78); ring(c, 1975.5, 580, 7, 7, id()); B(1928, 790, 344, 10);
+  S(2100, 214, 2058, 254); S(2100, 214, 2142, 254); B(2042, 254, 116, 58);
+  c.textAlign = "center"; c.lineWidth = 1.3;
+  c.font = FONT(30); c.strokeText("OPEN", 2100, 294);
+  ring(c, 2318, 400, 30, 21, id()); c.font = FONT(24); c.strokeText("24", 2317, 409);
+  c.font = FONT(58); c.letterSpacing = "22px"; c.lineWidth = 1.8;
+  c.fillStyle = dark ? "#a8842f" : `rgba(${INK},.16)`; c.fillText("ATELIER", 1080, 126); if (!dark) c.strokeText("ATELIER", 1080, 126);
+  c.letterSpacing = "0px"; c.textAlign = "left";
+  const leaf = L[0].slice(0, 4).map(w => w[0]).join(" ");                                                            // the gold leaf on the glass
+  c.font = FONT(96); c.save(); c.translate(470, 330); c.scale(1215 / c.measureText(leaf).width, 1215 / c.measureText(leaf).width);
+  if (dark) { c.fillStyle = "#d9b45a"; c.fillText(leaf, 0, 0); } else { c.lineWidth = 1.4; c.strokeStyle = `rgba(${INK},.5)`; c.strokeText(leaf, 0, 0); }
+  c.restore();
+  pen(1.5, .5);                                                                                                      // the room behind the glass
+  for (const y of [435, 540]) {
+    S(420, y, 1190, y);
+    for (let x = 430; x < 1170;) { const w = 12 + 30 * hash(x + y), h = w > 28 ? 46 : 38 + 34 * hash(x * 3 + y); B(x, y - h, w, h); x += w + (hash(x * 7 + y) < .2 ? 26 : 5); }
+  }
+  S(420, 606, 1820, 606);
+  for (const x of [590, 1300]) { S(x, 228, x, 262); wobbly(c, [[x - 12, 262], [x + 12, 262], [x + 26, 300], [x - 26, 300], [x - 12, 262]], id()); for (let i = -2; i <= 2; i++) S(x + i * 14, 312, x + i * 26, 346); }
+  ring(c, 1677, 255, 30, 30, id()); S(1677, 255, 1677, 236); S(1677, 255, 1692, 262);
+  pen(1.3, .3); S(700, 690, 900, 470); S(735, 690, 935, 470); S(780, 690, 940, 515);                                 // light on the glass
+  pen(2, .8);                                                                                                        // on the ledge: pencil, books, the jar, the cat
+  B(905, 661, 96, 7); wobbly(c, [[1001, 661], [1016, 664.5], [1001, 668]], id()); B(1118, 653, 96, 15); B(1126, 640, 82, 13);
+  wobbly(c, [[1622, 576], [1622, 590], [1612, 604], [1612, 680], [1620, 688], [1700, 688], [1708, 680], [1708, 604], [1698, 590], [1698, 576]], id()); B(1618, 564, 84, 12);
+  ring(c, 1762, 634, 30, 36, id()); ring(c, 1756, 656, 34, 14, id()); ring(c, 1746, 586, 19, 19, id());
+  wobbly(c, [[1731, 574], [1734, 554], [1744, 568]], id()); wobbly(c, [[1750, 567], [1758, 554], [1762, 574]], id());
+  wobbly(c, bez([[1784, 659], [1812, 664], [1822, 640], [1808, 624]], 8), id());
+  pen(1.4, .45);                                                                                                     // bricks, trailing off where the drawing stops
+  for (let r = 0; r < 26; r++) for (let x = 2272 + (r % 2) * 31; x < 2440; x += 62) if (hash(r * 9 + x) < .75 - .7 * ramp(x, 2290, 2430)) B(x, 110 + r * 26, 58, 22);
+  pen(1.2, dark ? .16 : .3);                                                                                         // shading
+  hatch(c, 250, 64, 1650, 16, 3000); for (let i = 0; i < 4; i++) hatch(c, 346 + i * 372, 728, 356, 60, 4000 + i * 500, 17);
+  hatch(c, 1990, 590, 220, 180, 7000, 15); hatch(c, 1844, 240, 42, 420, 8000, 12);
+  for (const w of hand(2, 0, 2, 1340, 500, 150)) {                                                                   // "So we", still chalked on the glass
+    pen(3.2, dark ? 1 : .9); trace(c, w, 1, w.x, w.y); pen(1.3, .45); trace(c, w, 1, w.x + 1.2, w.y + .9);
+  }
+  c.restore();
+}
+
+// ---- what sketches itself in behind the pencil ------------------------------------------------------------------------
+let things, words, COMPASS, edge;
+function scenery() {
+  things = [];
+  const add = (strokes, x, at, dur = .35, o = {}) => things.push({ ...measure(strokes), x, at, dur, w: 2.2, a: .8, ...o });
+  const near = x => passed(T => tipAt(T)[0], x + 70) + .08, far = X => passed(farLimit, X);
+  const tree = x => {
+    const y = gy(x), r = 54 + 14 * hash(x);
+    add([[[x - 7, y], [x - 5, y - 118]], [[x + 7, y], [x + 5, y - 112]],
+      arc(x, y - 165, r, r * .92, 1.4, 7.9, 30).map(([a, b], i) => [a + 5 * sin(i * 1.9 + x), b + 4 * cos(i * 2.3 + x)]),
+      arc(x - 12, y - 178, r * .5, r * .4, 3.4, 5.6, 8), arc(x + 16, y - 150, r * .45, r * .35, -.4, 1.6, 8),
+      ...[0, 1, 2, 3, 4].map(i => [[x + r * .25 + i * 9, y - 150 + i * 5], [x + r * .25 + i * 9 - 14, y - 128 + i * 5]])], x, near(x), .55);
+  };
+  const stone = x => { const y = gy(x); add([[[x - 17, y], [x - 17, y - 34], ...arc(x, y - 34, 17, 16, PI, 2 * PI, 8), [x + 17, y]], [[x - 8, y - 24], [x + 8, y - 24]], [[x - 8, y - 15], [x + 5, y - 15]]], x, near(x), .25); };
+  const tuft = (x, y, s = 1) => add([-1.1, -.45, .2, .8].map((a, i) => [[x + i * 6 * s, y], [x + i * 6 * s + 16 * s * sin(a), y - 26 * s * cos(a) * (.7 + .5 * hash(x + i))]]), x, near(x), .18, { w: 1.7, a: .65 });
+  [E + 95, E + 335, E + 1110].forEach(tree); [2040, E + 1300].forEach(stone);
+  for (let x = 2140; x < E + 1900; x += 150) tuft(x + 60 * hash(x), gy(x) + 128 + 30 * hash(x + 3));
+  for (let x = 2260; x < E + 1900; x += 290) tuft(x + 90 * hash(x + 5), 930 + 110 * hash(x + 9), 1.3);
+  for (let x = E + 1420; x <= E + 1580; x += 54) add([[[x - 5, gy(x) + 4], [x - 5, gy(x) - 56], [x, gy(x) - 64], [x + 5, gy(x) - 56], [x + 5, gy(x) + 4]], [[x + 5, gy(x) - 44], [x + 49, gy(x + 54) - 44]], [[x + 5, gy(x) - 24], [x + 49, gy(x + 54) - 24]]], x, near(x), .22);
+  { const x = E + 1660, y = gy(x);                                                                                   // a signpost: every road has a reason
+    add([[[x - 5, y], [x - 5, y - 172]], [[x + 5, y], [x + 5, y - 172]], [[x - 5, y - 172], [x + 5, y - 172]], [[x + 5, y - 160], [x + 62, y - 160], [x + 80, y - 146], [x + 62, y - 132], [x + 5, y - 132]],
+      [[x - 5, y - 122], [x - 58, y - 122], [x - 74, y - 109], [x - 58, y - 96], [x - 5, y - 96]], [[x + 16, y - 146], [x + 56, y - 146]], [[x - 52, y - 109], [x - 16, y - 109]]], x, near(x), .5); }
+  // The far sky keeps above y 190: every lyric word passes below that line.
+  const cloud = (X, y, s) => add([[...arc(X - s * .9, y, s * .5, s * .42, 1.6, 4.5, 8), ...arc(X - s * .3, y - s * .36, s * .52, s * .5, 3.3, 5.9, 8), ...arc(X + s * .45, y - s * .2, s * .5, s * .46, 4, 6.6, 8), ...arc(X + s * .95, y + s * .05, s * .36, s * .32, 4.9, 7.9, 8), [X - s * .9, y + s * .42]]], X, far(X), .6, { far: true, w: 1.7, a: .45 });
+  cloud(1480, 130, 80); cloud(1830, 150, 60); cloud(2160, 120, 90); cloud(2430, 150, 64);
+  add([arc(1680, 100, 38, 38, -1, 5.6, 28), ...[...Array(10)].map((_, i) => [[1680 + 48 * cos(i * .628), 100 + 48 * sin(i * .628)], [1680 + (62 + 8 * (i % 2)) * cos(i * .628), 100 + (62 + 8 * (i % 2)) * sin(i * .628)]])], 1680, far(1680), .7, { far: true, w: 1.7, a: .45 });
+  for (const [X, y] of [[1930, 70], [1975, 52], [2020, 78]]) add([[[X - 14, y - 6], [X - 6, y - 12], [X, y], [X + 7, y - 11], [X + 16, y - 5]]], X, far(X) + .1, .15, { far: true, w: 1.7, a: .5 });
+  const rw = words[3];                                                                                               // a flourish under "road,"
+  add([bez([[rw.x - 10, 990], [rw.x + 120, 1012], [rw.x + 230, 968], [rw.x + rw.width + 30, 986]], 20)], rw.x, rw.end, .15, { w: 2.6, a: .85 });
+  add([bez([[E + 748, 590], [E + 700, 560], [E + 650, 580], [E + 618, 630]], 14), [[E + 644, 606], [E + 618, 630], [E + 610, 598]]], E + 680, 20.98, .2, { w: 2.6, a: .85 });   // "face," points at it
+  edge = [];                                                                                                         // the road's near side
+  for (let x = 1990; x < E + 2300; x += 20) edge.push([x, gy(x) + 110 * ease(ramp(x, 1990, 2130)) + 2 * (hash(x) - .5)]);
+}
+function compass(cx, cy, r) {
+  const S = [arc(cx, cy, r, r, -1.7, 4.75, 44), arc(cx + 1.5, cy - 1, r * .9, r * .9, -1.4, 5, 40)];
+  for (let i = 0; i < 16; i++) { const a = i * PI / 8, l = i % 4 ? i % 2 ? .05 : .09 : .15; S.push([[cx + r * (.9 - l) * cos(a), cy + r * (.9 - l) * sin(a)], [cx + r * .9 * cos(a), cy + r * .9 * sin(a)]]); }
+  S.push([...Array(17)].map((_, i) => { const a = i * PI / 8 - PI / 2, q = i % 2 ? .1 : i % 4 ? .27 : .47; return [cx + r * q * cos(a), cy + r * q * sin(a)]; }));
+  S.push([[cx - r * .07, cy - r - 8], [cx - r * .07, cy - r * 1.2 - 8], [cx + r * .07, cy - r - 8], [cx + r * .07, cy - r * 1.2 - 8]]);   // N
+  return { ...measure(S), cx, cy, r };
+}
+function needle(c, x, y, r, a, alpha) {                                                                              // a = 0 points north
+  const half = (col, s) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, s * r * .6); c.lineTo(r * .08, 0); c.lineTo(-r * .08, 0); c.closePath(); c.fill(); };
+  c.save(); c.translate(x, y); c.rotate(a); c.globalAlpha = alpha;
+  half("rgba(206,62,48,.88)", -1); half("rgba(233,228,214,.92)", 1);
+  c.strokeStyle = `rgba(${INK},.9)`; c.lineWidth = 2; c.beginPath(); c.moveTo(0, -r * .6); c.lineTo(r * .08, 0); c.lineTo(0, r * .6); c.lineTo(-r * .08, 0); c.closePath(); c.stroke();
+  c.fillStyle = `rgba(${INK},.9)`; c.beginPath(); c.arc(0, 0, max(2, r * .035), 0, 7); c.fill();
+  c.restore();
+}
+
+// ---- the spark's new body ---------------------------------------------------------------------------------------------
+const BODY = measure([[[0, 0], [-9, -22], [-30, -64], [-30, -162]], [[0, 0], [9, -22], [30, -64], [30, -162]], [[-9, -22], [9, -22]],
+  [[-30, -64], [-20, -70], [-10, -64], [0, -70], [10, -64], [20, -70], [30, -64]], [[-10, -66], [-10, -162]], [[10, -66], [10, -162]],
+  [[-32, -162], [32, -162], [32, -180], [-32, -180], [-32, -162]], [[-32, -171], [32, -171]], [[-29, -180], [-29, -196], [-22, -204], [22, -204], [29, -196], [29, -180]]]);
+const SMILE = measure([arc(0, -116, 13, 10, .35, PI - .35, 10)]);
+const bump = (T, t) => max(0, 1 - abs(T - t) / .07);
+function pencil(c, T, x, y) {
+  const grow = ramp(T, 16.25, 16.62);
+  if (grow <= 0) return;
+  const v = (follow(T + .06) - follow(T - .06)) / .12;
+  const shape = (col, pts) => { c.fillStyle = col; c.beginPath(); pts.forEach(([a, b]) => c.lineTo(a, b)); c.closePath(); c.fill(); };
+  c.save(); c.translate(x, y); c.rotate(.38 + clamp(v / 2600, 0, .32) + .05 * sin(T * 6.3)); c.globalAlpha = ramp(T, 16.48, 16.78);
+  shape("#ecd2a6", [[0, 0], [-30, -64], [30, -64]]);
+  shape("#f1bd2c", [[-30, -64], [-20, -70], [-10, -64], [0, -70], [10, -64], [20, -70], [30, -64], [30, -162], [-30, -162]]);
+  shape("#f7d566", [[-10, -66], [10, -66], [10, -162], [-10, -162]]);
+  shape("#b9bdc7", [[-32, -162], [32, -162], [32, -180], [-32, -180]]);
+  shape("#e78f99", [[-29, -180], [29, -180], [29, -196], [22, -204], [-22, -204], [-29, -196]]);
+  shape(`rgb(${INK})`, [[0, 0], [-9, -22], [9, -22]]);
+  c.strokeStyle = "rgba(196,128,20,.55)"; c.lineWidth = 1.4; c.beginPath();
+  for (let i = 0; i < 7; i++) { c.moveTo(14, -78 - i * 12); c.lineTo(28, -88 - i * 12); }
+  c.stroke();
+  c.globalAlpha = 1; c.strokeStyle = `rgba(${INK},.92)`; c.lineWidth = 2.6; trace(c, BODY, grow);
+  const blink = 1 - .85 * max(bump(T, 22.35), bump(T, 23.05)), smile = ramp(T, 20.92, 21.06);                        // "a face": two dots and a smile
+  c.fillStyle = `rgb(${INK})`;
+  for (const [ex, k] of [[-10, ramp(T, 20.77, 20.82)], [10, ramp(T, 20.85, 20.9)]]) if (k > 0) { c.beginPath(); c.ellipse(ex, -130, 4.2 * k, 4.8 * k * blink, 0, 0, 7); c.fill(); }
+  if (smile > 0) {
+    trace(c, SMILE, smile);
+    c.fillStyle = "rgba(231,110,120,.45)"; c.globalAlpha = ramp(T, 21, 21.2);
+    for (const ex of [-20, 20]) { c.beginPath(); c.ellipse(ex, -114, 6, 4, 0, 0, 7); c.fill(); }
+  }
+  c.restore();
+}
+/** The spark on paper: a coloured-pencil star with a white heart (the kit's spark is made of light, which white paper swallows). */
+function glint(c, x, y, r, T) {
+  const halo = c.createRadialGradient(x, y, 0, x, y, r * 7);
+  halo.addColorStop(0, "rgba(255,170,40,.8)"); halo.addColorStop(.35, "rgba(255,150,40,.28)"); halo.addColorStop(1, "rgba(255,150,40,0)");
+  c.fillStyle = halo; c.fillRect(x - r * 7, y - r * 7, r * 14, r * 14);
+  c.save(); c.translate(x, y); c.rotate(T * 1.3);
+  for (let i = 0; i < 8; i++) {
+    const l = r * (i % 2 ? 2 : 3.6) * (1 + .18 * sin(T * 9 + i * 2.1));
+    c.rotate(PI / 4); c.fillStyle = i % 2 ? "#ff8a1e" : "#ffb21e"; c.beginPath(); c.moveTo(0, -r * .42); c.lineTo(l, 0); c.lineTo(0, r * .42); c.closePath(); c.fill();
+  }
+  c.restore();
+  c.fillStyle = "#ffd24a"; c.beginPath(); c.arc(x, y, r * 1.15, 0, 7); c.fill();
+  c.fillStyle = "#fffbe8"; c.beginPath(); c.arc(x, y, r * .8, 0, 7); c.fill();
+}
+
+// ---- the page -----------------------------------------------------------------------------------------------------
+let paper, tooth, plate, night, g, p, film;
+/** The road so far and every word written so far, in one colour (graphite on paper; chalk white while the night is still there). */
+function marks(c, T, cam, rgb) {
+  const [tx, ty, i] = tipAt(T);
+  let k0 = 0;
+  while (k0 < i && road[k0 + 1][0] < cam - 300) k0++;
+  for (let pass = 0; pass < 2; pass++) {
+    const boil = pass * (1 + floor(T * 8)) * 7, j = pass * 2;                  // the second line breathes, 8 times a second
+    c.beginPath();
+    for (let k = k0; k <= i; k++) c.lineTo(road[k][0] - cam + (hash(k * 3 + boil) - .5) * j, road[k][1] + (hash(k * 5 + 1 + boil) - .5) * j);
+    c.lineTo(tx - cam, ty);
+    c.lineWidth = pass ? 1.5 : 3.4; c.strokeStyle = `rgba(${rgb},${pass ? .5 : .92})`; c.stroke();
+  }
+  c.lineWidth = 3.4; c.strokeStyle = `rgba(${rgb},.92)`;
+  for (const d of dots) { const k = ramp(T, d.at, d.at + .07); if (k > 0) trace(c, d, k, -cam, 0); }
+  for (const w of words) {
+    const k = ramp(T, w.at, w.end);
+    if (k <= 0 || w.x + w.width < cam - 50 || w.x > cam + W + 50) continue;
+    c.lineWidth = 3.2; c.strokeStyle = `rgba(${rgb},.9)`; trace(c, w, k, w.x - cam, w.y);
+    c.lineWidth = 1.3; c.strokeStyle = `rgba(${rgb},.45)`; trace(c, w, k, w.x - cam + 1.2, w.y + .9);
+  }
+}
+
+function build() {
+  route();
+  words = [...hand(2, 2, 6, 1000, 950, 150), ...hand(3, 0, 3, E + 160, 420, 140), ...hand(3, 3, 4, E + 760, 600, 150), ...hand(3, 4, 6, E + 1100, 235, 130), ...hand(3, 6, 8, E + 1680, 300, 130)];
+  scenery();
+  COMPASS = [{ ...compass(E + 1340, 470, 135), at: 21.6, dur: .55, t0: 22, a: .9 }, { ...compass(E + 1860, 500, 95), at: 22.42, dur: .42, t0: 22.82, a: .8 },   // "a reason," and its rhyme,
+    { ...compass(E + 2010, 485, 62), at: 22.6, dur: .35, t0: 22.94, a: .38 }, { ...compass(E + 2110, 470, 40), at: 22.75, dur: .3, t0: 23.06, a: .2 }];           // which echoes on
+  paper = sheet();
+  { const c = paper; c.fillStyle = "#e9e4d6"; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 14; i++) {
+      const x = 300 + 1320 * hash(i * 7), y = H * hash(i * 7 + 1), r = 120 + 160 * hash(i * 7 + 2), col = i % 3 ? "70,72,84" : "255,252,240", s = c.createRadialGradient(x, y, 0, x, y, r);
+      s.addColorStop(0, `rgba(${col},.04)`); s.addColorStop(1, `rgba(${col},0)`); c.fillStyle = s; c.fillRect(x - r, y - r, 2 * r, 2 * r);
+    }
+    for (let i = 0; i < 7000; i++) { c.fillStyle = hash(i * 3 + 2) < .5 ? "rgba(60,56,48,.05)" : "rgba(255,255,250,.09)"; c.fillRect(W * hash(i * 3), H * hash(i * 3 + 1), 1 + 2 * hash(i * 3 + 5), 1 + hash(i * 3 + 7)); }
+    c.strokeStyle = "rgba(90,84,70,.06)"; c.lineWidth = 1;
+    for (let i = 0; i < 500; i++) {
+      const x = W * hash(i * 11 + .5), y = H * hash(i * 11 + 1.5), a = 6.3 * hash(i * 11 + 2.5), l = 8 + 22 * hash(i * 11 + 3.5);
+      c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + l * cos(a) + 5, y + l * sin(a) - 4, x + 2 * l * cos(a), y + 2 * l * sin(a)); c.stroke();
+    }
+  }
+  const half = sheet(W / 2, H / 2), im = half.createImageData(W / 2, H / 2);     // the paper's tooth: where graphite doesn't take
+  for (let i = 0; i < im.data.length / 4; i++) { const v = hash(i * .731 + 11); im.data[i * 4 + 3] = v > .42 ? (v - .42) * 220 : 0; }
+  half.putImageData(im, 0, 0);
+  tooth = sheet(); tooth.drawImage(half.canvas, 0, 0, W, H);
+  plate = sheet(PLATE, H); shop(plate, false);
+  night = sheet(PLATE, H); shop(night, true);
+  g = sheet(); p = sheet(); p.lineCap = p.lineJoin = "round";
+  film = lens({ glow: 0, bloom: .3, halo: .15, grain: .05, vig: .38, rain: 0, wet: 0, expo: 1.24 });
+}
+
+function draw(T) {
+  const cam = camAt(T), [tx, ty, at] = tipAt(T), wake = cam + offset(T) - 90, limit = min(farLimit(T), 3700), roll = floor(cam) % W;   // whole pixels: a half-covered seam column lets the last frame show through
+  const hop = T > 20.95 && T < 21.4 ? 30 * abs(sin((T - 20.95) / .225 * PI)) : 0;                                    // two happy hops, once it has a face
+  const speed = abs(tipAt(T + .05)[0] - tipAt(T - .05)[0]) / .1;
+  p.drawImage(paper.canvas, -roll, 0); p.drawImage(paper.canvas, W - roll, 0);
+
+  g.canvas.width = W; g.fillStyle = "rgba(0,0,0,.004)"; g.fillRect(0, 0, 1, 1); g.lineCap = g.lineJoin = "round";    // all the graphite, on one layer
+  const put = s => {
+    const k = ramp(T, s.at, s.at + s.dur), x = s.far ? .35 * cam : cam;
+    if (k <= 0 || s.x - x < -400 || s.x - x > W + 400) return;
+    g.strokeStyle = `rgba(${INK},${s.a})`; g.lineWidth = s.w; trace(g, s, k, -x, 0);
+  };
+  g.save(); g.beginPath(); g.rect(max(0, 2000 - cam), 0, W, H); g.clip();                                            // far hills and sky, never behind the shop
+  g.strokeStyle = `rgba(${INK},.42)`; g.lineWidth = 1.7; g.beginPath();
+  for (let X = 600; X <= limit; X += 24) g.lineTo(X - .35 * cam, ridge(X) + 2.4 * (hash(X) - .5));
+  g.stroke(); g.lineWidth = 1.1; g.beginPath();
+  for (let X = 600; X < limit; X += 20) if (sin(X / 230) > .15) { const h = 24 + 40 * hash(X * 3), x = X - .35 * cam, y = ridge(X) + 10; g.moveTo(x, y); g.lineTo(x - .45 * h, y + h); }
+  g.stroke();
+  for (const s of things) if (s.far) put(s);
+  g.restore();
+  if (cam < PLATE) g.drawImage(plate.canvas, -cam, 0);
+  for (const s of things) if (!s.far) put(s);
+  g.strokeStyle = `rgba(${INK},.8)`; g.lineWidth = 2.4; g.beginPath();
+  for (const [x, y] of edge) if (x < wake && x > cam - 60) g.lineTo(x - cam, y);
+  g.stroke(); g.strokeStyle = `rgba(${INK},.6)`; g.lineWidth = 2; g.beginPath();
+  for (let x = E + 60; x + 70 < wake; x += 150) if (x > cam - 100) { g.moveTo(x - cam, gy(x) + 52); g.lineTo(x + 70 - cam, gy(x + 70) + 52); }   // the centre line, once the handwriting is done
+  g.stroke();
+  marks(g, T, cam, INK);
+  for (const o of COMPASS) {
+    const k = ramp(T, o.at, o.at + o.dur), show = ramp(T, o.t0 - .15, o.t0 + .05);
+    if (k <= 0 || o.cx - cam > W + 200) continue;
+    g.strokeStyle = `rgba(${INK},${o.a})`; g.lineWidth = o.r > 80 ? 2.4 : 1.6; trace(g, o, k, -cam, 0);
+    if (show > 0) needle(g, o.cx - cam, o.cy, o.r, 1.08 + 2.4 * Math.exp(-3.2 * max(0, T - o.t0)) * cos(11 * (T - o.t0)), show * o.a);   // swings, then settles on the way ahead
+  }
+  g.fillStyle = `rgba(${INK},.5)`;                                                                                   // graphite dust off the point, while it moves
+  if (T > 16.1) for (let i = 0; i < 6; i++) { const a = (T * 2.2 + i / 6) % 1; g.globalAlpha = (1 - a) * clamp(speed / 400); g.fillRect(tx - cam - 10 - 44 * a + 8 * sin(i * 5), ty - 3 - 34 * a * (1 - a) + 6 * cos(i * 3), 2.4, 2.4); }
+  g.globalAlpha = 1;
+  pencil(g, T, tx - cam, ty - hop);
+  g.globalCompositeOperation = "destination-out"; g.drawImage(tooth.canvas, -roll, 0); g.drawImage(tooth.canvas, W - roll, 0); g.globalCompositeOperation = "source-over";
+  p.drawImage(g.canvas, 0, 0);
+
+  const wetk = ramp(T, 22.95, 23.5);                                                                                 // the line turns to ink: World 3 is coming
+  if (wetk > 0) {
+    p.strokeStyle = "rgba(16,16,24,.94)";
+    for (let j = 0; j < 4; j++) {                                                                                    // thickest at the point, tapering back along the line
+      p.lineWidth = lerp(3.4, 11, ease(wetk) * (j + 1) / 4); p.beginPath(); p.lineTo(tx - cam, ty);
+      for (let k = at; k > 0 && road[k][2] > T - .7 * wetk * (1 - j / 4.5); k--) p.lineTo(road[k][0] - cam, road[k][1]);
+      p.stroke();
+    }
+    for (let j = 0; j < 6; j++) {
+      const r = (14 + 60 * ease(wetk)) * (.5 + .5 * hash(j * 3)), bx = tx - cam + (hash(j * 3 + 1) - .5) * r * 1.2, by = ty + (hash(j * 3 + 2) - .3) * r * .8, s = p.createRadialGradient(bx, by, r * .2, bx, by, r);
+      s.addColorStop(0, "rgba(16,16,24,.8)"); s.addColorStop(1, "rgba(16,16,24,0)"); p.fillStyle = s; p.fillRect(bx - r, by - r, 2 * r, 2 * r);
+    }
+  }
+  const d = ramp(T, START + .03, START + .62);                                                                       // on "sketch" the night drains off the page
+  if (d < 1) {
+    const front = x => lerp(-90, H + 90, ease(d)) + 46 * sin(x * .006 + T * 9) + 22 * sin(x * .017 + 1), tide = () => { for (let x = 0; x <= W; x += 32) p.lineTo(x, front(x)); };
+    p.save(); p.beginPath(); p.moveTo(0, H + 300); tide(); p.lineTo(W, H + 300); p.closePath(); p.clip();
+    p.drawImage(night.canvas, -cam, 0); marks(p, T, cam, "240,244,255"); p.restore();
+    p.beginPath(); tide(); p.strokeStyle = "rgba(255,252,240,.85)"; p.lineWidth = 4; p.stroke();
+  }
+  glint(p, tx - cam, ty - hop, 8, T);
+  film(T, p);
+}
+
+window.film = {
+  duration: 7.6,
+  ready: type().then(() => { build(); draw(START); }),
+  frame: t => draw(START + t),
+};
+</script>
+</body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S18 X光</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S18 X光（原片 816–839 帧，1 秒）：挥手的骨架 X 光，渲染出来的素材过 7.2 px 的细屏（锚在正中，每颗点都在格上），白点黑底。
+// 开头频闪：816–818 黑白每帧翻转。最后 4 帧开始俯冲：屏绕正中变粗（8.74 → 13.28 → 26.07 → 39.35 px），画面不动，
+// 同时素材往胸口推近 1.05–1.24 倍，点变大变少；S19 接着往里钻。
+// 技法：
+//   网点素材 inked('S18-xray')：每帧带自己的屏，trueSize
+//   频闪    STROBE：头 3 帧黑白每帧翻转（黑点白底、白点黑底、黑点白底），之后白点黑底
+//   俯冲    DIVE[1..4]：最后 4 帧把素材的点挪到绕正中、间距 DIVE 的屏上（rescreen）；推近胸口的画面在素材里
+import { stage, dots, frameOf, clamp, INK, PAPER } from './lib/core.js';
+import { inked } from './lib/footage.js';
+import { trueSize, rescreen } from './lib/screen.js';
+import { STROBE, DIVE } from './lib/presets.js';
+
+const N = 24;
+const DIVE_FROM = 19;           // DIVE[0] 是俯冲前最后一帧的 7.2 px 屏（原片 835）
+
+const s = stage();
+let xray;
+const ready = inked('S18-xray').then((f) => { xray = f; });
+
+window.film = {
+  duration: N / 24,
+  ready,
+  frame(t) {
+    const k = clamp(frameOf(t), 0, N - 1);
+    const white = k < STROBE && k % 2 === 0, ctx = s.begin(white ? PAPER : INK);
+    const list = k > DIVE_FROM ? rescreen(xray.dots(k), xray.screenOf(k).sx, DIVE[k - DIVE_FROM]) : xray.dots(k);
+    dots(ctx, trueSize(ctx, list), white ? INK : PAPER);
+  },
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-vox-bxtch-v2-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-vox-bxtch-v2-whapper808",
+  "name": {
+    "en": "Vox ( Bxtch v2 ) @whapper808",
+    "zh-CN": "Vox ( Bxtch v2 ) @whapper808",
+    "ja": "Vox ( Bxtch v2 ) @whapper808",
+    "ko": "Vox ( Bxtch v2 ) @whapper808",
+    "es": "Vox ( Bxtch v2 ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 1745,
+  "files": [
+    "community-sound-ganda-vox-bxtch-v2-whapper808.m4a",
+    "waves/community-sound-ganda-vox-bxtch-v2-whapper808.png"
+  ]
+}

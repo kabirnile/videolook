@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "kind": "clip",
+  "clip": {
+    "src": "sticker.html",
+    "size": {
+      "w": 512,
+      "h": 512
+    }
+  },
+  "durationMs": 3000
+}

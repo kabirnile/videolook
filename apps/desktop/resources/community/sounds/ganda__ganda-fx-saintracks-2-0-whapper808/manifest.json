@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-fx-saintracks-2-0-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-fx-saintracks-2-0-whapper808",
+  "name": {
+    "en": "FX ( saintracks 2.0 ) @whapper808",
+    "zh-CN": "FX ( saintracks 2.0 ) @whapper808",
+    "ja": "FX ( saintracks 2.0 ) @whapper808",
+    "ko": "FX ( saintracks 2.0 ) @whapper808",
+    "es": "FX ( saintracks 2.0 ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 3616,
+  "files": [
+    "community-sound-ganda-fx-saintracks-2-0-whapper808.m4a",
+    "waves/community-sound-ganda-fx-saintracks-2-0-whapper808.png"
+  ]
+}

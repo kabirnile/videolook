@@ -1,0 +1,68 @@
+{
+  "owner": "ganda",
+  "name": "idea-as4s3",
+  "version": 1,
+  "title": "IDEA",
+  "about": "you guys should add a feature where it gives you meta data to add to your video within open film so that its more streamlined You guys should make me an affilate",
+  "language": "en",
+  "tags": [],
+  "license": "CC0-1.0",
+  "body": "you guys should add a feature where it gives you meta data to add to your video within open film so that its more streamlined\n\nYou guys should make me an affilate",
+  "doc": {
+    "v": 1,
+    "blocks": [
+      {
+        "id": "e5650e33-8ea7-4f32-b87a-0c600cdb4e25",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "you guys should add a feature where it gives you meta data to add to your video within open film so that its more streamlined",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "acf5e1c9-e844-4e72-abd5-dcf238d4b150",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "26e63923-a52a-4082-93c6-e6f3bdf49e4c",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "You guys should make me an affilate ",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "type": "discussion",
+  "languages": [
+    "en"
+  ],
+  "cover": "",
+  "pictures": [],
+  "at": "2026-12-01T20:40:13.179Z"
+}

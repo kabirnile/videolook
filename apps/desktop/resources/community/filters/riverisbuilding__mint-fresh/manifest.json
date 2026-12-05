@@ -1,0 +1,25 @@
+{
+  "id": "riverisbuilding/mint-fresh",
+  "category": "filters",
+  "pack": "riverisbuilding/filters",
+  "itemId": "filter/mint-fresh",
+  "name": {
+    "en": "Mint Fresh",
+    "es": "Menta",
+    "ja": "ミントフレッシュ",
+    "ko": "민트 프레시",
+    "zh-CN": "薄荷清新"
+  },
+  "about": "Light and cool with a hint of green, clean as spring. For nature, outdoors and calm days.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "fresh",
+    "mint",
+    "cool"
+  ],
+  "durationMs": 0,
+  "files": [
+    "sample.jpg"
+  ]
+}

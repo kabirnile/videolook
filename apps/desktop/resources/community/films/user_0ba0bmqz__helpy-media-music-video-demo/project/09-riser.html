@@ -1,0 +1,99 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html, body { margin: 0; background: #000; overflow: hidden }</style></head>
+<body>
+<script type="module">
+// 1:13 · The riser. Straight up through the night: the stars smear, and a piece of every world the spark came through
+// streaks past, faster and faster. Then the spark flares until the whole frame is white, and holds there for "Hey!".
+// It opens on the flight's last frame.
+import { W, H, ramp, ease, lerp, hash, rnd, sheet, wash, spark, plane, night, lens } from "./kit.js";
+
+const START = 73, FLARE = [74.5, 74.9], SIZE = 1.7, P = 150;      // when the white comes; the plane, as it left the flight; a piece's sheet
+const { sin, PI, floor } = Math;
+const film = lens({ glow: .7, bloom: .7, halo: .35, grain: .05, vig: .55, rain: 0, wet: 0 });
+const S = sheet();
+
+/** A piece of each world, and the colour it leaves behind it. */
+const PIECES = [
+  ["255,205,120", c => {                                           // the street: a lit window
+    c.fillStyle = "#2a1620"; c.fillRect(30, 18, 90, 114);
+    c.fillStyle = "#ffcd78"; c.fillRect(40, 28, 70, 94);
+    c.fillStyle = "#2a1620"; c.fillRect(73, 28, 4, 94); c.fillRect(40, 66, 70, 4);
+  }],
+  ["230,228,220", c => {                                           // the sketch: a torn page and a pencilled star
+    c.fillStyle = "#f4f1ea"; c.beginPath();
+    for (let i = 0; i <= 16; i++) c.lineTo(22 + i * 6.6, 20 + rnd(i, 0, 7));
+    c.lineTo(128, 130); c.lineTo(22, 130); c.fill();
+    c.strokeStyle = "#555"; c.lineWidth = 2.5; c.lineJoin = "round";
+    for (const d of [0, 2.5]) { c.beginPath(); for (let i = 0; i <= 5; i++) { const a = -PI / 2 + i * 4 * PI / 5; c.lineTo(75 + d + 34 * Math.cos(a), 80 - d + 34 * sin(a)); } c.stroke(); }
+  }],
+  ["200,40,30", c => {                                             // the ink: one brush stroke and the red seal
+    c.strokeStyle = "#0c0a0a"; c.lineCap = "round";
+    for (let i = 0; i < 26; i++) { c.lineWidth = 22 - i * .7; c.beginPath(); c.moveTo(24 + i * 3.6, 112 - i * 3.1 + 6 * sin(i * .4)); c.lineTo(28 + i * 3.6, 109 - i * 3.1 + 6 * sin(i * .4 + .4)); c.stroke(); }
+    c.fillStyle = "#c8281e"; c.fillRect(88, 88, 40, 40);
+    c.fillStyle = "#f4ead8"; c.fillRect(97, 97, 22, 5); c.fillRect(97, 108, 22, 5); c.fillRect(105, 97, 5, 22);
+  }],
+  ["255,79,216", c => {                                            // the neon: two tubes
+    c.lineCap = c.lineJoin = "round";
+    for (const [colour, draw] of [["#ff4fd8", () => { c.moveTo(75, 22); c.lineTo(126, 118); c.lineTo(24, 118); c.closePath(); }], ["#35ecff", () => c.arc(75, 90, 17, 0, 7)]]) {
+      for (const [w, a, tint] of [[14, .28, colour], [7, 1, colour], [2.5, 1, "#fff"]]) { c.globalAlpha = a; c.strokeStyle = tint; c.lineWidth = w; c.beginPath(); draw(); c.stroke(); }
+    }
+    c.globalAlpha = 1;
+  }],
+  ["92,148,252", c => {                                            // the game: a coin, eight pixels wide
+    ["..####..", ".#oooo#.", "#oo##oo#", "#o#oo#o#", "#o#oo#o#", "#oo##oo#", ".#oooo#.", "..####.."].forEach((row, y) => [...row].forEach((ch, x) => {
+      if (ch === ".") return;
+      c.fillStyle = ch === "#" ? "#b0700c" : "#ffd84a"; c.fillRect(19 + x * 14, 19 + y * 14, 14, 14);
+    }));
+  }],
+  ["232,128,90", c => {                                            // the paper: a cut-out sun over a cut-out hill
+    const card = (colour, draw) => { for (const [fill, d] of [["rgba(60,30,10,.35)", 5], ["#fff4dc", 0]]) { c.fillStyle = fill; c.save(); c.translate(d, d); c.beginPath(); draw(4); c.fill(); c.restore(); } c.fillStyle = colour; c.beginPath(); draw(0); c.fill(); };
+    card("#f6a13a", g => c.arc(92, 58, 30 + g, 0, 7));
+    card("#2f7f78", g => { c.moveTo(14 - g, 126 + g); c.quadraticCurveTo(62, 20 - 2 * g, 122 + g, 126 + g); });
+  }],
+  ["255,214,170", c => {                                           // the flight: a cloud with the sun on it
+    const puff = (dy, colour) => { c.fillStyle = colour; c.beginPath(); for (const [x, y, r] of [[44, 92, 26], [72, 72, 34], [104, 88, 28], [75, 100, 30]]) { c.moveTo(x + r, y + dy); c.arc(x, y + dy, r, 0, 7); } c.fill(); };
+    puff(-3, "#fff2d6"); puff(0, "#f0a890"); puff(8, "#c9708c");
+  }],
+].map(([rgb, draw]) => { const c = sheet(P, P); draw(c); return [rgb, c.canvas]; });
+
+function draw(T) {
+  const u = T - START, go = u * (1 + u * .6), speed = 1 + 1.2 * u, flare = ease(ramp(T, ...FLARE));
+  S.setTransform(1, 0, 0, 1, 0, 0); S.globalAlpha = 1; S.globalCompositeOperation = "source-over";
+  night(S, W, H, 900 * go, 26 * (speed - 1));
+
+  const fx = 960 + 5 * ramp(u, 0, .6) * sin(T * 40), fy = 560 - 120 * ease(ramp(T, START, FLARE[1]));
+  const seen = ramp(u, 0, .35);                                    // the pieces of every world, the far ones first
+  for (let i = 0; i < 35; i++) {
+    const [rgb, img] = PIECES[i % 7], near = (i * 12 % 35) / 34, s = lerp(.4, 1.5, near) , v = lerp(.7, 1.6, near);
+    let x = rnd(i * 5 + 1, 60, W - 60); if (Math.abs(x - 960) < 190) x += x < 960 ? -230 : 230;      // none across the plane
+    const y = (hash(i * 5 + 2) + go * v) % 1 * (H + 900) - 450, len = speed * v * 150;
+    S.globalAlpha = seen * lerp(.45, 1, near);
+    const g = S.createLinearGradient(0, y - len, 0, y);            // what it leaves behind, then the thing itself, pulled long
+    g.addColorStop(0, `rgba(${rgb},0)`); g.addColorStop(1, `rgba(${rgb},.55)`);
+    S.fillStyle = g; S.fillRect(x - s * 34, y - len, s * 68, len);
+    S.save(); S.translate(x, y); S.rotate(rnd(i * 5 + 3, -.4, .4)); S.scale(s, s * (1 + .12 * speed * v));
+    S.drawImage(img, -P / 2, -P / 2); S.restore();
+  }
+  S.globalAlpha = 1;
+
+  const tail = 16 + 10 * ramp(u, 0, 1.2);                          // its light trailing below, as in the flight, longer the faster it goes
+  for (let i = 1; i < tail; i++) {
+    const d = (40 + i * 20) * (1 + .5 * (speed - 1)), n = i + floor(T * 12) * 17;
+    wash(S, fx + rnd(n, -4, 4), fy + d + rnd(n + .5, -4, 4), Math.max(3, 11 - i * .5), `rgba(255,205,130,${.5 * (1 - i / tail)})`);
+  }
+  plane(S, fx, fy, -PI / 2, SIZE);
+  const sx = fx - 25 * SIZE;
+  spark(S, sx, fy, 9 + 14 * ease(ramp(u, .6, 1.6)), T);
+  if (flare) {                                                     // the spark takes the whole frame
+    const g = S.createRadialGradient(sx, fy, 0, sx, fy, 60 + 2400 * flare * flare);
+    g.addColorStop(0, "#fff"); g.addColorStop(.55, `rgba(255,248,230,${.4 + .6 * flare})`); g.addColorStop(1, "rgba(255,240,210,0)");
+    S.fillStyle = g; S.fillRect(0, 0, W, H);
+    S.globalAlpha = flare ** 3; S.fillStyle = "#fff"; S.fillRect(0, 0, W, H); S.globalAlpha = 1;
+  }
+  film(T, S, null, { vig: .55 * (1 - flare) });
+}
+
+window.film = { duration: 2.4, ready: Promise.resolve().then(() => draw(START)), frame: t => draw(START + t) };
+</script>
+</body></html>

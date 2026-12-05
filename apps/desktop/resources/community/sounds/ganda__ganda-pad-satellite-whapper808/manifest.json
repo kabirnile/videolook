@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-pad-satellite-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-pad-satellite-whapper808",
+  "name": {
+    "en": "Pad ( satellite ) @whapper808",
+    "zh-CN": "Pad ( satellite ) @whapper808",
+    "ja": "Pad ( satellite ) @whapper808",
+    "ko": "Pad ( satellite ) @whapper808",
+    "es": "Pad ( satellite ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 4303,
+  "files": [
+    "community-sound-ganda-pad-satellite-whapper808.m4a",
+    "waves/community-sound-ganda-pad-satellite-whapper808.png"
+  ]
+}

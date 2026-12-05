@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-pad-vocal-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-pad-vocal-whapper808",
+  "name": {
+    "en": "Pad ( vocal ) @whapper808",
+    "zh-CN": "Pad ( vocal ) @whapper808",
+    "ja": "Pad ( vocal ) @whapper808",
+    "ko": "Pad ( vocal ) @whapper808",
+    "es": "Pad ( vocal ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 13711,
+  "files": [
+    "community-sound-ganda-pad-vocal-whapper808.m4a",
+    "waves/community-sound-ganda-pad-vocal-whapper808.png"
+  ]
+}

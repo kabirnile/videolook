@@ -1,0 +1,23 @@
+{
+  "id": "riverisbuilding/candy-pop",
+  "category": "text",
+  "pack": "riverisbuilding/word-art",
+  "itemId": "text/candy-pop",
+  "name": {
+    "en": "Candy Pop",
+    "es": "Caramelo",
+    "ja": "キャンディポップ",
+    "ko": "캔디 팝",
+    "zh-CN": "糖果花字"
+  },
+  "about": "Pink-to-yellow candy fill with a thick white outline and a hard purple shadow. For playful highlights in vlogs and variety edits.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "variety",
+    "cute",
+    "bright"
+  ],
+  "durationMs": 0,
+  "files": []
+}

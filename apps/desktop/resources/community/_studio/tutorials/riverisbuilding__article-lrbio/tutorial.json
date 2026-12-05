@@ -1,0 +1,2047 @@
+{
+  "owner": "riverisbuilding",
+  "name": "article-lrbio",
+  "version": 1,
+  "title": "如何做出自己满意的好作品",
+  "about": "满不满意，看 AI 做出来的和你心里想的对不对得上。这篇讲怎么对齐：选好模型，给够上下文，再照选、找、说、看、存五步做。",
+  "language": "zh-CN",
+  "tags": [
+    "基础",
+    "核心",
+    "制作经验"
+  ],
+  "license": "CC-BY-4.0",
+  "body": "人人都想做出自己满意的视频。\n\n现在，做出一条视频已经不难了：交给 AI，几分钟就有。难的是做出一条**你自己满意的好作品**。\n\n这篇文章只回答一个问题：**如何做出自己满意的好作品？**\n\n我们一步一步来：\n\n1. 先弄清楚，什么是\"好作品\"，什么是\"满意\"；\n\n2. 再找出，为什么常常做不出满意的作品；\n\n3. 然后看，怎样让 AI 和你对齐；\n\n4. 再看，怎样用好一条参考视频；\n\n5. 接着是具体怎么做；\n\n6. 最后是，怎样越做越满意。\n\n### 一、什么是好作品，什么是满意\n\n先说\"好\"。\n\n好不是作品自己带着的，是被人评价出来的。同一条视频，有人看完点赞，有人两秒就划走。\n\n- 发出去的作品，由观众来评：看完、点赞、转发，就是在投票。被大众选中的，就是好作品。\n\n- 做给自己看的作品，只有你来评。\n\n再说\"满意\"。\n\n满意，就是做出来的东西，达到了你心里想要的样子。\n\n满意是主观的，只有你自己说了算。做出来的和你心里想要的对上了，你就满意；没对上，就不满意。用 AI 圈的话说，这叫\"对齐\"。\n\n![](pictures/6d1c97931da8247c8b6ab135a3519866fbb262af1e1b8b5b53e7779b5d3e7173.jpg)\n\n两者合起来：**做出自己满意的好作品，就是让成片和你心里想要的样子对齐。如果要发出去，这个样子最好向观众已经选出来的好作品看齐。**\n\n### 二、为什么常常做不出满意的作品\n\n从\"心里想要的样子\"到\"做出来的成片\"，中间隔着两道坎：\n\n1. **想清楚、说清楚**：你到底想要什么样子；\n\n2. **做出来**：把这个样子变成真正的视频。\n\n过去，大多数人卡在第二道：不会拍、不会剪、不会做特效。\n\n现在，这一道正在被 AI 迈过去。AI 每年都在变强，你交代给它的事，它会做得越来越好，假设它最终能做到满分。\n\n剩下的就是第一道。一条视频里有成千上万个决定：拍什么、每个镜头多长、镜头怎么动、字怎么出、用什么音乐、在哪一拍切。AI 做这些决定，靠两样东西：\n\n- **模型本身**：它在训练时学过海量作品，审美和各种做法已经内化在里面。但它的审美是它的，不一定是你的；不同模型之间也差别很大，同样一句话，交给不同的模型，做出来的能差很多。\n\n- **上下文**：这一次你交给它的信息，比如一个例子、你说的话、你的素材。你没给的，它只能按自己的审美去补。\n\n这两样里，只要有一样和你心里想要的不一样，做出来的就对不上，你也就不满意。\n\n![](pictures/13ad048580ad717b5ad06671b33827369f4bb6f91995fb9da666aebb807a540f.jpg)\n\n**结论：做不出满意的作品，是因为模型和上下文这两样，没有和你心里想要的对齐。**\n\n### 三、怎样让 AI 和你对齐\n\n对齐要从两头下手：模型，和上下文。\n\n**先对齐模型。** 不同模型的审美差别很大。同一句话交给几个模型各做一小段，挑一个做出来最接近你心里样子的，以后就先用它。这件事做一次就够了。目前常见排名是claude>>gemini>gpt>=其他（2026.12.2）\n\n**再对齐上下文。** 很多东西，你一眼就认得出\"就是这个感觉\"，却很难用话说出来。好在，你不需要会说专业的话。把你的偏好交给它，有三样：\n\n- **即时的偏好**：你当场说的，想要什么感觉、不要什么。比如：\"充分发挥你的审美，就要它那种干净、高级的感觉，产品换成我的咖啡，最后放我的门店地址。\"；\n\n- **预设的偏好**：别人已经整理好的审美，比如一部示例、一个技能（skill）、一套模板。你选用了它，它本身也代表了你的偏好。最省力的，是找一条\"像这样\"的视频：观众选出来的好视频，或者你自己反复看、真心喜欢的；\n\n- **你的内容**：你的产品、你的素材、你要说的话。\n\n你不用懂专业的手法，也不用学术语。把大白话变成镜头、剪辑和特效，是 AI 的事。好奇一条视频为什么好看，也可以直接问 AI，让它用大白话讲给你听。\n\n有些做法太新，模型还没学过，比如刚流行起来的某种转场，或者 VideoLook 里某个效果的具体做法。这部分由我们来补：VideoLook 会把各种效果的做法整理成技法示例，放在社区里持续更新，让 AI 做的时候有据可依。\n\n**结论：选一个审美和你接近的模型，再把你的偏好和内容交给它，AI 做出来的就会和你心里想要的尽可能对齐。**\n\n![](pictures/a73b6f630c9fd7b7ee610d90429cf3bdc92f2d09cbf7ae34753985217607fd6f.jpg)\n\n### 四、怎样用好一条参考视频\n\n直接把参考视频丢给 AI 说\"做成这样\"，做出来常常不像。AI 自己看视频，只看得到几张截图，也听不到声音：哪里切、镜头怎么动、字怎么跳出来、音乐在哪一拍，它都抓不准；你也没说要它的哪一部分。\n\n**办法是给 AI 加上\"视频复刻\"技能。** 它是 VideoLook 官方的开源技能：在社区的技能里找到\"视频复刻\"，点\"安装\"就行（[社区页面](./openfilm/video-remake/) · [GitHub](https://deducia.com/video-remake)）。装上以后，它会这样做：\n\n1. **先量**：把参考视频读清楚，每个剪切点精确到帧，每个镜头怎么动，每行字什么时候出、长什么样，人声、音乐和节拍在哪；\n\n2. **复述和计划**：用一句话复述你要什么，再列一张计划表：每一段几秒、保留什么、换成你的什么，要花钱的先报价，你同意才做；\n\n3. **分层做**：字、字幕和界面做成能改的页面，你的素材和照片在下面，需要生成的镜头最后做；\n\n4. **并排检查**：做完和原片左右并排，切点、画面、字幕、声音一项项对。\n\n![](pictures/291f4e78a686f263a437e25263e7211edefedf91e95eec7c86c26c60d335626f.jpg)\n\n下面是用它做的一条带货视频（智能体是 Claude Opus 5.5）：左边是原片，右边是同款，人和产品都是虚构的；25 个镜头的顺序、切点和字幕时间都照原片，切点最多差 1 帧。\n\n![](pictures/58ff52c10103486252ccc92be97a5cad3052721e1c69331dfeae8849dbba7ae8.jpg)\n\n*原片：Luna Rey 的蒸汽直发梳带货（YouTube，2026 年 6 月，4550 万播放），版权归原作者，放在这里只为对比。*\n\n**装上以后，你只要用大白话说你要什么。** 不用模板，也不用懂术语：\n\n```prompt\n照这条给我的咖啡做一条。照片在 assets 里，文案我写好了，音乐不要它的，先做开头 5 秒给我看。\n```\n\n只想要它的一部分，或者想换个用法，这样说就行：\n\n| 你想要的 | 你可以这样说 |\n| --- | --- |\n| 整条做同款 | 照这条给我的咖啡做一条，照片在 assets 里 |\n| 只要它的一部分 | 只要它的节奏和字幕，包括样式和动画，其他按我的来 |\n| 只学一招 | 只学这条的卡点和调色，把我旅行拍的素材剪成 20 秒 |\n| 把人换成你 | 把这条里的人换成我，照片在 assets/me.jpg |\n| 一条变多条 | 把这条做成竖屏 15 秒，再出一个英文版 |\n| 只想学它 | 这条为什么火？帮我拉个片，我想照着做一条 |\n\n能挑的部分有：节奏、开头、镜头、字幕、颜色、音乐和卡点、转场。\n\n改的时候，记住一个公式：**第几秒 + 哪里不像 + 要什么样。**\n\n```prompt\n第 2 秒的字出来太慢，要像参考里那样一下跳出来。\n```\n\n参考如果本来就是 VideoLook 社区里的作品，直接点\"做同款\"或\"参考这一段\"更省事：项目里每一步怎么做的都在。\n\n每次复刻，它都会留下一份配方。下次换产品、换语言，说一句\"照上次那个\"就行。复刻好的这一版，就是你自己的预设偏好，也可以发到社区给别人用。\n\n**结论：用好一条参考视频，就是装上视频复刻技能，用大白话说要它的什么、换成你的什么；改的时候，说第几秒、哪里不像、要什么样。**\n\n### 五、具体怎么做：五步\n\n![](pictures/4825caed130580acfdf04e96519fc79152fbf1037895162118962e79fd422688.jpg)\n\n1. **选**：选一个审美好的模型。同样一句话，不同模型做出来的差别很大。VideoLook 里可以换着用不同的 AI 和模型，挑一个最合你心意的。\n\n2. **找**：找一个\"像这样\"的例子：观众选出来的，或者你自己喜欢的。如果它是 VideoLook 社区里的作品，可以直接\"做同款\"，整个项目复制给你，也可以直接去各类社媒找你自己喜欢的例子；只想要其中一段，就\"参考这一段\"。需求简单的时候，这一步可以省掉。\n\n3. **说**：把例子、你的内容和你的话，一起交给 AI。有参考视频，就装上视频复刻技能，说要它的什么、换成你的什么（见第四节）。\n\n```prompt\n节奏和字幕照这条视频来，要它那种干净、高级的感觉。产品换成我的这款咖啡，照片在 assets 文件夹里，最后放我的门店地址。先做开头 5 秒给我看。\n```\n\n4. **看**：看成片。哪里不满意，就用大白话说哪里，只改那一处，不用从头再来。\n\n```prompt\n开头太慢了，第一秒就让咖啡出来。音乐换个轻快点的。\n```\n\n5. **存**：喜欢的作品、例子、你说过的要求，都留下来，下次接着用。\n\n### 六、怎样越做越满意\n\n每做一部，你都会多存下一些东西：一部好作品、拆开它得到的理解、你自己的取舍；发出去的，还有观众的反应。\n\n下一次，这些都可以一起交给 AI，它也能记住你的偏好。你存下的越多，你想要的样子就越清楚，也越容易说出来。\n\n![](pictures/a0e302432f5cc140d868a937dfa80786c6220284cbafc42d1908b1d9d9dfa47c.jpg)\n\n就像你刷视频一样，会有推荐系统对齐你的偏好。**做视频也一样**。慢慢地，你会有自己的感觉。**你的风格，就是你积累下来的这些东西。**\n\n**结论：把每次对齐用到的偏好存下来，下次交给 AI，它一开始就会和你对得更齐。**\n\n### 最后\n\n回到开头的问题：如何做出自己满意的好作品？\n\n**选一个审美和你接近的模型；用一个\"像这样\"的例子和你自己的话，把偏好和内容交给它；看着成片，说出哪里没对上；再把这些偏好存下来。**\n\nAI 负责把事情做出来，你负责知道自己想要什么。\n\n现在就去找一部你最想做成的视频吧。\n\n**本文持续更新**\n\n这篇文章会跟着 VideoLook 一起更新。接下来会陆续补上：\n\n- 一个从头到尾的完整案例：参考视频、交给 AI 的话、每一轮怎么改、最后的成片和项目；\n\n- 各种效果的技法示例：每种效果叫什么、看起来什么样、怎么做；\n\n- 不同模型做同一条视频的对比，模型排名也会跟着新模型更新。",
+  "doc": {
+    "v": 1,
+    "blocks": [
+      {
+        "id": "cfead5b7-89ee-410b-9e04-b7cbfed9cfb1",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "人人都想做出自己满意的视频。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "6b70576b-080b-4487-9cd8-efe6f395167e",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "现在，做出一条视频已经不难了：交给 AI，几分钟就有。难的是做出一条",
+            "type": "text",
+            "styles": {}
+          },
+          {
+            "text": "你自己满意的好作品",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "fc117c5a-b6d1-4e5b-9576-58040098a429",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这篇文章只回答一个问题：",
+            "type": "text",
+            "styles": {}
+          },
+          {
+            "text": "如何做出自己满意的好作品？",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "e708ccfb-20d7-4179-acaf-c49f8780bbcf",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "我们一步一步来：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "1d90ab24-8c34-4e63-b4a0-23980a3e5911",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "先弄清楚，什么是\"好作品\"，什么是\"满意\"；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "fafaae3e-b421-4cdf-916c-ac470ef17400",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "再找出，为什么常常做不出满意的作品；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "18191110-6008-4c67-948a-2fbc578103d9",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "然后看，怎样让 AI 和你对齐；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "568c5177-ac1d-4b43-bfe2-9fa933d1256c",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "再看，怎样用好一条参考视频；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "eadb5a8c-379d-4097-aead-71b31c07bf5a",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "接着是具体怎么做；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "cff08aed-03aa-40d5-b017-d9caf2c9156f",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "最后是，怎样越做越满意。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "ad207876-8c88-45fd-abe5-5f453b0c57b8",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "一、什么是好作品，什么是满意",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "5e5a6f0e-daf3-47e1-bc26-539bc645330c",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "先说\"好\"。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "d9d2655b-100a-4c45-954d-999938654713",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "好不是作品自己带着的，是被人评价出来的。同一条视频，有人看完点赞，有人两秒就划走。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "4cf17e6f-f347-44f3-bf2b-e0ed7e4c82eb",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "发出去的作品，由观众来评：看完、点赞、转发，就是在投票。被大众选中的，就是好作品。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "e3952b53-84db-472f-bdaf-29006f8d6ca7",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "做给自己看的作品，只有你来评。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "6fa72df0-c905-439e-b66d-3e3e221b3ecf",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "再说\"满意\"。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "7ae63266-4d7e-44a9-b354-5460b70e5f9b",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "满意，就是做出来的东西，达到了你心里想要的样子。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "6f34f8ba-7b92-4e33-ba72-02c8f80a48c8",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "满意是主观的，只有你自己说了算。做出来的和你心里想要的对上了，你就满意；没对上，就不满意。用 AI 圈的话说，这叫\"对齐\"。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "8bd78d62-145c-4a24-ba86-240d10c56249",
+        "type": "image",
+        "props": {
+          "url": "pictures/6d1c97931da8247c8b6ab135a3519866fbb262af1e1b8b5b53e7779b5d3e7173.jpg",
+          "name": "没对上就不满意，对上了才满意",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "2a3400ca-da84-4a46-9e66-86045085d855",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "两者合起来：",
+            "type": "text",
+            "styles": {}
+          },
+          {
+            "text": "做出自己满意的好作品，就是让成片和你心里想要的样子对齐。如果要发出去，这个样子最好向观众已经选出来的好作品看齐。",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "41cc4527-8482-4337-b0cc-0e1cd23949c8",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "二、为什么常常做不出满意的作品",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "0582ad5e-6d3f-4513-bf7a-a7ab618a827d",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "从\"心里想要的样子\"到\"做出来的成片\"，中间隔着两道坎：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "bf55167f-e175-4957-a63e-5386631ee450",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "想清楚、说清楚",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：你到底想要什么样子；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "d025ab56-228a-429e-b924-c022fb69c24c",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "做出来",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：把这个样子变成真正的视频。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "87092aff-5518-43bb-854f-2074033018f3",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "过去，大多数人卡在第二道：不会拍、不会剪、不会做特效。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "4a87a6dd-0bb6-448a-b8b7-f482e840d7bd",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "现在，这一道正在被 AI 迈过去。AI 每年都在变强，你交代给它的事，它会做得越来越好，假设它最终能做到满分。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "0d3aa688-0afe-431f-8990-119e3a8c1f28",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "剩下的就是第一道。一条视频里有成千上万个决定：拍什么、每个镜头多长、镜头怎么动、字怎么出、用什么音乐、在哪一拍切。AI 做这些决定，靠两样东西：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "c99ca315-ab23-44d8-801e-22759f7d6fee",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "模型本身",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：它在训练时学过海量作品，审美和各种做法已经内化在里面。但它的审美是它的，不一定是你的；不同模型之间也差别很大，同样一句话，交给不同的模型，做出来的能差很多。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "71d41265-e55d-4950-a1bf-f89c23ae4c0a",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "上下文",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：这一次你交给它的信息，比如一个例子、你说的话、你的素材。你没给的，它只能按自己的审美去补。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "def0b366-80e6-4085-97a5-a2bff7ec63c1",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这两样里，只要有一样和你心里想要的不一样，做出来的就对不上，你也就不满意。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "b6b3b526-52b7-4d51-9cbf-acb035917031",
+        "type": "image",
+        "props": {
+          "url": "pictures/13ad048580ad717b5ad06671b33827369f4bb6f91995fb9da666aebb807a540f.jpg",
+          "name": "模型和上下文两样里有一样对不上，成片就对不上",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "b613a303-c703-4394-b8c7-9008587cc323",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "结论：做不出满意的作品，是因为模型和上下文这两样，没有和你心里想要的对齐。",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "68e50c20-1363-4e78-a235-c3b561f8674d",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "三、怎样让 AI 和你对齐",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "276877cc-8e4a-4bdb-bad0-bd7423ee7754",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "对齐要从两头下手：模型，和上下文。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "f8c8c9b7-c26c-4e21-aa46-5a7485dde5be",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "先对齐模型。",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": " 不同模型的审美差别很大。同一句话交给几个模型各做一小段，挑一个做出来最接近你心里样子的，以后就先用它。这件事做一次就够了。目前常见排名是claude>>gemini>gpt>=其他（2026.12.2）",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "82fa7a5b-2fa7-4b3d-9ffe-f9e4f3d544f2",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "再对齐上下文。",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": " 很多东西，你一眼就认得出\"就是这个感觉\"，却很难用话说出来。好在，你不需要会说专业的话。把你的偏好交给它，有三样：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "487684e7-6cdc-4ee8-a3c9-ffdb0bab06e1",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "即时的偏好",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：你当场说的，想要什么感觉、不要什么。比如：\"充分发挥你的审美，就要它那种干净、高级的感觉，产品换成我的咖啡，最后放我的门店地址。\"；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "19dd0dc3-879e-46a8-a1be-6251607180a5",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "预设的偏好",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：别人已经整理好的审美，比如一部示例、一个技能（skill）、一套模板。你选用了它，它本身也代表了你的偏好。最省力的，是找一条\"像这样\"的视频：观众选出来的好视频，或者你自己反复看、真心喜欢的；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "52a3a962-6b10-49f6-991e-f901ceb417b0",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "你的内容",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：你的产品、你的素材、你要说的话。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "e70a1052-daee-43a3-8921-478545e44dd8",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "你不用懂专业的手法，也不用学术语。把大白话变成镜头、剪辑和特效，是 AI 的事。好奇一条视频为什么好看，也可以直接问 AI，让它用大白话讲给你听。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "a3305f59-e7e3-492a-9a87-ce577132f494",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "有些做法太新，模型还没学过，比如刚流行起来的某种转场，或者 VideoLook 里某个效果的具体做法。这部分由我们来补：VideoLook 会把各种效果的做法整理成技法示例，放在社区里持续更新，让 AI 做的时候有据可依。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "d4defb8f-a982-40ff-a79f-5c16569f5f5b",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "结论：选一个审美和你接近的模型，再把你的偏好和内容交给它，AI 做出来的就会和你心里想要的尽可能对齐。",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "219df866-8290-49d8-ae24-6df7f9bc978f",
+        "type": "image",
+        "props": {
+          "url": "pictures/a73b6f630c9fd7b7ee610d90429cf3bdc92f2d09cbf7ae34753985217607fd6f.jpg",
+          "name": "一条像这样的例子，加上你自己的话和你的内容",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "cd43e0b9-2219-404f-a112-4d2d7bd2a28c",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "四、怎样用好一条参考视频",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "5c840da5-3074-47b5-b7ef-17762f566ed2",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "直接把参考视频丢给 AI 说\"做成这样\"，做出来常常不像。AI 自己看视频，只看得到几张截图，也听不到声音：哪里切、镜头怎么动、字怎么跳出来、音乐在哪一拍，它都抓不准；你也没说要它的哪一部分。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "7be76632-cf59-4fbe-b7e8-0f49063efdd2",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "办法是给 AI 加上\"视频复刻\"技能。",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": " 它是 VideoLook 官方的开源技能：在社区的技能里找到\"视频复刻\"，点\"安装\"就行（",
+            "type": "text",
+            "styles": {}
+          },
+          {
+            "href": "./openfilm/video-remake/",
+            "type": "link",
+            "content": [
+              {
+                "text": "社区页面",
+                "type": "text",
+                "styles": {}
+              }
+            ]
+          },
+          {
+            "text": " · ",
+            "type": "text",
+            "styles": {}
+          },
+          {
+            "href": "https://deducia.com/video-remake",
+            "type": "link",
+            "content": [
+              {
+                "text": "GitHub",
+                "type": "text",
+                "styles": {}
+              }
+            ]
+          },
+          {
+            "text": "）。装上以后，它会这样做：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "91f1852c-c44a-437c-91b2-322eea53161c",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "先量",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：把参考视频读清楚，每个剪切点精确到帧，每个镜头怎么动，每行字什么时候出、长什么样，人声、音乐和节拍在哪；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "6d4eb9c9-696c-411f-b6e0-ce2efac60862",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "复述和计划",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：用一句话复述你要什么，再列一张计划表：每一段几秒、保留什么、换成你的什么，要花钱的先报价，你同意才做；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "b049c6ab-0cde-4df9-915a-46f267390924",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "分层做",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：字、字幕和界面做成能改的页面，你的素材和照片在下面，需要生成的镜头最后做；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "be621eef-dbad-4010-90fd-8374fc73d1b0",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "并排检查",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：做完和原片左右并排，切点、画面、字幕、声音一项项对。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "94a305e7-711f-4e35-9c40-c972e538d9d2",
+        "type": "image",
+        "props": {
+          "url": "pictures/291f4e78a686f263a437e25263e7211edefedf91e95eec7c86c26c60d335626f.jpg",
+          "name": "把参考视频一段一段拆开，用大白话讲清楚",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "3e348aa3-0243-4642-a7f6-6bafeba0d1e9",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "下面是用它做的一条带货视频（智能体是 Claude Opus 5.5）：左边是原片，右边是同款，人和产品都是虚构的；25 个镜头的顺序、切点和字幕时间都照原片，切点最多差 1 帧。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "9d2e2bfa-452f-4219-980b-12a13e1d46c8",
+        "type": "image",
+        "props": {
+          "url": "pictures/58ff52c10103486252ccc92be97a5cad3052721e1c69331dfeae8849dbba7ae8.jpg",
+          "name": "左：原片。右：用视频复刻技能做的同款，人和产品都是虚构的，镜头一一对应",
+          "caption": "",
+          "showPreview": true,
+          "previewWidth": 600,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "cd74bf66-d974-436a-950a-f7d350d4d850",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "原片：Luna Rey 的蒸汽直发梳带货（YouTube，2026 年 6 月，4550 万播放），版权归原作者，放在这里只为对比。",
+            "type": "text",
+            "styles": {
+              "italic": true
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "74977488-3d3e-4c2e-9acc-9e319a497329",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "装上以后，你只要用大白话说你要什么。",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": " 不用模板，也不用懂术语：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "30275b4c-648a-4c63-9ebb-cebfc73d7d4e",
+        "type": "prompt",
+        "props": {},
+        "content": [
+          {
+            "text": "照这条给我的咖啡做一条。照片在 assets 里，文案我写好了，音乐不要它的，先做开头 5 秒给我看。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "c41d2a86-10d0-49f3-8b75-f26f0b515bd9",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "只想要它的一部分，或者想换个用法，这样说就行：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "ccc1fcab-7ccf-4207-8266-8e6eefd71656",
+        "type": "table",
+        "props": {
+          "textColor": "default"
+        },
+        "content": {
+          "rows": [
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "你想要的",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "你可以这样说",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "整条做同款",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "照这条给我的咖啡做一条，照片在 assets 里",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "只要它的一部分",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "只要它的节奏和字幕，包括样式和动画，其他按我的来",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "只学一招",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "只学这条的卡点和调色，把我旅行拍的素材剪成 20 秒",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "把人换成你",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "把这条里的人换成我，照片在 assets/me.jpg",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "一条变多条",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "把这条做成竖屏 15 秒，再出一个英文版",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "只想学它",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "这条为什么火？帮我拉个片，我想照着做一条",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "tableContent",
+          "headerRows": 1,
+          "columnWidths": [
+            null,
+            null
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "cedb2947-cc34-4e1b-8bd0-3c38183697e7",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "能挑的部分有：节奏、开头、镜头、字幕、颜色、音乐和卡点、转场。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "ef7ccda8-f59d-4fc8-9be3-5c02b68614d3",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "改的时候，记住一个公式：",
+            "type": "text",
+            "styles": {}
+          },
+          {
+            "text": "第几秒 + 哪里不像 + 要什么样。",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "ac8318cb-5ec4-4dcd-be2a-e0561b98d69c",
+        "type": "prompt",
+        "props": {},
+        "content": [
+          {
+            "text": "第 2 秒的字出来太慢，要像参考里那样一下跳出来。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "0a9f107f-0d3e-4ebe-94d9-7561bdfde20f",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "参考如果本来就是 VideoLook 社区里的作品，直接点\"做同款\"或\"参考这一段\"更省事：项目里每一步怎么做的都在。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "3cf31a1b-0a5e-4a33-bbe5-d07d9d1a3869",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "每次复刻，它都会留下一份配方。下次换产品、换语言，说一句\"照上次那个\"就行。复刻好的这一版，就是你自己的预设偏好，也可以发到社区给别人用。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "1115eea2-4285-48c9-9393-3fe2e3e2275f",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "结论：用好一条参考视频，就是装上视频复刻技能，用大白话说要它的什么、换成你的什么；改的时候，说第几秒、哪里不像、要什么样。",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "d41bf023-47b0-4bb9-a84d-29782a1ddce0",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "五、具体怎么做：五步",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "5db6011b-f4a8-464b-b36d-9cc5cba1b038",
+        "type": "image",
+        "props": {
+          "url": "pictures/4825caed130580acfdf04e96519fc79152fbf1037895162118962e79fd422688.jpg",
+          "name": "五步：选、找、说、看、存",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "ba58355d-b070-45d7-a2e1-c41427c3fbaf",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "选",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：选一个审美好的模型。同样一句话，不同模型做出来的差别很大。VideoLook 里可以换着用不同的 AI 和模型，挑一个最合你心意的。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "b9e529a2-b3d2-4722-8678-58aff2de9963",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "找",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：找一个\"像这样\"的例子：观众选出来的，或者你自己喜欢的。如果它是 VideoLook 社区里的作品，可以直接\"做同款\"，整个项目复制给你，也可以直接去各类社媒找你自己喜欢的例子；只想要其中一段，就\"参考这一段\"。需求简单的时候，这一步可以省掉。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "3ecc355d-d9f5-4ba8-9407-ce0d1b9cd20d",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "说",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：把例子、你的内容和你的话，一起交给 AI。有参考视频，就装上视频复刻技能，说要它的什么、换成你的什么（见第四节）。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": [
+          {
+            "id": "f2e5d906-44a5-4146-a34f-3e340bbe88a1",
+            "type": "prompt",
+            "props": {},
+            "content": [
+              {
+                "text": "节奏和字幕照这条视频来，要它那种干净、高级的感觉。产品换成我的这款咖啡，照片在 assets 文件夹里，最后放我的门店地址。先做开头 5 秒给我看。",
+                "type": "text",
+                "styles": {}
+              }
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "a1809fcc-315c-4389-8a47-b1bd8eb0f60d",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "看",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：看成片。哪里不满意，就用大白话说哪里，只改那一处，不用从头再来。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": [
+          {
+            "id": "bbf933a1-d617-4e0f-88d9-3179396373ab",
+            "type": "prompt",
+            "props": {},
+            "content": [
+              {
+                "text": "开头太慢了，第一秒就让咖啡出来。音乐换个轻快点的。",
+                "type": "text",
+                "styles": {}
+              }
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "4117fe7e-b18c-4223-9651-329dc09be859",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "存",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：喜欢的作品、例子、你说过的要求，都留下来，下次接着用。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "db99edd7-5abb-4d90-ae92-ed8ce3cc1cec",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "六、怎样越做越满意",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "2458b4d5-21fd-4157-bcb8-a4f2074f6a31",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "每做一部，你都会多存下一些东西：一部好作品、拆开它得到的理解、你自己的取舍；发出去的，还有观众的反应。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "3cbc4e70-ae3c-4d56-936c-5c41fc3ad25a",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "下一次，这些都可以一起交给 AI，它也能记住你的偏好。你存下的越多，你想要的样子就越清楚，也越容易说出来。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "b7ff6a95-8515-42fd-a255-2c436fe51547",
+        "type": "image",
+        "props": {
+          "url": "pictures/a0e302432f5cc140d868a937dfa80786c6220284cbafc42d1908b1d9d9dfa47c.jpg",
+          "name": "存下的偏好越多，AI 一开始就对得越齐",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "81f6a9f3-2a08-4cf6-8460-bee8623173c5",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "就像你刷视频一样，会有推荐系统对齐你的偏好。",
+            "type": "text",
+            "styles": {}
+          },
+          {
+            "text": "做视频也一样",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "。慢慢地，你会有自己的感觉。",
+            "type": "text",
+            "styles": {}
+          },
+          {
+            "text": "你的风格，就是你积累下来的这些东西。",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "f54040e5-b39e-4306-aa57-d61e0f70d256",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "结论：把每次对齐用到的偏好存下来，下次交给 AI，它一开始就会和你对得更齐。",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "5038ee9f-e10a-4179-84fe-d8bb5bef4cf7",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "最后",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "7242f4f5-6855-47b0-9808-a97fde70d28c",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "回到开头的问题：如何做出自己满意的好作品？",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "56b755e6-814b-4613-9746-1cff0fde118c",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "选一个审美和你接近的模型；用一个\"像这样\"的例子和你自己的话，把偏好和内容交给它；看着成片，说出哪里没对上；再把这些偏好存下来。",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "33c6aab0-81bc-4e8d-b7ec-e1197e74bd30",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "AI 负责把事情做出来，你负责知道自己想要什么。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "5c4f74e4-e8ed-49a8-b94c-bd2baf339412",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "现在就去找一部你最想做成的视频吧。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "2f38c7b5-909a-4f46-a471-2f228aec087f",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "本文持续更新",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "417047e2-a12f-4c45-a969-77c01a967f78",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这篇文章会跟着 VideoLook 一起更新。接下来会陆续补上：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "e04faf75-eed4-44fd-b54b-95aa9feeace4",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "一个从头到尾的完整案例：参考视频、交给 AI 的话、每一轮怎么改、最后的成片和项目；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "a4377dac-2629-4190-bdf9-122660f0538a",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "各种效果的技法示例：每种效果叫什么、看起来什么样、怎么做；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "a90363b1-d7d9-4313-a9d4-29dcf18a6efb",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "不同模型做同一条视频的对比，模型排名也会跟着新模型更新。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "type": "tutorial",
+  "languages": [
+    "zh-CN"
+  ],
+  "cover": "./cover.jpg",
+  "pictures": [
+    {
+      "path": "pictures/6d1c97931da8247c8b6ab135a3519866fbb262af1e1b8b5b53e7779b5d3e7173.jpg",
+      "url": "./6d1c97931da8247c8b6ab135a3519866fbb262af1e1b8b5b53e7779b5d3e7173.jpg"
+    },
+    {
+      "path": "pictures/13ad048580ad717b5ad06671b33827369f4bb6f91995fb9da666aebb807a540f.jpg",
+      "url": "./13ad048580ad717b5ad06671b33827369f4bb6f91995fb9da666aebb807a540f.jpg"
+    },
+    {
+      "path": "pictures/a73b6f630c9fd7b7ee610d90429cf3bdc92f2d09cbf7ae34753985217607fd6f.jpg",
+      "url": "./a73b6f630c9fd7b7ee610d90429cf3bdc92f2d09cbf7ae34753985217607fd6f.jpg"
+    },
+    {
+      "path": "pictures/291f4e78a686f263a437e25263e7211edefedf91e95eec7c86c26c60d335626f.jpg",
+      "url": "./291f4e78a686f263a437e25263e7211edefedf91e95eec7c86c26c60d335626f.jpg"
+    },
+    {
+      "path": "pictures/58ff52c10103486252ccc92be97a5cad3052721e1c69331dfeae8849dbba7ae8.jpg",
+      "url": "./58ff52c10103486252ccc92be97a5cad3052721e1c69331dfeae8849dbba7ae8.jpg"
+    },
+    {
+      "path": "pictures/4825caed130580acfdf04e96519fc79152fbf1037895162118962e79fd422688.jpg",
+      "url": "./4825caed130580acfdf04e96519fc79152fbf1037895162118962e79fd422688.jpg"
+    },
+    {
+      "path": "pictures/a0e302432f5cc140d868a937dfa80786c6220284cbafc42d1908b1d9d9dfa47c.jpg",
+      "url": "./a0e302432f5cc140d868a937dfa80786c6220284cbafc42d1908b1d9d9dfa47c.jpg"
+    }
+  ],
+  "at": "2026-12-03T10:49:55.403Z"
+}

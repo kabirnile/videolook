@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-key-slay-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-key-slay-whapper808",
+  "name": {
+    "en": "Key ( slay ) @whapper808",
+    "zh-CN": "Key ( slay ) @whapper808",
+    "ja": "Key ( slay ) @whapper808",
+    "ko": "Key ( slay ) @whapper808",
+    "es": "Key ( slay ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 9053,
+  "files": [
+    "community-sound-ganda-key-slay-whapper808.m4a",
+    "waves/community-sound-ganda-key-slay-whapper808.png"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/energizing",
+  "category": "music",
+  "pack": "riverisbuilding/music",
+  "itemId": "music/energizing",
+  "name": {
+    "en": "Energizing",
+    "es": "Con energía",
+    "ja": "エナジー",
+    "ko": "에너지",
+    "zh-CN": "活力满满"
+  },
+  "about": "An energetic, positive track for product videos, sport and promos.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "upbeat",
+    "energetic",
+    "product"
+  ],
+  "durationMs": 127300,
+  "files": [
+    "community-music-energizing.m4a",
+    "waves/community-music-energizing.png"
+  ]
+}

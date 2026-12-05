@@ -1,0 +1,27 @@
+{
+  "id": "riverisbuilding/crown",
+  "category": "stickers",
+  "pack": "riverisbuilding/stickers",
+  "itemId": "sticker/crown",
+  "name": {
+    "en": "Gold Crown",
+    "es": "Corona dorada",
+    "ja": "金の王冠",
+    "ko": "금관",
+    "zh-CN": "金色皇冠"
+  },
+  "about": "A shiny gold crown with jewels. For winners, the best pick and royalty jokes.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "crown",
+    "winner",
+    "gold"
+  ],
+  "durationMs": 3000,
+  "files": [
+    "files/sticker.html",
+    "files/sticker.png",
+    "saved.json"
+  ]
+}

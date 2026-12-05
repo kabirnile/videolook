@@ -1,0 +1,47 @@
+{
+  "about": "Where the hand went in make/recordings/rec-s6.mjs, in css px of its 1600 × 1000 window: s6.html draws it there.",
+  "folder": [
+    1358.75,
+    149.875
+  ],
+  "clip": [
+    1522,
+    149.875
+  ],
+  "clipBox": [
+    1460,
+    115,
+    124,
+    69.75
+  ],
+  "drop": [
+    438,
+    867
+  ],
+  "ruler": [
+    535.4453125,
+    785.5
+  ],
+  "edge": [
+    715,
+    867
+  ],
+  "edgeTo": [
+    718,
+    867
+  ],
+  "more": [
+    1577,
+    16
+  ],
+  "menu": [
+    1510.5,
+    54.75
+  ],
+  "dialog": [
+    360,
+    180,
+    880,
+    640
+  ]
+}

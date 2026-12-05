@@ -1,0 +1,245 @@
+{
+  "id": "user_0ba0bmqz/helpy-media-music-video-demo",
+  "category": "films",
+  "title": "HELPY Media - Music Video Demo",
+  "description": "A video demo of the animation services that we can provide in different design and style.",
+  "owner": "user_0ba0bmqz",
+  "name": "helpy-media-music-video-demo",
+  "duration": 96.5,
+  "categoryTag": null,
+  "manifest": "f1689a93d94b540160435c306dbcc34e145a2d8164a95cfdd4f4a091d7c04822",
+  "files": [
+    {
+      "path": ".openfilm/settings.json",
+      "bytes": 101,
+      "sha256": "5c201f50e2ac33fde48fe22b576b8268297b5eed6756d74b8b6464dfab1f5b4b"
+    },
+    {
+      "path": "00-hook.html",
+      "bytes": 32342,
+      "sha256": "5809536aa3c42810e54be936afcd3eb875dfe814ad8c30d0a4bc51d082623baf"
+    },
+    {
+      "path": "01-real.html",
+      "bytes": 23516,
+      "sha256": "29aaeac78be2c236c5c6e292c5051ab746d5c25f7b759cf6841078d16b50f1fe"
+    },
+    {
+      "path": "02-sketch.html",
+      "bytes": 30465,
+      "sha256": "c4bbd549b2d684a7a508d1ef9fb6d237d234e42b67c3bb711d8e3224b9993bae"
+    },
+    {
+      "path": "03-ink.html",
+      "bytes": 21475,
+      "sha256": "34f147e50b4bc3413f438249a9983bce97041fb0170e4a91981d1a8400b64ca9"
+    },
+    {
+      "path": "04-neon.html",
+      "bytes": 18966,
+      "sha256": "3999a2c86a006e87c46fdf36f49dc98ef6f03a3dc4d89336a6277309733a56b9"
+    },
+    {
+      "path": "05-break.html",
+      "bytes": 17697,
+      "sha256": "38bd1a4a82e1a00dd37b67526ceffe95ae6f48ee95f121a18329f8c06fdecf3c"
+    },
+    {
+      "path": "06-pixel.html",
+      "bytes": 961,
+      "sha256": "464ebe0769b6e444eed27ab29670388edb6ae3baafc6edbc20564b315c57e2a1"
+    },
+    {
+      "path": "07-paper.html",
+      "bytes": 16597,
+      "sha256": "632a81c3ca1428c2f9172eb9e1b5627023f7a9b01f8ec5f31a26c6e4ade12674"
+    },
+    {
+      "path": "08-flight.html",
+      "bytes": 20642,
+      "sha256": "386ca5767f0c76502b4adefaf9136f500fd2b662b63d7a5b6df72f0b9d04ca10"
+    },
+    {
+      "path": "09-riser.html",
+      "bytes": 6809,
+      "sha256": "d98d9bda83bab4fccc55a238cf4361845c5f7230810863ad197d36eeaf5f2834"
+    },
+    {
+      "path": "10-chorus.html",
+      "bytes": 1928,
+      "sha256": "2cd035c9950acef256255d32b05560e4a6df8911231de17ad489ef1acb0d7dcd"
+    },
+    {
+      "path": "11-reveal.html",
+      "bytes": 702,
+      "sha256": "7136fc8107653d1c94c6497adfd930c1fb759ab837a324232ef4f7fd674fb8a2"
+    },
+    {
+      "path": "12-end.html",
+      "bytes": 868,
+      "sha256": "c45bed608b3ec8a31861e387e03c0db53bcd1c89952fa0329f2dbd6a8dad40f3"
+    },
+    {
+      "path": "assets/8-bit-coin-blip-310f34.mp3",
+      "bytes": 40586,
+      "sha256": "310f34931e749429bc3ff36c70404e7bea7b101c4a046b1589df305c72f6a81a"
+    },
+    {
+      "path": "assets/8-bit-power-up-blip-81fc23.mp3",
+      "bytes": 12164,
+      "sha256": "81fc234c06bc9a8bba4535e7dc068a912f48c1375607e77331eda7ec2f59efa2"
+    },
+    {
+      "path": "assets/arcade-start-button-6734a3.mp3",
+      "bytes": 13836,
+      "sha256": "6734a34b3838b3c2007e3650d2d61c6703cc3e6d760ca2472019a5da7e063247"
+    },
+    {
+      "path": "assets/brush-stroke-on-silk-c6f9fd.mp3",
+      "bytes": 18434,
+      "sha256": "c6f9fd0854119f593a7de3495abcd03da63e2fa13100a90f75a1e2115889ad0a"
+    },
+    {
+      "path": "assets/camera-shutter-click-abfb04.mp3",
+      "bytes": 8821,
+      "sha256": "abfb046521acc580592ae70da55c5d3aa4941fb0036f868eb8793b568feff142"
+    },
+    {
+      "path": "assets/card-flip-pop-7ae5eb.mp3",
+      "bytes": 40586,
+      "sha256": "7ae5eb9b19548d773e2444820f95910a891181e55457065df5d2650eda54f3a0"
+    },
+    {
+      "path": "assets/downward-air-swoosh-90c9aa.mp3",
+      "bytes": 17180,
+      "sha256": "90c9aa28dd19ac12266be32348b9b722699b74ed7ca83ea333ab9c37915ac732"
+    },
+    {
+      "path": "assets/electric-short-circuit-glitch-becd4c.mp3",
+      "bytes": 8821,
+      "sha256": "becd4c5fab156e576bfaf484339810278126943a98ed052297bfb4357c055a19"
+    },
+    {
+      "path": "assets/fonts/LibreBaskerville-Italic.ttf",
+      "bytes": 172212,
+      "sha256": "8f06984bb4162917d71aeea01e8a7c11db5e897205b9442ca5fb044f5309fdcc"
+    },
+    {
+      "path": "assets/fonts/Teko-Bold.ttf",
+      "bytes": 305800,
+      "sha256": "59792b165cc69531ab87304792c4021f68271b24fb38660b965e84a0caa64e65"
+    },
+    {
+      "path": "assets/fonts/hershey-script.json",
+      "bytes": 71033,
+      "sha256": "2b484486d657e77d1d2099e900726430fcf2056f13c011d120c9a687d5047864"
+    },
+    {
+      "path": "assets/glass-chime-glint-a8f1e4.mp3",
+      "bytes": 8821,
+      "sha256": "a8f1e4ff87ee812110093716b4c36c35491122c2dbcdbb8c684341661a41d014"
+    },
+    {
+      "path": "assets/helpy-logo-white.png",
+      "bytes": 42259,
+      "sha256": "e3eeb8a2f45313c408670370a6f64143289c031d99de2bbc038b900a32ea5bda"
+    },
+    {
+      "path": "assets/helpy-song.vtt",
+      "bytes": 2902,
+      "sha256": "60076eb7986ec178238275e6fd461477bdaaa8ba1f303171b8efe5e5f11bc98d"
+    },
+    {
+      "path": "assets/helpy-song.wav",
+      "bytes": 18528148,
+      "sha256": "1488e9016f352cb126c092b945aea03637413f5ad4845866625ede80f402a20c"
+    },
+    {
+      "path": "assets/magnetic-snap-click-9a8277.mp3",
+      "bytes": 40586,
+      "sha256": "9a82771e97b8ca34ef60e16cb07c3118bd04ef6ad6b116eac8fc42410dce53ce"
+    },
+    {
+      "path": "assets/misty-rising-whoosh-fadfd7.mp3",
+      "bytes": 26793,
+      "sha256": "fadfd73d1b13881da1a50d2ce1d772953eaf30fc8ada9a4c3779d3a9c3729cdd"
+    },
+    {
+      "path": "assets/neon-sign-lighting-up-06d661.mp3",
+      "bytes": 12164,
+      "sha256": "06d6610ff23a1d5eb9ef7b6deaabc36b4f7f1191fb49beee7845fca6c2ed6da8"
+    },
+    {
+      "path": "assets/paper-fold-crease-b94adc.mp3",
+      "bytes": 40586,
+      "sha256": "b94adc3dd12e5500581d7cc08ea6b34c7062829b07033b2658c9c53da3605f5d"
+    },
+    {
+      "path": "assets/paper-scissor-snip-a75a47.mp3",
+      "bytes": 40586,
+      "sha256": "a75a47e46d55807312a630178a534b42454932b8bb613774a0b987e9ddb10c8b"
+    },
+    {
+      "path": "assets/pencil-scribble-on-paper-9f8298.mp3",
+      "bytes": 40586,
+      "sha256": "9f82984306e8d8db84d7a6b32b106ee5abe65258761e1a03027ea45f0a9741d9"
+    },
+    {
+      "path": "assets/shimmering-chime-reveal-d0860f.mp3",
+      "bytes": 10493,
+      "sha256": "d0860f174565dff553a7c49f3f1f062325bfee29b558a75d8c9cf29ef896fa5e"
+    },
+    {
+      "path": "assets/single-water-drop-f46964.mp3",
+      "bytes": 40586,
+      "sha256": "f46964c83abc7d9a93964883180599aa97a8f440e5c12510241bac3890240c12"
+    },
+    {
+      "path": "assets/soft-dreamy-whoosh-78718f.mp3",
+      "bytes": 40586,
+      "sha256": "78718f9f99c984fe89b5546c2633f367b753f7857b93e8a1fb44a64e06601cb8"
+    },
+    {
+      "path": "captions/captions.vtt",
+      "bytes": 5678,
+      "sha256": "a46de8c6676ddbbbae1e3c77639c82e188b80de18954fa68ffb60e98f78a0ab4"
+    },
+    {
+      "path": "draft.css",
+      "bytes": 2110,
+      "sha256": "612fdff57f3c0f6307ecad31bbbf9b8760892cb6eb70c399a45650917b47c63e"
+    },
+    {
+      "path": "draft.js",
+      "bytes": 4477,
+      "sha256": "e8162d7d569ce8cb54179ac12f07d22a1909ebe334b22c2f27353a696c9426ea"
+    },
+    {
+      "path": "editor.js",
+      "bytes": 17025,
+      "sha256": "af3e71111a95ec702641c2bb93dfcb81cc70b6cdc12f32bd9712269e5a286595"
+    },
+    {
+      "path": "film.html",
+      "bytes": 5828,
+      "sha256": "b2a353da95c3f6e063b296e2586f775f10d4364ce7c250180619136f32e2bd98"
+    },
+    {
+      "path": "kit.js",
+      "bytes": 25469,
+      "sha256": "4aa67452b2e0ad8b1fd5dd8e6446102b28b872efc96a47d7a7b2b0a9dbd79821"
+    },
+    {
+      "path": "panels.js",
+      "bytes": 24839,
+      "sha256": "9a525178ccd72482e101c5493ca8aaaee196626fdcabf99a7f50ab3d59ff0e66"
+    },
+    {
+      "path": "pixel.js",
+      "bytes": 12316,
+      "sha256": "f9828b7139b2a9e571ab42065f1255ab7e78fb70ad5199fc29cf476cdf741735"
+    }
+  ],
+  "poster": "poster.jpg",
+  "preview": "preview.mp4"
+}

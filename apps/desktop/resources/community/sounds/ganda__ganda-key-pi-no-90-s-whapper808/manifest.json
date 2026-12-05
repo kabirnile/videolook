@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-key-pi-no-90-s-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-key-pi-no-90-s-whapper808",
+  "name": {
+    "en": "Key ( pi#no 90`s ) @whapper808",
+    "zh-CN": "Key ( pi#no 90`s ) @whapper808",
+    "ja": "Key ( pi#no 90`s ) @whapper808",
+    "ko": "Key ( pi#no 90`s ) @whapper808",
+    "es": "Key ( pi#no 90`s ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 13714,
+  "files": [
+    "community-sound-ganda-key-pi-no-90-s-whapper808.m4a",
+    "waves/community-sound-ganda-key-pi-no-90-s-whapper808.png"
+  ]
+}

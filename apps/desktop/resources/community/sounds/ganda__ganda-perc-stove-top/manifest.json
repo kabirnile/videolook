@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-perc-stove-top",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-perc-stove-top",
+  "name": {
+    "en": "perc   stove top",
+    "zh-CN": "perc   stove top",
+    "ja": "perc   stove top",
+    "ko": "perc   stove top",
+    "es": "perc   stove top"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 2206,
+  "files": [
+    "community-sound-ganda-perc-stove-top.m4a",
+    "waves/community-sound-ganda-perc-stove-top.png"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-fx-benji-trap-2-0-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-fx-benji-trap-2-0-whapper808",
+  "name": {
+    "en": "FX ( benji trap 2.0 ) @whapper808",
+    "zh-CN": "FX ( benji trap 2.0 ) @whapper808",
+    "ja": "FX ( benji trap 2.0 ) @whapper808",
+    "ko": "FX ( benji trap 2.0 ) @whapper808",
+    "es": "FX ( benji trap 2.0 ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 5632,
+  "files": [
+    "community-sound-ganda-fx-benji-trap-2-0-whapper808.m4a",
+    "waves/community-sound-ganda-fx-benji-trap-2-0-whapper808.png"
+  ]
+}

@@ -1,0 +1,281 @@
+WEBVTT
+
+NOTE Captions of what is said in the film, made again of it after cuts. 84b8b842
+
+REGION
+id:main
+width:100%
+lines:3
+regionanchor:50%,100%
+viewportanchor:50%,94%
+
+STYLE
+::cue { font: 800 4.3cqmin/1.45 -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; color: #ffffff; background: none; -webkit-text-stroke: 0.08em #000000; paint-order: stroke fill; text-shadow: 0em 0.03em 0.08em rgba(0,0,0,0.6); letter-spacing: 0.01em; }
+
+c1
+00:00:00.420 --> 00:00:02.580 region:main align:center
+<00:00:00.420>To <00:00:00.660>never <00:00:00.980>edit <00:00:01.260>a <00:00:01.380>video <00:00:01.940>again
+
+c2
+00:00:02.580 --> 00:00:04.900 region:main align:center
+<00:00:02.580>I <00:00:02.780>built <00:00:02.980>a <00:00:03.140>general-purpose <00:00:03.940>video <00:00:04.500>agent.
+
+c3
+00:00:05.220 --> 00:00:06.580 region:main align:center
+<00:00:05.220>It <00:00:05.500>turns <00:00:05.780>Codex
+
+c4
+00:00:06.580 --> 00:00:07.360 region:main align:center
+<00:00:06.580>Claude <00:00:06.900>Code
+
+c5
+00:00:07.700 --> 00:00:10.460 region:main align:center
+<00:00:07.700>or <00:00:07.980>literally <00:00:08.540>any <00:00:08.860>AI <00:00:09.380>agent <00:00:09.660>into <00:00:09.980>a <00:00:10.060>video
+
+c6
+00:00:10.460 --> 00:00:11.020 region:main align:center
+editor.
+
+c7
+00:00:12.100 --> 00:00:13.860 region:main align:center
+<00:00:12.100>It's <00:00:12.340>called <00:00:12.740>VideoLook.
+
+c8
+00:00:13.860 --> 00:00:15.460 region:main align:center
+<00:00:13.860>Free, <00:00:14.420>open <00:00:14.820>source
+
+c9
+00:00:15.460 --> 00:00:16.820 region:main align:center
+<00:00:15.460>MIT <00:00:16.020>licensed.
+
+c10
+00:00:16.950 --> 00:00:18.310 region:main align:center
+<00:00:16.950>Tell <00:00:17.230>it <00:00:17.350>what <00:00:17.510>you <00:00:17.670>want.
+
+c11
+00:00:18.310 --> 00:00:19.510 region:main align:center
+<00:00:18.310>It <00:00:18.470>cuts <00:00:18.750>the <00:00:18.950>ums
+
+c12
+00:00:19.510 --> 00:00:20.590 region:main align:center
+<00:00:19.510>picks <00:00:19.790>the <00:00:19.910>shots
+
+c13
+00:00:20.590 --> 00:00:21.630 region:main align:center
+<00:00:20.590>adds <00:00:20.790>captions
+
+c14
+00:00:21.630 --> 00:00:23.110 region:main align:center
+<00:00:21.630>B-roll, <00:00:22.310>color
+
+c15
+00:00:23.110 --> 00:00:23.990 region:main align:center
+<00:00:23.110>motion <00:00:23.350>graphics
+
+c16
+00:00:23.990 --> 00:00:25.510 region:main align:center
+<00:00:23.990>voice <00:00:24.390>and <00:00:24.550>music.
+
+c17
+00:00:25.510 --> 00:00:26.470 region:main align:center
+<00:00:25.510>Product <00:00:25.830>videos
+
+c18
+00:00:26.470 --> 00:00:27.990 region:main align:center
+<00:00:26.470>ads, <00:00:27.110>explainers
+
+c19
+00:00:27.990 --> 00:00:28.870 region:main align:center
+<00:00:27.990>picture <00:00:28.310>books
+
+c20
+00:00:28.870 --> 00:00:30.470 region:main align:center
+<00:00:28.870>lessons, <00:00:29.430>music <00:00:29.670>videos
+
+c21
+00:00:30.470 --> 00:00:31.350 region:main align:center
+<00:00:30.470>it <00:00:30.630>does <00:00:30.870>it <00:00:31.070>all.
+
+c22
+00:00:31.914 --> 00:00:33.104 region:main align:center
+<00:00:31.914>Don't <00:00:32.234>love <00:00:32.554>something?
+
+c23
+00:00:33.444 --> 00:00:34.234 region:main align:center
+<00:00:33.444>Just <00:00:33.684>click <00:00:34.044>it.
+
+c24
+00:00:35.024 --> 00:00:35.504 region:main align:center
+<00:00:35.024>Move <00:00:35.264>it.
+
+c25
+00:00:35.944 --> 00:00:36.544 region:main align:center
+<00:00:35.944>Scale <00:00:36.384>it.
+
+c26
+00:00:36.894 --> 00:00:37.484 region:main align:center
+<00:00:36.894>Turn <00:00:37.214>it.
+
+c27
+00:00:37.744 --> 00:00:38.294 region:main align:center
+<00:00:37.744>Color <00:00:38.064>it.
+
+c28
+00:00:38.964 --> 00:00:40.424 region:main align:center
+<00:00:38.964>Everything <00:00:39.364>else <00:00:39.564>is <00:00:39.684>on <00:00:39.804>the <00:00:39.924>right.
+
+c29
+00:00:41.344 --> 00:00:42.404 region:main align:center
+<00:00:41.344>Not <00:00:41.624>just <00:00:41.984>text...
+
+c30
+00:00:42.694 --> 00:00:44.104 region:main align:center
+<00:00:42.694>shapes <00:00:43.014>and <00:00:43.174>video <00:00:43.494>too.
+
+c31
+00:00:45.064 --> 00:00:46.264 region:main align:center
+<00:00:45.064>Can't <00:00:45.304>explain <00:00:45.784>it?
+
+c32
+00:00:46.264 --> 00:00:47.224 region:main align:center
+<00:00:46.264>Draw <00:00:46.504>a <00:00:46.784>box,
+
+c33
+00:00:47.224 --> 00:00:48.024 region:main align:center
+<00:00:47.224>tell <00:00:47.384>your <00:00:47.544>agent
+
+c34
+00:00:48.214 --> 00:00:49.054 region:main align:center
+<00:00:48.214>and <00:00:48.294>it's <00:00:48.494>fixed.
+
+c35
+00:00:50.164 --> 00:00:51.774 region:main align:center
+<00:00:50.164>Getting <00:00:50.564>started <00:00:51.044>is <00:00:51.204>easy.
+
+c36
+00:00:52.234 --> 00:00:54.184 region:main align:center
+<00:00:52.234>Paste <00:00:52.554>this <00:00:52.714>one <00:00:52.954>line <00:00:53.234>into <00:00:53.434>your <00:00:53.594>agent
+
+c37
+00:00:54.504 --> 00:00:56.134 region:main align:center
+<00:00:54.504>then <00:00:54.784>tell <00:00:54.984>it <00:00:55.104>what <00:00:55.264>video <00:00:55.584>you <00:00:55.744>want.
+
+c38
+00:00:56.764 --> 00:00:58.504 region:main align:center
+<00:00:56.764>The <00:00:56.924>editor <00:00:57.324>opens <00:00:57.724>by <00:00:57.884>itself
+
+c39
+00:00:58.714 --> 00:00:59.874 region:main align:center
+<00:00:58.714>and <00:00:58.834>the <00:00:58.914>film <00:00:59.234>builds
+
+c40
+00:00:59.874 --> 00:01:00.834 region:main align:center
+<00:00:59.874>piece <00:01:00.194>by <00:01:00.554>piece.
+
+c41
+00:01:01.384 --> 00:01:02.424 region:main align:center
+<00:01:01.384>Change <00:01:01.584>your <00:01:01.704>mind?
+
+c42
+00:01:02.424 --> 00:01:03.514 region:main align:center
+<00:01:02.424>Stop <00:01:02.664>it <00:01:02.824>anytime
+
+c43
+00:01:03.974 --> 00:01:05.854 region:main align:center
+<00:01:03.974>or <00:01:04.254>jump <00:01:04.574>in <00:01:04.734>and <00:01:04.894>edit <00:01:05.174>it <00:01:05.294>yourself.
+
+c44
+00:01:06.754 --> 00:01:07.874 region:main align:center
+<00:01:06.754>When <00:01:06.874>you're <00:01:07.074>done
+
+c45
+00:01:07.874 --> 00:01:09.154 region:main align:center
+<00:01:07.874>export <00:01:08.194>any <00:01:08.514>format
+
+c46
+00:01:09.154 --> 00:01:10.354 region:main align:center
+<00:01:09.154>or <00:01:09.274>the <00:01:09.394>whole <00:01:09.634>project.
+
+c47
+00:01:11.729 --> 00:01:14.009 region:main align:center
+<00:01:11.729>Oh, <00:01:12.289>and <00:01:12.529>this <00:01:12.689>video <00:01:13.009>you <00:01:13.169>just <00:01:13.409>watched?
+
+c48
+00:01:14.009 --> 00:01:15.209 region:main align:center
+<00:01:14.009>It <00:01:14.129>made <00:01:14.369>this <00:01:14.529>too.
+
+c49
+00:01:15.209 --> 00:01:17.489 region:main align:center
+<00:01:15.209>I <00:01:15.329>built <00:01:15.569>it <00:01:15.769>so <00:01:15.969>anyone <00:01:16.369>with <00:01:16.489>a <00:01:16.609>story <00:01:16.929>to <00:01:17.129>tell
+
+c50
+00:01:17.489 --> 00:01:19.329 region:main align:center
+<00:01:17.489>never <00:01:17.809>has <00:01:18.009>to <00:01:18.129>keep <00:01:18.289>it <00:01:18.409>to <00:01:18.489>themselves
+
+c51
+00:01:19.329 --> 00:01:20.929 region:main align:center
+<00:01:19.329>just <00:01:19.489>because <00:01:19.809>they <00:01:19.969>can't <00:01:20.209>edit.
+
+c52
+00:01:20.929 --> 00:01:21.969 region:main align:center
+<00:01:20.929>Want <00:01:21.049>to <00:01:21.169>try <00:01:21.329>it?
+
+c53
+00:01:21.969 --> 00:01:23.209 region:main align:center
+<00:01:21.969>One <00:01:22.129>line <00:01:22.409>installs <00:01:22.769>it
+
+c54
+00:01:23.209 --> 00:01:24.649 region:main align:center
+<00:01:23.209>or <00:01:23.409>just <00:01:23.729>download <00:01:23.929>the <00:01:24.049>app.
+
+c55
+00:01:24.649 --> 00:01:25.462 region:main align:center
+<00:01:24.649>It's <00:01:24.889>still <00:01:25.089>early
+
+c56
+00:01:25.462 --> 00:01:27.489 region:main align:center
+<00:01:25.462>and <00:01:25.569>I'm <00:01:25.729>updating <00:01:26.169>it <00:01:26.369>all <00:01:26.529>the <00:01:26.769>time.
+
+c57
+00:01:27.489 --> 00:01:28.129 region:main align:center
+<00:01:27.489>Follow <00:01:27.809>now
+
+c58
+00:01:28.129 --> 00:01:30.169 region:main align:center
+<00:01:28.129>and <00:01:28.289>you're <00:01:28.609>basically <00:01:28.969>an <00:01:29.089>early <00:01:29.329>investor.
+
+c59
+00:01:30.169 --> 00:01:31.249 region:main align:center
+<00:01:30.169>For <00:01:30.369>free.
+
+c60
+00:01:31.249 --> 00:01:32.969 region:main align:center
+<00:01:31.249>Every <00:01:31.489>like <00:01:31.769>keeps <00:01:32.089>those <00:01:32.289>3 <00:01:32.529>a.m.
+
+c61
+00:01:32.969 --> 00:01:33.649 region:main align:center
+<00:01:32.969>updates <00:01:33.249>coming.
+
+c62
+00:01:35.020 --> 00:01:35.820 region:main align:center
+<00:01:35.020>Last <00:01:35.260>thing:
+
+c63
+00:01:35.820 --> 00:01:37.180 region:main align:center
+<00:01:35.820>what <00:01:35.940>do <00:01:36.100>you <00:01:36.260>want <00:01:36.380>it <00:01:36.460>to <00:01:36.580>make?
+
+c64
+00:01:37.180 --> 00:01:38.380 region:main align:center
+<00:01:37.180>Drop <00:01:37.340>it <00:01:37.420>in <00:01:37.500>the <00:01:37.780>comments.
+
+c65
+00:01:38.380 --> 00:01:39.167 region:main align:center
+<00:01:38.380>Top <00:01:38.580>comment?
+
+c66
+00:01:39.167 --> 00:01:40.060 region:main align:center
+<00:01:39.167>I'll <00:01:39.300>make <00:01:39.540>it.
+
+c67
+00:01:40.060 --> 00:01:40.980 region:main align:center
+<00:01:40.060>See <00:01:40.140>you <00:01:40.220>in <00:01:40.300>the <00:01:40.460>next <00:01:40.660>one!

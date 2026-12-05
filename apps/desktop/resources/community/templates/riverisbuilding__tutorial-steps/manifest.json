@@ -1,0 +1,39 @@
+{
+  "id": "riverisbuilding/tutorial-steps",
+  "category": "templates",
+  "pack": "riverisbuilding/templates",
+  "itemId": "template/tutorial-steps",
+  "name": {
+    "en": "Step-by-step tutorial",
+    "es": "Tutorial paso a paso",
+    "ja": "ステップ解説",
+    "ko": "단계별 튜토리얼",
+    "zh-CN": "分步教程"
+  },
+  "about": "13 s, three slots: a chapter card, numbered step lower thirds with timers, a tip bubble, a progress bar along the top, clean push transitions and a check-mark end card. For how-tos.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "tutorial",
+    "how-to",
+    "steps",
+    "explainer",
+    "lower-third",
+    "clean"
+  ],
+  "durationMs": 13000,
+  "files": [
+    "files/chapter.html",
+    "files/done.html",
+    "files/example-1.jpg",
+    "files/example-2.jpg",
+    "files/example-3.jpg",
+    "files/progress.html",
+    "files/slide.html",
+    "files/step.html",
+    "files/tip.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

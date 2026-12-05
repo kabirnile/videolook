@@ -1,0 +1,32 @@
+{
+  "id": "riverisbuilding/dust-and-hair",
+  "category": "effects",
+  "pack": "riverisbuilding/effects",
+  "itemId": "effect/dust-and-hair",
+  "name": {
+    "en": "Dust & Hair",
+    "es": "Polvo y pelos",
+    "ja": "ほこりと毛",
+    "ko": "먼지와 머리카락",
+    "zh-CN": "灰尘与毛发"
+  },
+  "about": "Specks of dust and the odd curled hair flash for a frame or two, as on a projected print, over light grain. For vintage, home-movie and retro edits.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "dust",
+    "hair",
+    "film",
+    "vintage",
+    "retro",
+    "loop",
+    "overlay"
+  ],
+  "durationMs": 4000,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

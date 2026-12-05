@@ -1,0 +1,25 @@
+{
+  "id": "riverisbuilding/cool-night",
+  "category": "filters",
+  "pack": "riverisbuilding/filters",
+  "itemId": "filter/cool-night",
+  "name": {
+    "en": "Cool Night",
+    "es": "Noche fría",
+    "ja": "クールナイト",
+    "ko": "차가운 밤",
+    "zh-CN": "冷调夜色"
+  },
+  "about": "Blue-leaning shadows and darker mids for night and tension. For thrillers, cities after dark and sad beats.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "cool",
+    "night",
+    "blue"
+  ],
+  "durationMs": 0,
+  "files": [
+    "sample.jpg"
+  ]
+}

@@ -1,0 +1,25 @@
+/* Shared look of the draft pages: the stage, the lyric words, the spark, and one colour-and-lettering class per world. */
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; }
+body { position: relative; background: #000; color: #fff; font-family: "Segoe UI", Arial, sans-serif; }
+div, p, canvas, svg, img { position: absolute; margin: 0; left: 0; top: 0; box-sizing: border-box; }
+
+.line { white-space: nowrap; line-height: 1.15; }
+.w { display: inline-block; opacity: 0; }
+.col .w { display: block; }
+.halo { text-shadow: 0 0 8px #fff, 0 0 8px #fff, 0 0 8px #fff; }
+.glow { color: #fff3c4; text-shadow: 0 0 14px #ffc94f, 0 0 44px #ff9d2e; }
+
+/* What the draft is showing, top left of every shot. */
+.note { left: 36px; top: 26px; z-index: 9; padding: 6px 14px; border-radius: 8px; background: #000a; color: #fff;
+        font: 600 24px "Segoe UI", Arial, sans-serif; letter-spacing: .03em; text-transform: none; text-shadow: none; }
+
+.spark { width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: 0 0 26px 10px #ffd36b, 0 0 80px 34px #ff9d2e88; }
+
+/* The worlds. */
+.real   { background: linear-gradient(#1b2238, #3a3148 75%, #15131c 75%); color: #ffe9c4; font-family: Georgia, serif; }
+.sketch { background: #fbfaf5; color: #333; font-family: "Ink Free", "Segoe Print", "Comic Sans MS", cursive; font-weight: bold; }
+.ink    { background: #efe6d2; color: #1a1a1a; font-family: "Yu Mincho", "Palatino Linotype", Georgia, serif; font-weight: bold; }
+.neon   { background: linear-gradient(#12062b, #3b0f5c 55%, #0a0418 55%); color: #ff4fd8; font-family: Impact, "Arial Black", sans-serif; text-shadow: 0 0 18px currentColor; }
+.pixel  { background: #5c94fc; color: #fff; font-family: Consolas, "Courier New", monospace; font-weight: bold; text-transform: uppercase; text-shadow: 5px 5px 0 #000; }
+.paper  { background: #d9b98a; color: #5a3a1a; font-family: "Segoe Print", "Comic Sans MS", cursive; font-weight: bold; }
+.flight { background: linear-gradient(#0b1030, #3a2a6a 70%, #ff9a5a); color: #fff; font-family: "Segoe UI", Arial, sans-serif; font-weight: 800; }

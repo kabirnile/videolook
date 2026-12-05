@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-wobble-bass-chaos-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-wobble-bass-chaos-whapper808",
+  "name": {
+    "en": "Wobble bass ( chaos ) @whapper808",
+    "zh-CN": "Wobble bass ( chaos ) @whapper808",
+    "ja": "Wobble bass ( chaos ) @whapper808",
+    "ko": "Wobble bass ( chaos ) @whapper808",
+    "es": "Wobble bass ( chaos ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 926,
+  "files": [
+    "community-sound-ganda-wobble-bass-chaos-whapper808.m4a",
+    "waves/community-sound-ganda-wobble-bass-chaos-whapper808.png"
+  ]
+}

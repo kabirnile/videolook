@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-key-sd-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-key-sd-whapper808",
+  "name": {
+    "en": "Key ( sd' ) @whapper808",
+    "zh-CN": "Key ( sd' ) @whapper808",
+    "ja": "Key ( sd' ) @whapper808",
+    "ko": "Key ( sd' ) @whapper808",
+    "es": "Key ( sd' ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 1817,
+  "files": [
+    "community-sound-ganda-key-sd-whapper808.m4a",
+    "waves/community-sound-ganda-key-sd-whapper808.png"
+  ]
+}

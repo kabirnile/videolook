@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/message",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/message",
+  "name": {
+    "en": "Message",
+    "es": "Mensaje",
+    "ja": "メッセージ",
+    "ko": "메시지 알림",
+    "zh-CN": "消息提示"
+  },
+  "about": "A message alert for a phone notification on screen.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "message",
+    "notification",
+    "phone"
+  ],
+  "durationMs": 2794,
+  "files": [
+    "community-sound-message.m4a",
+    "waves/community-sound-message.png"
+  ]
+}

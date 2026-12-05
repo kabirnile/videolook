@@ -1,0 +1,385 @@
+{
+  "id": "pic/011",
+  "category": "films",
+  "title": "011_为什么你总觉得隔壁那条队伍走得更快？",
+  "description": "为什么排队时，总觉得隔壁那条队伍走得更快？  你刚站好，它动了；你刚换过去，原来那条又动了。  这到底是运气不好，还是我们真的不会排队？  从一个日常生活中的小烦恼出发，用概率实验和动态模拟，聊聊排队背后的有趣规律。  看完下次排队，或许你就不会那么纠结该选哪一条了。",
+  "owner": "pic",
+  "name": "011",
+  "duration": 87.6,
+  "categoryTag": "explainer",
+  "manifest": "b19d5acc701f3596a1d1189eefd93645efe60b33c7b22639b33483de9dfc8603",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2270,
+      "sha256": "46c217914b3559686708780f4e882c7e8ea11bcaf3d9b8e61ed6907c865c5590"
+    },
+    {
+      "path": "assets/audio/music/queue_bed.mp3",
+      "bytes": 1409402,
+      "sha256": "74e4a09961c289b2489f3a9f96bae6d9ead45fa95032066ce2046a5df0540625"
+    },
+    {
+      "path": "assets/audio/vo/n01.vtt",
+      "bytes": 181,
+      "sha256": "b03409829ebcfa3babc643e7a2882c6106f8845e9f1b4966fca79a6ee58abfa4"
+    },
+    {
+      "path": "assets/audio/vo/n01.wav",
+      "bytes": 141164,
+      "sha256": "9770ef9bb2d91e029e8fb2c1ca0d993f610a30d8d4f7d598633a30d91161f087"
+    },
+    {
+      "path": "assets/audio/vo/n02.vtt",
+      "bytes": 252,
+      "sha256": "e9b611473320bb9c1159148bd6118388e3c3a00551383fd8ffe8e454381243a2"
+    },
+    {
+      "path": "assets/audio/vo/n02.wav",
+      "bytes": 261116,
+      "sha256": "38a4400a4be5e590f48558e207027d0ce750705de80e569652f3965d10273a3f"
+    },
+    {
+      "path": "assets/audio/vo/n03.vtt",
+      "bytes": 378,
+      "sha256": "58bbaba9594225464a128197beb91c0247b756e4fcbfd16a29b172551cbd3ede"
+    },
+    {
+      "path": "assets/audio/vo/n03.wav",
+      "bytes": 395180,
+      "sha256": "e46e3cd5781f0011a75f9112410e6db0a06997e44b73de134b3155c8a0c4c76e"
+    },
+    {
+      "path": "assets/audio/vo/n04.vtt",
+      "bytes": 303,
+      "sha256": "dedda3f6426ad3e9168884f0aa94ee65438c461e3b6afdce0bd2a5ccdb0038e7"
+    },
+    {
+      "path": "assets/audio/vo/n04.wav",
+      "bytes": 289340,
+      "sha256": "804f328fdf4df7c974ea0bb584fdc393ec2fe813aac2d93cd679e6eaa05693b9"
+    },
+    {
+      "path": "assets/audio/vo/n05.vtt",
+      "bytes": 130,
+      "sha256": "7498db746603b2764b726647bcf5be7eaaccc52b18a3b0ba8b68c37964c12471"
+    },
+    {
+      "path": "assets/audio/vo/n05.wav",
+      "bytes": 127052,
+      "sha256": "309b2c734eb4ca789a5a1f3b44ea4a32e0c51a7c300c8fcbaf837102667ad63e"
+    },
+    {
+      "path": "assets/audio/vo/n06.vtt",
+      "bytes": 614,
+      "sha256": "295cd5f1017017087702747afdbb051ccd94be982257a870e654e35af680664a"
+    },
+    {
+      "path": "assets/audio/vo/n06.wav",
+      "bytes": 571580,
+      "sha256": "ef820e098ae8559d40501cb5f83217b9f789d3b04ebcf939c60dae8a233fbc8c"
+    },
+    {
+      "path": "assets/audio/vo/n07.vtt",
+      "bytes": 492,
+      "sha256": "5a0cbc0f0d439ba9ee209a8ce1ffdcf48ffdf3d742205a44ac51194eb3460ae0"
+    },
+    {
+      "path": "assets/audio/vo/n07.wav",
+      "bytes": 508076,
+      "sha256": "0c5bd33de1e50dd28951bdb6e3df754c08c7113d6fc9464d4081d260309a5851"
+    },
+    {
+      "path": "assets/audio/vo/n08.vtt",
+      "bytes": 375,
+      "sha256": "0c9c7cf1b8cac3ab8e74bcb46508ff28949eb2eabcd7e9d82ac62c6574edf06b"
+    },
+    {
+      "path": "assets/audio/vo/n08.wav",
+      "bytes": 388124,
+      "sha256": "c15bc331aef8091d4abfde57ccd480e7badafdc36a2f5967e64e4263b0c3fc88"
+    },
+    {
+      "path": "assets/audio/vo/n09.vtt",
+      "bytes": 307,
+      "sha256": "8bdb173352dfa2c92f2021939d68aedec24c89b1acda3ab77ee2e45eacef47ea"
+    },
+    {
+      "path": "assets/audio/vo/n09.wav",
+      "bytes": 338732,
+      "sha256": "bac84ac6c52008fe5e7dbcc8eaa522458ddd77a4106dccdb13173ba2d6fd3515"
+    },
+    {
+      "path": "assets/audio/vo/n10.vtt",
+      "bytes": 576,
+      "sha256": "8a7eb59083c4a006286a02dfc5a0f7e3cbb098ed00e10f51de6f7e3e6db3587f"
+    },
+    {
+      "path": "assets/audio/vo/n10.wav",
+      "bytes": 550412,
+      "sha256": "c0353a0e3aeddcf61fefa065c58227d5875a1fd2f2978170db0196b4f7344cc6"
+    },
+    {
+      "path": "assets/audio/vo/n11.vtt",
+      "bytes": 337,
+      "sha256": "d7a47d44c5cc165c63767c4c55196c9bcae21246e55129837b3106b9e0e2103e"
+    },
+    {
+      "path": "assets/audio/vo/n11.wav",
+      "bytes": 303452,
+      "sha256": "b5b14cb992d2c49b5b84b6a769311abd1e93105b9076f579c5b01d32d1bb1cd9"
+    },
+    {
+      "path": "assets/audio/vo/n12.vtt",
+      "bytes": 320,
+      "sha256": "93686858ba4ea062c4758018adfdabbde41ef1895fc5d75a4f445e3ca15aba63"
+    },
+    {
+      "path": "assets/audio/vo/n12.wav",
+      "bytes": 324620,
+      "sha256": "1161e422258c5aaf6e4408a7a82cb63c1292e30e929a39061f376b2bb631d0d7"
+    },
+    {
+      "path": "assets/audio/vo/n13.vtt",
+      "bytes": 286,
+      "sha256": "3a001a70d338de564d3000393f0174069365a6c7b15bf67e7654ee27c3abcf68"
+    },
+    {
+      "path": "assets/audio/vo/n13.wav",
+      "bytes": 289340,
+      "sha256": "29e308bda89771174805ced742ba615443bc766ea28d45d57803b59b0a3e753e"
+    },
+    {
+      "path": "assets/audio/vo/n14.vtt",
+      "bytes": 198,
+      "sha256": "3f272fc69648aafae5a018d63d76e5e42bfc34168c9f092dc055f17746e56636"
+    },
+    {
+      "path": "assets/audio/vo/n14.wav",
+      "bytes": 162332,
+      "sha256": "5ee2a36414dfe486b38131f231fb539f770abd24aef3da77b60d934ce6db7f97"
+    },
+    {
+      "path": "assets/audio/vo/n15.vtt",
+      "bytes": 627,
+      "sha256": "222ea77fafd0629c1c73423b6033bbe9f9e215e956d1d82994ce4ec7e67a7a41"
+    },
+    {
+      "path": "assets/audio/vo/n15.wav",
+      "bytes": 522188,
+      "sha256": "88924abd0d6e373f5fd2d568eabcde5e90298c5263e184c530ecf9b22bf2c9b9"
+    },
+    {
+      "path": "assets/audio/vo/n16.vtt",
+      "bytes": 378,
+      "sha256": "5b0e0166f7ae0e4ba2c955edbc0fab4bff32a58171e8d0895785efe72e5ad661"
+    },
+    {
+      "path": "assets/audio/vo/n16.wav",
+      "bytes": 366956,
+      "sha256": "79d5a474ef5f9219343bfdfcc5f1faca20d56b20d75cb4ef602889943caef41b"
+    },
+    {
+      "path": "assets/audio/vo/n17.vtt",
+      "bytes": 198,
+      "sha256": "fcc6fef2fe271ffa50a2280ab9b0bb7d8c5b22d4ce484e9841f22ea2fa588803"
+    },
+    {
+      "path": "assets/audio/vo/n17.wav",
+      "bytes": 183500,
+      "sha256": "74f6972b74050b9dba514212044e1cd08f15a07a7989fdc5cc6a19999b755148"
+    },
+    {
+      "path": "assets/audio/vo/n18.vtt",
+      "bytes": 323,
+      "sha256": "828d1aa5d082bf7c7b5d037bf4e8179da77afa7a1b155ae8c46b1ca0219f10fc"
+    },
+    {
+      "path": "assets/audio/vo/n18.wav",
+      "bytes": 359900,
+      "sha256": "5c361cfa3986300b1473053ef67cb47f024277cd2dea3de769a13bbd30bba266"
+    },
+    {
+      "path": "assets/audio/vo/n19.vtt",
+      "bytes": 201,
+      "sha256": "e9341190588705ac23eacf2c26347c906ee73af03a0d215f980d0aedf69bb635"
+    },
+    {
+      "path": "assets/audio/vo/n19.wav",
+      "bytes": 204668,
+      "sha256": "f0eff389debefe07e8cf532b05883226a8d167a6bf40d088a1beafe356082cab"
+    },
+    {
+      "path": "assets/audio/vo/n20.vtt",
+      "bytes": 548,
+      "sha256": "8a9aea64a7048c7e9ac92eea407164cf8a0e69327bf8c0d8055d2caf6d77b9c8"
+    },
+    {
+      "path": "assets/audio/vo/n20.wav",
+      "bytes": 564524,
+      "sha256": "4012b83da606bef06b1badf9351241cb37ca0ab1fe4e9ea38a75eea88b524a59"
+    },
+    {
+      "path": "assets/audio/vo/n21.vtt",
+      "bytes": 839,
+      "sha256": "dee7ba38e282c65d00fc2007504ef4488cd5bc40c1928c260f780f6d902b9aff"
+    },
+    {
+      "path": "assets/audio/vo/n21.wav",
+      "bytes": 790316,
+      "sha256": "b8152baa564a861cd85491c67410fce2efc9f3487791696d9a237b5c122324ec"
+    },
+    {
+      "path": "assets/audio/vo/n22.vtt",
+      "bytes": 218,
+      "sha256": "824e3a2d70d9be466919fac2d5faabbd1cd086eba0a013a8366d69f080482edf"
+    },
+    {
+      "path": "assets/audio/vo/n22.wav",
+      "bytes": 211724,
+      "sha256": "2813cdb5a520d59422ba663a3f57eed6eaae4853f58268f8c88ac9b3b3fda6e7"
+    },
+    {
+      "path": "assets/audio/vo/n23.vtt",
+      "bytes": 546,
+      "sha256": "f76aa5490097370322d8dfd8c3357fe675310fe8c262ef6acef52c3618711dd0"
+    },
+    {
+      "path": "assets/audio/vo/n23.wav",
+      "bytes": 550412,
+      "sha256": "77dd8cc0400b3790931834ddc857615b1109d4c3ef2a16c904a67767505ed938"
+    },
+    {
+      "path": "assets/fonts/Geist.ttf",
+      "bytes": 169056,
+      "sha256": "73894e0448cae90a92b6c2f8732b7bb9acb7b94c418bff559dad4a18e1de9659"
+    },
+    {
+      "path": "assets/fonts/NotoSansSC-VF.ttf",
+      "bytes": 17773244,
+      "sha256": "763146584cf0710223441356b4395e279021b0806c196614377a7a0174ae074a"
+    },
+    {
+      "path": "assets/fonts/NotoSerifSC-VF.ttf",
+      "bytes": 25129160,
+      "sha256": "a4aed9985a5916fbf6690456f8732a9fccd517938e353165d4142b4f11a39280"
+    },
+    {
+      "path": "assets/scanner-confirmation-beep-6f82ae.mp3",
+      "bytes": 40586,
+      "sha256": "6f82ae1ab1025186394cc71fe115995046f2a439ec4c2e7b19410180cc40fc0b"
+    },
+    {
+      "path": "assets/short-data-tick-4025b2.mp3",
+      "bytes": 40586,
+      "sha256": "4025b2b18ac23eb95d6d79c20ce91a454358c4dd52d05fc2b9387fbe59452438"
+    },
+    {
+      "path": "assets/soft-descending-whoosh-e7dfa4.mp3",
+      "bytes": 40586,
+      "sha256": "e7dfa4cd1a2d89bf59c135b6b8b545b06c9f49cd3562f98e653097067d0e5672"
+    },
+    {
+      "path": "assets/soft-paper-whoosh-1e8ff8.mp3",
+      "bytes": 10493,
+      "sha256": "1e8ff87067e45e8eb340a5f3360d5f275c5256b8f9c301da31b657e4fb21d362"
+    },
+    {
+      "path": "captions/字幕-暗.vtt",
+      "bytes": 5526,
+      "sha256": "fad10873cae97681e727350fb93b9977628868ead0f43e34184b7f100ba114f8"
+    },
+    {
+      "path": "captions/字幕-浅.vtt",
+      "bytes": 6245,
+      "sha256": "f21c991051f19854f360d51eecf36115f3ce09d789ae3c8ddf6aa4d1f82234ac"
+    },
+    {
+      "path": "captions/字幕.vtt",
+      "bytes": 442,
+      "sha256": "a569a5bf3228054167020251427f47ea9fb96cd6db16ad5a1fc1ba380b6d292b"
+    },
+    {
+      "path": "film.html",
+      "bytes": 5962,
+      "sha256": "f4f1cb6cff4f3a942e7a68ec011060e7c22fb7b29aef9edc8f524a8d0dc1cd76"
+    },
+    {
+      "path": "lib/base.css",
+      "bytes": 3777,
+      "sha256": "a48210046c9ba731959d65924446879ad17b4ddecfc7e47b7eb7fd4ed244083b"
+    },
+    {
+      "path": "lib/hall.js",
+      "bytes": 13544,
+      "sha256": "e74de6af8c8428e4b5da6c442f16a873c7063b84632fe58b2e0725384fe1bcc0"
+    },
+    {
+      "path": "lib/queue.js",
+      "bytes": 1415,
+      "sha256": "e4e506e094c255101afb24b0e1c209960b6e9510053e93f159addfbda11b95e4"
+    },
+    {
+      "path": "lib/util.js",
+      "bytes": 4528,
+      "sha256": "f434a35751da7a739b5fb84d92c4bb580670eaf29339b7d9da3afa90175143b0"
+    },
+    {
+      "path": "s01.html",
+      "bytes": 8894,
+      "sha256": "56b3b6e4154d9f427d6b608ce9a6b3fe9720938ff28509febc5ce22ad857d59e"
+    },
+    {
+      "path": "s02.html",
+      "bytes": 10116,
+      "sha256": "e424e0363d8816e6b272e6b932347d893b3fbaeb93eee538ee8a2b97fd978544"
+    },
+    {
+      "path": "s03.html",
+      "bytes": 8655,
+      "sha256": "435e1a37f43ef731d8efabc5edb48d6c0cdba7ced5c25f21a77bf5fb6bc9fb70"
+    },
+    {
+      "path": "s04.html",
+      "bytes": 8490,
+      "sha256": "c8c5422a2ec9490db0fa1fed816b3ba5e0c95ccae08cd0572af98e3e8ba01571"
+    },
+    {
+      "path": "s05.html",
+      "bytes": 6489,
+      "sha256": "f329a6cbd195a8ed54400be710847eee6620ccd50146fcc75ea2ec29ed61e5ab"
+    },
+    {
+      "path": "s06.html",
+      "bytes": 11216,
+      "sha256": "453e3067629281d4059c68ed5af3a89eae61744e5e292bcaf4e54c0f53ee934f"
+    },
+    {
+      "path": "s07.html",
+      "bytes": 9379,
+      "sha256": "7598ebd1db5540b4e70dec8e7843cafb42d1292f0951dfcb2a43948a76d33164"
+    },
+    {
+      "path": "s08.html",
+      "bytes": 10302,
+      "sha256": "433ae9968acb723adbd3f4c0a4469b262664ad88fc946478e7913cf4d51ed1fd"
+    },
+    {
+      "path": "s09.html",
+      "bytes": 6789,
+      "sha256": "cf15517a56707ed6a14a6f3693d88bb8cb6acfa268e60d27b1229744a9508481"
+    },
+    {
+      "path": "s10.html",
+      "bytes": 9808,
+      "sha256": "e87b54fabf87b0ec7059a6a1ac9f18d583d32b7d975be729c5fab7f3b8da1849"
+    },
+    {
+      "path": "sim/log.js",
+      "bytes": 1971,
+      "sha256": "2015677edfb0bd367c8c7e2867b609740d81dbbcac500c4d198f9ddce6fb3863"
+    }
+  ],
+  "poster": "poster.jpg",
+  "preview": "preview.mp4"
+}

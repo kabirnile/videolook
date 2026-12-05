@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-ep-best-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-ep-best-whapper808",
+  "name": {
+    "en": "EP ( best ) @whapper808",
+    "zh-CN": "EP ( best ) @whapper808",
+    "ja": "EP ( best ) @whapper808",
+    "ko": "EP ( best ) @whapper808",
+    "es": "EP ( best ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 5006,
+  "files": [
+    "community-sound-ganda-ep-best-whapper808.m4a",
+    "waves/community-sound-ganda-ep-best-whapper808.png"
+  ]
+}

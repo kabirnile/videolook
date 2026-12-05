@@ -1,0 +1,7 @@
+{
+  "id": "openfilm/frameio",
+  "category": "connectors",
+  "title": "Frame.io",
+  "description": "Review with Frame.io: the agent reads your team's comments, uploads cuts and fetches media.",
+  "author": "Deducia Inc."
+}

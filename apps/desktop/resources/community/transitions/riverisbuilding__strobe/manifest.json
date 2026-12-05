@@ -1,0 +1,31 @@
+{
+  "id": "riverisbuilding/strobe",
+  "category": "transitions",
+  "pack": "riverisbuilding/transitions",
+  "itemId": "transition/strobe",
+  "name": {
+    "en": "Strobe",
+    "es": "Estroboscopio",
+    "ja": "ストロボ",
+    "ko": "스트로브",
+    "zh-CN": "频闪"
+  },
+  "about": "White strobe flashes come faster into the cut, hold white over it, then flicker twice after. For music videos, sport and high-energy beats.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "strobe",
+    "flash",
+    "flicker",
+    "energy",
+    "music",
+    "transition"
+  ],
+  "durationMs": 700,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

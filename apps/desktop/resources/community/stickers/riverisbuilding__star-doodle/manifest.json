@@ -1,0 +1,27 @@
+{
+  "id": "riverisbuilding/star-doodle",
+  "category": "stickers",
+  "pack": "riverisbuilding/stickers",
+  "itemId": "sticker/star-doodle",
+  "name": {
+    "en": "Star Doodle",
+    "es": "Estrella dibujada",
+    "ja": "星の落書き",
+    "ko": "별 낙서",
+    "zh-CN": "手绘星星"
+  },
+  "about": "A yellow hand-drawn star outline. For favourites and highlights.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "star",
+    "doodle",
+    "handdrawn"
+  ],
+  "durationMs": 3000,
+  "files": [
+    "files/sticker.html",
+    "files/sticker.png",
+    "saved.json"
+  ]
+}

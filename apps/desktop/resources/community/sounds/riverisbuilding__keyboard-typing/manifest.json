@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/keyboard-typing",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/keyboard-typing",
+  "name": {
+    "en": "Keyboard Typing",
+    "es": "Teclado",
+    "ja": "キーボード入力",
+    "ko": "키보드 타이핑",
+    "zh-CN": "键盘打字"
+  },
+  "about": "Quick typing on a computer keyboard, for work, chat or code.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "typing",
+    "keyboard",
+    "computer"
+  ],
+  "durationMs": 20000,
+  "files": [
+    "community-sound-keyboard-typing.m4a",
+    "waves/community-sound-keyboard-typing.png"
+  ]
+}

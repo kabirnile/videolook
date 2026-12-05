@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-wobble-bass-void-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-wobble-bass-void-whapper808",
+  "name": {
+    "en": "Wobble bass ( void ) @whapper808",
+    "zh-CN": "Wobble bass ( void ) @whapper808",
+    "ja": "Wobble bass ( void ) @whapper808",
+    "ko": "Wobble bass ( void ) @whapper808",
+    "es": "Wobble bass ( void ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 1734,
+  "files": [
+    "community-sound-ganda-wobble-bass-void-whapper808.m4a",
+    "waves/community-sound-ganda-wobble-bass-void-whapper808.png"
+  ]
+}

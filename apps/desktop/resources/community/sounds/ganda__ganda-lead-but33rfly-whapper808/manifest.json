@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-lead-but33rfly-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-lead-but33rfly-whapper808",
+  "name": {
+    "en": "Lead ( but33rfly ) @whapper808",
+    "zh-CN": "Lead ( but33rfly ) @whapper808",
+    "ja": "Lead ( but33rfly ) @whapper808",
+    "ko": "Lead ( but33rfly ) @whapper808",
+    "es": "Lead ( but33rfly ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 13714,
+  "files": [
+    "community-sound-ganda-lead-but33rfly-whapper808.m4a",
+    "waves/community-sound-ganda-lead-but33rfly-whapper808.png"
+  ]
+}

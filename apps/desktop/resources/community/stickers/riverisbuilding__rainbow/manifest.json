@@ -1,0 +1,27 @@
+{
+  "id": "riverisbuilding/rainbow",
+  "category": "stickers",
+  "pack": "riverisbuilding/stickers",
+  "itemId": "sticker/rainbow",
+  "name": {
+    "en": "Rainbow Clouds",
+    "es": "Arcoíris",
+    "ja": "虹と雲",
+    "ko": "무지개 구름",
+    "zh-CN": "彩虹云朵"
+  },
+  "about": "A rainbow between two smiling clouds. For happy endings, weather and good vibes.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "rainbow",
+    "happy",
+    "weather"
+  ],
+  "durationMs": 3000,
+  "files": [
+    "files/sticker.html",
+    "files/sticker.png",
+    "saved.json"
+  ]
+}

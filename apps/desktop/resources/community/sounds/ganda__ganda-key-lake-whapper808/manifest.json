@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-key-lake-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-key-lake-whapper808",
+  "name": {
+    "en": "Key ( lake ) @whapper808",
+    "zh-CN": "Key ( lake ) @whapper808",
+    "ja": "Key ( lake ) @whapper808",
+    "ko": "Key ( lake ) @whapper808",
+    "es": "Key ( lake ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 1827,
+  "files": [
+    "community-sound-ganda-key-lake-whapper808.m4a",
+    "waves/community-sound-ganda-key-lake-whapper808.png"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "riverisbuilding/golden-bloom",
+  "category": "transitions",
+  "pack": "riverisbuilding/transitions",
+  "itemId": "transition/golden-bloom",
+  "name": {
+    "en": "Golden Bloom",
+    "es": "Resplandor dorado",
+    "ja": "ゴールデンブルーム",
+    "ko": "골든 블룸",
+    "zh-CN": "金色光晕"
+  },
+  "about": "A low sun swells from the lower corner with turning rays and floods the frame with golden white over the cut. For hopeful, sunny, uplifting moments.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "sun",
+    "rays",
+    "golden",
+    "warm",
+    "hopeful",
+    "transition"
+  ],
+  "durationMs": 1200,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

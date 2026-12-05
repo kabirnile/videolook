@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-vox-santana-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-vox-santana-whapper808",
+  "name": {
+    "en": "Vox ( santana ) @whapper808",
+    "zh-CN": "Vox ( santana ) @whapper808",
+    "ja": "Vox ( santana ) @whapper808",
+    "ko": "Vox ( santana ) @whapper808",
+    "es": "Vox ( santana ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 3322,
+  "files": [
+    "community-sound-ganda-vox-santana-whapper808.m4a",
+    "waves/community-sound-ganda-vox-santana-whapper808.png"
+  ]
+}

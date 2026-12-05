@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S30 ChatGPT</title>
+<link rel="stylesheet" href="lib/page.css">
+<style>
+  #word {
+    position: absolute; top: 537px; left: 0; margin: 0; transform: translateY(-50%);
+    font: 600 184px/1 "SF Pro Display", -apple-system, "Helvetica Neue", sans-serif; letter-spacing: 3.3px;
+    color: #000; white-space: nowrap; -webkit-text-stroke: 1px #fff;
+  }
+</style>
+</head>
+<body>
+<canvas></canvas>
+<p id="word">ChatGPT</p>
+<script type="module">
+// S30 ChatGPT（原片 1371–1421 帧）：白底上打出黑字 ChatGPT，一个字母一个字母出来，整个词同时往左挪到正中。
+// 最后一帧是 OpenAI 标志。
+// 技法：
+//   打字     type.js TYPED / typedCount(f)（f = 0 是原片 1371）：C h a t G P T 各自那帧一下子出全
+//   挪到正中 SLIDE：墨的左边逐帧 622 → 559，ease-out 后停住（perFrame 取）
+//   字       DOM 文字：SF Pro Display 600，184 px，字距 3.3 px，1 px 白描边把墨量收到和原片一样
+//   标志     最后一帧：shape.js shape('data/S31-logo.json')，settleAt(0) 那个转了 14.2°、0.935 大小的样子（S31 从这里接着转回）
+import { stage, frameOf, perFrame, PAPER } from './lib/core.js';
+import { typedCount, SLIDE } from './lib/type.js';
+import { shape, settleAt } from './lib/shape.js';
+
+const FIRST = 1371, LAST = 1421;
+const MARK = 1421;                      // 标志落定的第 0 帧（原片）
+const INK_OFFSET = 6;                   // C 的墨比字框靠右这么多（量的）
+
+const word = document.getElementById('word');
+const s = stage();
+let mark;
+const ready = Promise.all([shape('data/S31-logo.json').then((m) => { mark = m; }), document.fonts.ready]);
+
+window.film = {
+  duration: (LAST - FIRST + 1) / 24,
+  ready,
+  frame(t) {
+    const k = FIRST + Math.min(frameOf(t), LAST - FIRST), f = k - FIRST;
+    const ctx = s.begin(PAPER);
+    if (k === LAST) {
+      word.style.visibility = 'hidden';
+      const [scale, turn] = settleAt(k - MARK);
+      return mark.draw(ctx, { scale, turn });
+    }
+    word.style.visibility = 'visible';
+    word.textContent = 'ChatGPT'.slice(0, typedCount(f));
+    word.style.left = `${perFrame(SLIDE, f) - INK_OFFSET}px`;
+  },
+};
+</script>
+</body>
+</html>

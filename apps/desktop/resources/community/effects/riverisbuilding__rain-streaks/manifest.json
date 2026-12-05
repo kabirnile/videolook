@@ -1,0 +1,32 @@
+{
+  "id": "riverisbuilding/rain-streaks",
+  "category": "effects",
+  "pack": "riverisbuilding/effects",
+  "itemId": "effect/rain-streaks",
+  "name": {
+    "en": "Rain Streaks",
+    "es": "Lluvia",
+    "ja": "雨筋",
+    "ko": "빗줄기",
+    "zh-CN": "雨丝"
+  },
+  "about": "Slanted streaks of rain fall fast in two depths over a faint cool haze. For rainy streets, sad or moody moments and storms.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "rain",
+    "weather",
+    "moody",
+    "sad",
+    "storm",
+    "loop",
+    "overlay"
+  ],
+  "durationMs": 4000,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

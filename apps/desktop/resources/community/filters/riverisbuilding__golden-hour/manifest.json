@@ -1,0 +1,25 @@
+{
+  "id": "riverisbuilding/golden-hour",
+  "category": "filters",
+  "pack": "riverisbuilding/filters",
+  "itemId": "filter/golden-hour",
+  "name": {
+    "en": "Golden Hour",
+    "es": "Hora dorada",
+    "ja": "ゴールデンアワー",
+    "ko": "골든 아워",
+    "zh-CN": "金色时刻"
+  },
+  "about": "Warm golden light across the frame, like the last hour of sun. For romance, travel and nostalgia.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "warm",
+    "golden",
+    "sunset"
+  ],
+  "durationMs": 0,
+  "files": [
+    "sample.jpg"
+  ]
+}

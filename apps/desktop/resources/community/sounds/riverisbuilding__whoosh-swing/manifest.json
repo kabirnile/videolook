@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/whoosh-swing",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/whoosh-swing",
+  "name": {
+    "en": "Swing Whoosh",
+    "es": "Barrido de golpe",
+    "ja": "スイングウーッシュ",
+    "ko": "스윙 휙 소리",
+    "zh-CN": "挥动嗖声"
+  },
+  "about": "A short swinging whoosh for a quick move or a cut on action.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "whoosh",
+    "swing",
+    "transition"
+  ],
+  "durationMs": 2134,
+  "files": [
+    "community-sound-whoosh-swing.m4a",
+    "waves/community-sound-whoosh-swing.png"
+  ]
+}

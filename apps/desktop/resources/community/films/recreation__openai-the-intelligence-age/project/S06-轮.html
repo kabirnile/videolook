@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S06 轮</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S06 轮（原片 282–341 帧，2.5 秒）：轮子。翻成白纸，火焰的点变黑变大（r 13），在同一张 30 px 固定屏上卷成弧；
+// 中间一个点阵圆盘转起来，被石头刹住，变成辐条轮再加速，最后塌成一个大黑点。
+// 技法：
+//   点阵精灵 spin()：一整片 30 px 点阵绕画面中心转，只有角度是关键帧（data/S06-wheel.json：图案、逐帧角度，量的）；
+//            先是内圈两层，再是方孔圆盘，辐条轮，塌缩
+//   石头     cells('data/S06-grid.png') + reveal()：固定屏上的像素动画（鼓起、挤圆盘、碎裂、飞走），每个点存露出多少，
+//            全亮的点直接画，淡入淡出的点画成半透明的整颗点
+//   软边     stage().soft(0.8)
+//   塌缩     最后一帧一个大黑点（COLLAPSED，量的）
+import { stage, dots, frameOf, clamp, INK, PAPER } from './lib/core.js';
+import { cells } from './lib/footage.js';
+import { spin, reveal } from './lib/sprite.js';
+
+// 第 341 帧：轮子塌成的大黑点 [x, y, r]
+const COLLAPSED = [958.0, 539.0, 261.1];
+
+const s = stage();
+let wheel, ground;
+const ready = (async () => {
+  wheel = await (await fetch('data/S06-wheel.json')).json();
+  ground = await cells('data/S06-grid.png', wheel.grid);
+})();
+
+window.film = {
+  duration: 60 / 24,
+  ready,
+  frame(t) {
+    const k = clamp(frameOf(t), 0, 59), f = 282 + k, ctx = s.begin(PAPER);
+    if (k === 59) return dots(ctx, [COLLAPSED], INK);
+    s.soft(0.8);
+    // 固定屏：火焰卷成的弧和石头
+    const full = [], fading = [];
+    for (const [x, y, v] of ground.frame(k).dots()) (v > 0.95 ? full : fading).push([x, y, wheel.r, v]);
+    dots(ctx, full, INK);
+    reveal(ctx, fading, INK);
+    // 转着的点阵精灵
+    const name = wheel.sprite[f];
+    if (name) {
+      const [cx, cy] = wheel.centre;
+      dots(ctx, spin(wheel.patterns[name], (wheel.angles[f] * Math.PI) / 180, { cx, cy, S: wheel.spacing, r: wheel.r }), INK);
+    }
+    // 刚淡入的点，半亮一帧
+    reveal(ctx, wheel.grey[f] || [], INK);
+    s.soft(0);
+  },
+};
+</script>
+</body>
+</html>

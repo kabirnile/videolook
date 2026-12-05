@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/bell-ding",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/bell-ding",
+  "name": {
+    "en": "Bell Ding",
+    "es": "Campanita",
+    "ja": "ベルのチーン",
+    "ko": "종 딩",
+    "zh-CN": "铃声叮"
+  },
+  "about": "A clear bell ding for a point made or something ready.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "ding",
+    "bell",
+    "accent"
+  ],
+  "durationMs": 1525,
+  "files": [
+    "community-sound-bell-ding.m4a",
+    "waves/community-sound-bell-ding.png"
+  ]
+}

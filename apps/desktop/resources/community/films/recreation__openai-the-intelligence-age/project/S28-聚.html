@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S28 聚</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S28 聚（原片 1272–1325 帧）：隧道最后的星熄掉，几颗近处的星从镜头前掠过；星涌进来聚成一个球，熔成一个白点、
+// ease-out 缩小；画面翻成白底黑点，点胀开变成光球。
+// 技法：
+//   熄掉     space.js leftStars(k)：隧道留下的星，5 帧内一颗颗熄掉（按黄金比例挑着熄）
+//   掠过     PAST：近处的星横穿画面，最大一颗 r 36 → 28，三帧（原片逐帧量的）
+//   聚成球   flight.js gather(f)（f = 0 是原片 1277）：300 颗星在球面上，球半径 1880 → 304（24 帧），星中位半径 3.9 → 7.8
+//   熔成点   gather(f ≥ 25)：熔成 r 258 的白点，MELT ease-out 缩到 92
+//   翻转     1312 起白底黑点 r 88.6，停 10 帧，1322–1323 胀到 107（TURNED）
+//   光球     orb.js orb(f)（f = 0 是原片 1324）：从黑点里胀出来的光球
+import { stage, frameOf, dots, clamp, INK, PAPER } from './lib/core.js';
+import { leftStars } from './lib/space.js';
+import { gather, turnedRadius } from './lib/flight.js';
+import { orb } from './lib/orb.js';
+
+const FIRST = 1272, LAST = 1325;
+const GATHER = 1277, TURN = 1312, ORB = 1324;   // 聚成球、翻转、光球从原片哪帧起
+// 从镜头前掠过的星（原片逐帧量的）：[x, y, r]
+const PAST = { 1272: [[1082, 289, 14.7]], 1274: [[1715, 322, 36.0]], 1275: [[839, 309, 32.3]], 1276: [[177, 341, 28.3]] };
+// 隧道的星还留着多少：5 帧熄完
+const keepOfTunnel = (k) => clamp((GATHER - k) / 5);
+
+const s = stage();
+
+window.film = {
+  duration: (LAST - FIRST + 1) / 24,
+  frame(t) {
+    const k = FIRST + Math.min(frameOf(t), LAST - FIRST);
+    if (k >= ORB) return orb(s.begin(PAPER), k - ORB);
+    if (k >= TURN) return dots(s.begin(PAPER), [[960, 540, turnedRadius(k - GATHER)]], INK);
+    const ctx = s.begin(INK);
+    if (k < GATHER) {
+      const keep = keepOfTunnel(k), left = leftStars(k).filter((_, i) => (i * 0.618034) % 1 < keep);
+      return dots(ctx, [...left, ...(PAST[k] ?? [])], PAPER);
+    }
+    const g = gather(k - GATHER);
+    dots(ctx, g.dot ? [g.dot] : g.stars, PAPER);
+  },
+};
+</script>
+</body>
+</html>

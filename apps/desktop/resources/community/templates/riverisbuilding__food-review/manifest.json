@@ -1,0 +1,39 @@
+{
+  "id": "riverisbuilding/food-review",
+  "category": "templates",
+  "pack": "riverisbuilding/templates",
+  "itemId": "template/food-review",
+  "name": {
+    "en": "Food review",
+    "es": "Reseña gastronómica",
+    "ja": "グルメレビュー",
+    "ko": "맛집 리뷰",
+    "zh-CN": "美食测评"
+  },
+  "about": "11 s, four slots: a plate-and-chopsticks title, a dish card with stars and price, a must-try badge, plate-colour iris wipes and a big score verdict. For food and restaurant reviews.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "food",
+    "review",
+    "restaurant",
+    "rating",
+    "vlog",
+    "warm"
+  ],
+  "durationMs": 11000,
+  "files": [
+    "files/badge.html",
+    "files/circle-wipe.html",
+    "files/example-1.jpg",
+    "files/example-2.jpg",
+    "files/example-3.jpg",
+    "files/example-4.jpg",
+    "files/menu-title.html",
+    "files/rating.html",
+    "files/verdict.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

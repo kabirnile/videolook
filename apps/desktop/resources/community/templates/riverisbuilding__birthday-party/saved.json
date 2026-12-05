@@ -1,0 +1,196 @@
+{
+  "version": 2,
+  "kind": "group",
+  "clips": [
+    {
+      "track": 0,
+      "at": 0.4,
+      "clip": {
+        "src": "hb-title.html",
+        "time": [
+          0,
+          3
+        ],
+        "size": {
+          "w": 1600,
+          "h": 800
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.5,\"y\":0.5,\"fit\":0.64}",
+          "data-props": "[{\"name\":\"Title\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Name\",\"type\":\"text\",\"at\":\".t2\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "Happy Birthday"
+          },
+          {
+            "at": ".t2",
+            "text": "MIA TURNS 25"
+          }
+        ]
+      }
+    },
+    {
+      "track": 0,
+      "at": 4,
+      "clip": {
+        "src": "wish-note.html",
+        "time": [
+          0,
+          2.2
+        ],
+        "size": {
+          "w": 1200,
+          "h": 340
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.3,\"y\":0.84,\"fit\":0.24}",
+          "data-props": "[{\"name\":\"Moment\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Date\",\"type\":\"text\",\"at\":\".t2\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "Surprise party"
+          },
+          {
+            "at": ".t2",
+            "text": "NOV 17 · 8 PM"
+          }
+        ]
+      }
+    },
+    {
+      "track": 0,
+      "at": 7.1,
+      "clip": {
+        "src": "cheers.html",
+        "time": [
+          0,
+          2.9
+        ],
+        "size": {
+          "w": 1600,
+          "h": 800
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.5,\"y\":0.5,\"fit\":0.62}",
+          "data-props": "[{\"name\":\"Toast\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Thanks\",\"type\":\"text\",\"at\":\".t2\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "Cheers to 25!"
+          },
+          {
+            "at": ".t2",
+            "text": "THANK YOU FOR COMING"
+          },
+          {
+            "fade": [
+              0,
+              0.4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 0,
+      "clip": {
+        "src": "confetti.html",
+        "time": [
+          0,
+          3.4
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 6.8,
+      "clip": {
+        "src": "confetti.html",
+        "time": [
+          0,
+          3.2
+        ],
+        "overrides": [
+          {
+            "fade": [
+              0,
+              0.4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "track": 2,
+      "at": 3.2,
+      "clip": {
+        "src": "stripe-wipe.html",
+        "time": [
+          0,
+          0.8
+        ]
+      }
+    },
+    {
+      "track": 2,
+      "at": 6.4,
+      "clip": {
+        "src": "stripe-wipe.html",
+        "time": [
+          0,
+          0.8
+        ]
+      }
+    },
+    {
+      "track": 3,
+      "at": 0,
+      "clip": {
+        "src": "example-1.jpg",
+        "time": [
+          0,
+          3.6
+        ],
+        "style": "object-fit: cover"
+      }
+    },
+    {
+      "track": 3,
+      "at": 3.6,
+      "clip": {
+        "src": "example-2.jpg",
+        "time": [
+          0,
+          3.2
+        ],
+        "style": "object-fit: cover"
+      }
+    },
+    {
+      "track": 3,
+      "at": 6.8,
+      "clip": {
+        "src": "example-3.jpg",
+        "time": [
+          0,
+          3.2
+        ],
+        "style": "object-fit: cover",
+        "overrides": [
+          {
+            "fade": [
+              0,
+              0.5
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "durationMs": 10000
+}

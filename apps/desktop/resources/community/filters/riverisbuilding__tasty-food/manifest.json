@@ -1,0 +1,25 @@
+{
+  "id": "riverisbuilding/tasty-food",
+  "category": "filters",
+  "pack": "riverisbuilding/filters",
+  "itemId": "filter/tasty-food",
+  "name": {
+    "en": "Tasty Food",
+    "es": "Comida apetecible",
+    "ja": "おいしい色",
+    "ko": "맛있는 색",
+    "zh-CN": "美食鲜艳"
+  },
+  "about": "Richer colour and a touch of warmth that makes food look fresh. For cooking and restaurant clips.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "food",
+    "vivid",
+    "warm"
+  ],
+  "durationMs": 0,
+  "files": [
+    "sample.jpg"
+  ]
+}

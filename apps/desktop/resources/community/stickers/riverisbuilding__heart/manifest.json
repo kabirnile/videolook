@@ -1,0 +1,27 @@
+{
+  "id": "riverisbuilding/heart",
+  "category": "stickers",
+  "pack": "riverisbuilding/stickers",
+  "itemId": "sticker/heart",
+  "name": {
+    "en": "Happy Heart",
+    "es": "Corazón feliz",
+    "ja": "ハッピーハート",
+    "ko": "행복한 하트",
+    "zh-CN": "开心爱心"
+  },
+  "about": "A glossy red heart with a happy face and sparkles. For love, likes and warm moments.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "heart",
+    "love",
+    "cute"
+  ],
+  "durationMs": 3000,
+  "files": [
+    "files/sticker.html",
+    "files/sticker.png",
+    "saved.json"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "riverisbuilding/light-leak-drift",
+  "category": "effects",
+  "pack": "riverisbuilding/effects",
+  "itemId": "effect/light-leak-drift",
+  "name": {
+    "en": "Light Leak Drift",
+    "es": "Fuga de luz a la deriva",
+    "ja": "漂う光漏れ",
+    "ko": "떠도는 빛샘",
+    "zh-CN": "漂移漏光"
+  },
+  "about": "Warm orange, gold and rose light leaks drift and breathe along the edges of the frame. For summer, nostalgic, dreamy and analog-camera looks.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "light-leak",
+    "warm",
+    "film",
+    "nostalgic",
+    "dreamy",
+    "loop",
+    "overlay"
+  ],
+  "durationMs": 6000,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

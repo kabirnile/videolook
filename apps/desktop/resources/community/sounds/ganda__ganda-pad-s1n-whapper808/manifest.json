@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-pad-s1n-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-pad-s1n-whapper808",
+  "name": {
+    "en": "Pad ( s1n# ) @whapper808",
+    "zh-CN": "Pad ( s1n# ) @whapper808",
+    "ja": "Pad ( s1n# ) @whapper808",
+    "ko": "Pad ( s1n# ) @whapper808",
+    "es": "Pad ( s1n# ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 13714,
+  "files": [
+    "community-sound-ganda-pad-s1n-whapper808.m4a",
+    "waves/community-sound-ganda-pad-s1n-whapper808.png"
+  ]
+}

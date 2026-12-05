@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html, body { margin: 0; background: #000; overflow: hidden }</style></head>
+<body>
+<script type="module">
+// 1:16 · The final chorus. Out of the riser's white: "Hey!", and every world the spark came through stands side by side.
+// It lands in the next one on every beat, taking that world's body; each sung word appears in its world's own lettering.
+// "Your story, remembered" is stamped across them, and on "that's what we do" the seven click into a length of film.
+import { L, W, H, ramp, lerp, sheet, type, lens } from "./kit.js";
+import { reel, line, pop, BG } from "./panels.js";
+
+const START = 75.4, CLICK = L[15][3][1];                           // "that's": the panels become film
+const film = lens({ glow: .7, bloom: .7, halo: .35, grain: .05, vig: .5, rain: 0, wet: 0 });
+const teko = new FontFace("Teko", "url(assets/fonts/Teko-Bold.ttf)").load().then(f => document.fonts.add(f));
+const S = sheet();
+
+function draw(T) {
+  const k = pop(ramp(T, CLICK, CLICK + .22)), white = 1 - ramp(T, 75.42, 75.6);
+  S.setTransform(1, 0, 0, 1, 0, 0); S.globalAlpha = 1; S.globalCompositeOperation = "source-over";
+  S.fillStyle = BG; S.fillRect(0, 0, W, H);
+  reel(S, T, lerp(1, .62, k), lerp(540, 470, k), ramp(T, CLICK, CLICK + .06));
+
+  line(S, T, L[15].slice(3));                                      // "that's what we do", set as one line under the film
+  const flash = .45 * (1 - ramp(T, CLICK, CLICK + .14)) * (T >= CLICK);          // the click
+  if (flash || white) { S.globalAlpha = Math.max(flash, white); S.fillStyle = "#fff"; S.fillRect(0, 0, W, H); S.globalAlpha = 1; }
+  film(T, S, null, { vig: .5 * (1 - white), glow: lerp(.2, .7, white) });        // the riser's white, then the papers must not burn out
+}
+
+window.film = { duration: 7.8, ready: Promise.all([type(), teko]).then(() => draw(START)), frame: t => draw(START + t) };
+</script>
+</body></html>

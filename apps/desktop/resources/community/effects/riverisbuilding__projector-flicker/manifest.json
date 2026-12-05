@@ -1,0 +1,32 @@
+{
+  "id": "riverisbuilding/projector-flicker",
+  "category": "effects",
+  "pack": "riverisbuilding/effects",
+  "itemId": "effect/projector-flicker",
+  "name": {
+    "en": "Projector Flicker",
+    "es": "Parpadeo de proyector",
+    "ja": "映写機のちらつき",
+    "ko": "영사기 깜빡임",
+    "zh-CN": "放映机闪烁"
+  },
+  "about": "The uneven flicker of an old film projector, with a warm hot center, darker edges and grain. For flashbacks, memories and old-cinema looks.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "flicker",
+    "projector",
+    "film",
+    "vintage",
+    "flashback",
+    "loop",
+    "overlay"
+  ],
+  "durationMs": 4000,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

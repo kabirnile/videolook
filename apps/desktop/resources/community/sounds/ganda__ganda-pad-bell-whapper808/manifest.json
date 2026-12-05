@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-pad-bell-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-pad-bell-whapper808",
+  "name": {
+    "en": "Pad ( bell ) @whapper808",
+    "zh-CN": "Pad ( bell ) @whapper808",
+    "ja": "Pad ( bell ) @whapper808",
+    "ko": "Pad ( bell ) @whapper808",
+    "es": "Pad ( bell ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 7788,
+  "files": [
+    "community-sound-ganda-pad-bell-whapper808.m4a",
+    "waves/community-sound-ganda-pad-bell-whapper808.png"
+  ]
+}

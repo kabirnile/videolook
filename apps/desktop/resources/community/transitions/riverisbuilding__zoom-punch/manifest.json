@@ -1,0 +1,32 @@
+{
+  "id": "riverisbuilding/zoom-punch",
+  "category": "transitions",
+  "pack": "riverisbuilding/transitions",
+  "itemId": "transition/zoom-punch",
+  "name": {
+    "en": "Zoom Punch",
+    "es": "Golpe de zoom",
+    "ja": "ズームパンチ",
+    "ko": "줌 펀치",
+    "zh-CN": "冲击变焦"
+  },
+  "about": "Speed lines burst out from the middle, a shock ring flies off and a white punch fills the frame on the cut. For hits, drops and reveals on the beat.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "zoom",
+    "impact",
+    "speed-lines",
+    "punch",
+    "beat",
+    "energy",
+    "transition"
+  ],
+  "durationMs": 600,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

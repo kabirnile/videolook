@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/martini-sunset",
+  "category": "music",
+  "pack": "riverisbuilding/music",
+  "itemId": "music/martini-sunset",
+  "name": {
+    "en": "Martini Sunset",
+    "es": "Atardecer con martini",
+    "ja": "マティーニ・サンセット",
+    "ko": "마티니 선셋",
+    "zh-CN": "马提尼日落"
+  },
+  "about": "Relaxed jazz for food, travel, a bar or a slow evening.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "jazz",
+    "relaxed",
+    "lounge"
+  ],
+  "durationMs": 171600,
+  "files": [
+    "community-music-martini-sunset.m4a",
+    "waves/community-music-martini-sunset.png"
+  ]
+}

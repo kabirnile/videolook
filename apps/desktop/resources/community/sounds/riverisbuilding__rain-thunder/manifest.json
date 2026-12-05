@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/rain-thunder",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/rain-thunder",
+  "name": {
+    "en": "Rain and Thunder",
+    "es": "Lluvia y truenos",
+    "ja": "雨と雷",
+    "ko": "비와 천둥",
+    "zh-CN": "雨和雷"
+  },
+  "about": "Steady rain with rolling thunder, for a moody or cozy scene.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "ambience",
+    "rain",
+    "storm"
+  ],
+  "durationMs": 42800,
+  "files": [
+    "community-sound-rain-thunder.m4a",
+    "waves/community-sound-rain-thunder.png"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "riverisbuilding/noir",
+  "category": "filters",
+  "pack": "riverisbuilding/filters",
+  "itemId": "filter/noir",
+  "name": {
+    "en": "Noir",
+    "es": "Noir",
+    "ja": "ノワール",
+    "ko": "누아르",
+    "zh-CN": "黑白电影"
+  },
+  "about": "Deep black-and-white with strong contrast. For mystery, memories and timeless moments.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "black-and-white",
+    "noir",
+    "classic"
+  ],
+  "durationMs": 0,
+  "files": [
+    "sample.jpg"
+  ]
+}

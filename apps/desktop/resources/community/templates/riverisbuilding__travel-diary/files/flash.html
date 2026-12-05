@@ -1,0 +1,14 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-TeUNyNm3idlfY8uVVwbOT7f/H2Wzaoxju0fsX0WT3Yk='">
+<title>VideoLook community template page</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:transparent}/* A warm light leak blooms over the cut and burns to white at its middle (0.4 s of 0.8 s). */
+.w { position: fixed; inset: 0; overflow: hidden; }
+.leak { position: absolute; inset: -40%; background: radial-gradient(circle at 50% 50%, #fffaf0 0%, rgba(255, 196, 120, 0.95) 22%, rgba(255, 110, 60, 0.6) 42%, rgba(255, 80, 40, 0) 62%);
+  animation: leak 0.8s cubic-bezier(0.4, 0, 0.3, 1) both; }
+.wash { position: absolute; inset: 0; background: #fff7ea; animation: wash 0.8s linear both; }
+@keyframes leak { 0% { opacity: 0; transform: translateX(-45%) scale(0.6); } 45% { opacity: 1; transform: translateX(0) scale(1.4); } 100% { opacity: 0; transform: translateX(40%) scale(1.8); } }
+@keyframes wash { 0%, 25% { opacity: 0; } 45%, 55% { opacity: 1; } 85%, 100% { opacity: 0; } }
+</style>
+</head><body><div class="w"><div class="leak"></div><div class="wash"></div></div>
+<script>window.film={duration:1,frame(){}};</script></body></html>

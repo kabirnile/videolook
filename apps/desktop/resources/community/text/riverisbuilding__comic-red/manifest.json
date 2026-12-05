@@ -1,0 +1,23 @@
+{
+  "id": "riverisbuilding/comic-red",
+  "category": "text",
+  "pack": "riverisbuilding/word-art",
+  "itemId": "text/comic-red",
+  "name": {
+    "en": "Comic Bang",
+    "es": "Cómic",
+    "ja": "コミックバン",
+    "ko": "만화 뱅",
+    "zh-CN": "漫画爆字"
+  },
+  "about": "Red letters with a thick yellow outline and black shadow, straight out of a comic panel. For impacts, surprises and sound words.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "comic",
+    "impact",
+    "loud"
+  ],
+  "durationMs": 0,
+  "files": []
+}

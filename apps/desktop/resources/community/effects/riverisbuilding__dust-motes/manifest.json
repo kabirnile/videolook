@@ -1,0 +1,32 @@
+{
+  "id": "riverisbuilding/dust-motes",
+  "category": "effects",
+  "pack": "riverisbuilding/effects",
+  "itemId": "effect/dust-motes",
+  "name": {
+    "en": "Dust in the Light",
+    "es": "Polvo en la luz",
+    "ja": "光の中の塵",
+    "ko": "빛 속의 먼지",
+    "zh-CN": "光中浮尘"
+  },
+  "about": "Fine dust motes float and glint inside a slanted shaft of soft light. For calm interiors, memories, old rooms and quiet mornings.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "dust",
+    "light",
+    "calm",
+    "nostalgic",
+    "interior",
+    "loop",
+    "overlay"
+  ],
+  "durationMs": 6000,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

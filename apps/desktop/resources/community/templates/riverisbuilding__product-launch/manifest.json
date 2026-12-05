@@ -1,0 +1,38 @@
+{
+  "id": "riverisbuilding/product-launch",
+  "category": "templates",
+  "pack": "riverisbuilding/templates",
+  "itemId": "template/product-launch",
+  "name": {
+    "en": "Product launch",
+    "es": "Lanzamiento de producto",
+    "ja": "新製品発表",
+    "ko": "신제품 출시",
+    "zh-CN": "新品发布"
+  },
+  "about": "12 s, three slots: a split-open reveal, a gradient product name with a glint, two spec callouts, light-beam transitions and a glass end card with price and pre-order button. For launches.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "product",
+    "launch",
+    "promo",
+    "tech",
+    "ad",
+    "dark"
+  ],
+  "durationMs": 12000,
+  "files": [
+    "files/beam.html",
+    "files/curtain.html",
+    "files/example-1.jpg",
+    "files/example-2.jpg",
+    "files/example-3.jpg",
+    "files/headline.html",
+    "files/launch-card.html",
+    "files/spec.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

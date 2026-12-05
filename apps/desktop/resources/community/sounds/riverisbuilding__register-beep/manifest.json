@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/register-beep",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/register-beep",
+  "name": {
+    "en": "Register Beep",
+    "es": "Pitido de caja",
+    "ja": "レジのピッ",
+    "ko": "계산대 삑",
+    "zh-CN": "收银滴"
+  },
+  "about": "A cash register beep for prices, shopping or scanning.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "beep",
+    "shopping",
+    "price"
+  ],
+  "durationMs": 176,
+  "files": [
+    "community-sound-register-beep.m4a",
+    "waves/community-sound-register-beep.png"
+  ]
+}

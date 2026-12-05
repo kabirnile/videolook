@@ -1,0 +1,23 @@
+{
+  "id": "riverisbuilding/doc-lower",
+  "category": "text",
+  "pack": "riverisbuilding/word-art",
+  "itemId": "text/doc-lower",
+  "name": {
+    "en": "Documentary",
+    "es": "Documental",
+    "ja": "ドキュメンタリー",
+    "ko": "다큐멘터리",
+    "zh-CN": "纪录片字幕"
+  },
+  "about": "Plain white sans words with a subtle shadow, quiet and factual. For names, places and dates in documentaries.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "documentary",
+    "lower-third",
+    "clean"
+  ],
+  "durationMs": 0,
+  "files": []
+}

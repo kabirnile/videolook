@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/downtown-boogie",
+  "category": "music",
+  "pack": "riverisbuilding/music",
+  "itemId": "music/downtown-boogie",
+  "name": {
+    "en": "Downtown Boogie",
+    "es": "Boogie en el centro",
+    "ja": "ダウンタウン・ブギー",
+    "ko": "다운타운 부기",
+    "zh-CN": "市中心律动"
+  },
+  "about": "A grooving, funky track for city scenes, lifestyle and fun edits.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "upbeat",
+    "funk",
+    "groove"
+  ],
+  "durationMs": 131467,
+  "files": [
+    "community-music-downtown-boogie.m4a",
+    "waves/community-music-downtown-boogie.png"
+  ]
+}

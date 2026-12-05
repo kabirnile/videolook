@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/whoosh-short",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/whoosh-short",
+  "name": {
+    "en": "Short Whoosh",
+    "es": "Barrido corto",
+    "ja": "短いウーッシュ",
+    "ko": "짧은 휙 소리",
+    "zh-CN": "短嗖声"
+  },
+  "about": "A quick whoosh for a fast cut, a swipe or text flying in.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "whoosh",
+    "transition",
+    "swipe"
+  ],
+  "durationMs": 316,
+  "files": [
+    "community-sound-whoosh-short.m4a",
+    "waves/community-sound-whoosh-short.png"
+  ]
+}

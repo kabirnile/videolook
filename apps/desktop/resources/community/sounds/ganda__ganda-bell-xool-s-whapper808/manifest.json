@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-bell-xool-s-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-bell-xool-s-whapper808",
+  "name": {
+    "en": "Bell ( xool's ) @whapper808",
+    "zh-CN": "Bell ( xool's ) @whapper808",
+    "ja": "Bell ( xool's ) @whapper808",
+    "ko": "Bell ( xool's ) @whapper808",
+    "es": "Bell ( xool's ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 3282,
+  "files": [
+    "community-sound-ganda-bell-xool-s-whapper808.m4a",
+    "waves/community-sound-ganda-bell-xool-s-whapper808.png"
+  ]
+}

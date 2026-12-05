@@ -1,0 +1,30 @@
+{
+  "id": "msqq/film-mx72tfub",
+  "category": "films",
+  "title": "示例",
+  "description": "使用GPT6.2Sol制作",
+  "owner": "msqq",
+  "name": "film-mx72tfub",
+  "duration": 10,
+  "categoryTag": null,
+  "manifest": "c860393a968556fe25d95fe585a11c95e6e57d02d0890a5301c838d328dcd9fb",
+  "files": [
+    {
+      "path": "bloom.html",
+      "bytes": 1563,
+      "sha256": "13565271838b65edc3bb9755604d4e30c250ce5c0120ea4bf37a6bbc132f4d38"
+    },
+    {
+      "path": "bloom.js",
+      "bytes": 13116,
+      "sha256": "ce7fff802d190627e59ee026f07ea057db2edbebcd2d4b5c7afc8161ffc419c8"
+    },
+    {
+      "path": "film.html",
+      "bytes": 221,
+      "sha256": "43a3fadcf77d4dffab6da47b1daec59d46effe801647f39f4db7765921121a92"
+    }
+  ],
+  "poster": "poster.jpg",
+  "preview": "preview.mp4"
+}

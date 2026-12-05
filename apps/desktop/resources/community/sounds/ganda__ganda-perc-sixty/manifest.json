@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-perc-sixty",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-perc-sixty",
+  "name": {
+    "en": "perc   sixty",
+    "zh-CN": "perc   sixty",
+    "ja": "perc   sixty",
+    "ko": "perc   sixty",
+    "es": "perc   sixty"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 261,
+  "files": [
+    "community-sound-ganda-perc-sixty.m4a",
+    "waves/community-sound-ganda-perc-sixty.png"
+  ]
+}

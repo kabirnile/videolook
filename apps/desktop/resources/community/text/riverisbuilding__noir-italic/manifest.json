@@ -1,0 +1,23 @@
+{
+  "id": "riverisbuilding/noir-italic",
+  "category": "text",
+  "pack": "riverisbuilding/word-art",
+  "itemId": "text/noir-italic",
+  "name": {
+    "en": "Noir",
+    "es": "Noir",
+    "ja": "ノワール",
+    "ko": "누아르",
+    "zh-CN": "黑色电影"
+  },
+  "about": "Italic serif in cold white with a long hard shadow. For mystery, crime and moody narration.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "noir",
+    "serif",
+    "moody"
+  ],
+  "durationMs": 0,
+  "files": []
+}

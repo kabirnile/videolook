@@ -1,0 +1,13 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-TeUNyNm3idlfY8uVVwbOT7f/H2Wzaoxju0fsX0WT3Yk='">
+<title>VideoLook community template page</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:transparent}/* A clean push: a teal edge leads a dark panel across the frame, covering the cut at its middle (0.35 s of 0.7 s). */
+.w { position: fixed; inset: 0; overflow: hidden; }
+.p { position: absolute; inset: 0; animation: push 0.7s cubic-bezier(0.8, 0, 0.2, 1) both; }
+.p1 { background: #2ec4b6; }
+.p2 { background: #0d1b2a; animation-delay: 0.05s; }
+@keyframes push { 0% { transform: translateX(100%); } 45%, 55% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+</style>
+</head><body><div class="w"><div class="p p1"></div><div class="p p2"></div></div>
+<script>window.film={duration:1,frame(){}};</script></body></html>

@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-vox-adlib-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-vox-adlib-whapper808",
+  "name": {
+    "en": "Vox ( adlib ) @whapper808",
+    "zh-CN": "Vox ( adlib ) @whapper808",
+    "ja": "Vox ( adlib ) @whapper808",
+    "ko": "Vox ( adlib ) @whapper808",
+    "es": "Vox ( adlib ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 2294,
+  "files": [
+    "community-sound-ganda-vox-adlib-whapper808.m4a",
+    "waves/community-sound-ganda-vox-adlib-whapper808.png"
+  ]
+}

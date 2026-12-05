@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-lead-jeep-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-lead-jeep-whapper808",
+  "name": {
+    "en": "Lead ( jeep! ) @whapper808",
+    "zh-CN": "Lead ( jeep! ) @whapper808",
+    "ja": "Lead ( jeep! ) @whapper808",
+    "ko": "Lead ( jeep! ) @whapper808",
+    "es": "Lead ( jeep! ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 2564,
+  "files": [
+    "community-sound-ganda-lead-jeep-whapper808.m4a",
+    "waves/community-sound-ganda-lead-jeep-whapper808.png"
+  ]
+}

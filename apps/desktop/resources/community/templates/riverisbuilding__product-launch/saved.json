@@ -1,0 +1,214 @@
+{
+  "version": 2,
+  "kind": "group",
+  "clips": [
+    {
+      "track": 0,
+      "at": 0.9,
+      "clip": {
+        "src": "headline.html",
+        "time": [
+          0,
+          3.2
+        ],
+        "size": {
+          "w": 1600,
+          "h": 520
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.5,\"y\":0.82,\"fit\":0.32}",
+          "data-props": "[{\"name\":\"Product\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Kicker\",\"type\":\"text\",\"at\":\".t2\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "Aura Sound"
+          },
+          {
+            "at": ".t2",
+            "text": "INTRODUCING"
+          }
+        ]
+      }
+    },
+    {
+      "track": 0,
+      "at": 4.8,
+      "clip": {
+        "src": "spec.html",
+        "time": [
+          0,
+          2.3
+        ],
+        "size": {
+          "w": 1100,
+          "h": 420
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.24,\"y\":0.2,\"fit\":0.3}",
+          "data-props": "[{\"name\":\"Figure\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Meaning\",\"type\":\"text\",\"at\":\".t2\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "24 h"
+          },
+          {
+            "at": ".t2",
+            "text": "battery life"
+          }
+        ]
+      }
+    },
+    {
+      "track": 0,
+      "at": 8.4,
+      "clip": {
+        "src": "launch-card.html",
+        "time": [
+          0,
+          3.6
+        ],
+        "size": {
+          "w": 1600,
+          "h": 800
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.36,\"y\":0.27,\"fit\":0.5}",
+          "data-props": "[{\"name\":\"Line\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Price\",\"type\":\"text\",\"at\":\".t2\"},{\"name\":\"Date\",\"type\":\"text\",\"at\":\".t3\"},{\"name\":\"Button\",\"type\":\"text\",\"at\":\".t4\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "Sound that fills the room."
+          },
+          {
+            "at": ".t2",
+            "text": "$129"
+          },
+          {
+            "at": ".t3",
+            "text": "AVAILABLE DEC 1"
+          },
+          {
+            "at": ".t4",
+            "text": "Pre-order now"
+          },
+          {
+            "fade": [
+              0,
+              0.4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 0,
+      "clip": {
+        "src": "curtain.html",
+        "time": [
+          0,
+          1.4
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 4,
+      "clip": {
+        "src": "beam.html",
+        "time": [
+          0,
+          0.8
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 5.3,
+      "clip": {
+        "src": "spec.html",
+        "time": [
+          0,
+          2.3
+        ],
+        "size": {
+          "w": 1100,
+          "h": 420
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.72,\"y\":0.8,\"fit\":0.3}",
+          "data-props": "[{\"name\":\"Figure\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Meaning\",\"type\":\"text\",\"at\":\".t2\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "360°"
+          },
+          {
+            "at": ".t2",
+            "text": "room-filling sound"
+          }
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 7.6,
+      "clip": {
+        "src": "beam.html",
+        "time": [
+          0,
+          0.8
+        ]
+      }
+    },
+    {
+      "track": 3,
+      "at": 0,
+      "clip": {
+        "src": "example-1.jpg",
+        "time": [
+          0,
+          4.4
+        ],
+        "style": "object-fit: cover"
+      }
+    },
+    {
+      "track": 3,
+      "at": 4.4,
+      "clip": {
+        "src": "example-2.jpg",
+        "time": [
+          0,
+          3.6
+        ],
+        "style": "object-fit: cover"
+      }
+    },
+    {
+      "track": 3,
+      "at": 8,
+      "clip": {
+        "src": "example-3.jpg",
+        "time": [
+          0,
+          4
+        ],
+        "style": "object-fit: cover",
+        "overrides": [
+          {
+            "fade": [
+              0,
+              0.5
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "durationMs": 12000
+}

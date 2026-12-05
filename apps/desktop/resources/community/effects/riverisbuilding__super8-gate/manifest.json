@@ -1,0 +1,32 @@
+{
+  "id": "riverisbuilding/super8-gate",
+  "category": "effects",
+  "pack": "riverisbuilding/effects",
+  "itemId": "effect/super8-gate",
+  "name": {
+    "en": "Super 8 Gate",
+    "es": "Ventanilla Super 8",
+    "ja": "スーパー8",
+    "ko": "슈퍼 8 프레임",
+    "zh-CN": "超8胶片框"
+  },
+  "about": "The rounded, softly burnt frame of a Super 8 projector gate that weaves a little, with warm flicker and heavy grain. For home movies, family memories and travel diaries.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "super8",
+    "home-movie",
+    "film",
+    "frame",
+    "vintage",
+    "loop",
+    "overlay"
+  ],
+  "durationMs": 4000,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

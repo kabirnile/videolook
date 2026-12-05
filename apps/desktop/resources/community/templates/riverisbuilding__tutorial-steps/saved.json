@@ -1,0 +1,288 @@
+{
+  "version": 2,
+  "kind": "group",
+  "clips": [
+    {
+      "track": 0,
+      "at": 0.2,
+      "clip": {
+        "src": "chapter.html",
+        "time": [
+          0,
+          2
+        ],
+        "size": {
+          "w": 1600,
+          "h": 700
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.5,\"y\":0.5,\"fit\":0.56}",
+          "data-props": "[{\"name\":\"Title\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Subtitle\",\"type\":\"text\",\"at\":\".t2\"},{\"name\":\"Chapter\",\"type\":\"text\",\"at\":\".t3\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "Pour-Over Coffee at Home"
+          },
+          {
+            "at": ".t2",
+            "text": "3 steps · 5 minutes"
+          },
+          {
+            "at": ".t3",
+            "text": "CHAPTER 1"
+          }
+        ]
+      }
+    },
+    {
+      "track": 0,
+      "at": 2.3,
+      "clip": {
+        "src": "step.html",
+        "time": [
+          0,
+          2
+        ],
+        "size": {
+          "w": 1400,
+          "h": 360
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.32,\"y\":0.83,\"fit\":0.24}",
+          "data-props": "[{\"name\":\"Do\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Number\",\"type\":\"text\",\"at\":\".t2\"},{\"name\":\"Step\",\"type\":\"text\",\"at\":\".t3\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "Weigh 15 g of beans"
+          },
+          {
+            "at": ".t2",
+            "text": "1"
+          },
+          {
+            "at": ".t3",
+            "text": "STEP 1 OF 3"
+          }
+        ]
+      }
+    },
+    {
+      "track": 0,
+      "at": 4.85,
+      "clip": {
+        "src": "step.html",
+        "time": [
+          0,
+          2.85
+        ],
+        "size": {
+          "w": 1400,
+          "h": 360
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.32,\"y\":0.83,\"fit\":0.24}",
+          "data-props": "[{\"name\":\"Do\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Number\",\"type\":\"text\",\"at\":\".t2\"},{\"name\":\"Step\",\"type\":\"text\",\"at\":\".t3\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "Grind medium-fine"
+          },
+          {
+            "at": ".t2",
+            "text": "2"
+          },
+          {
+            "at": ".t3",
+            "text": "STEP 2 OF 3"
+          }
+        ]
+      }
+    },
+    {
+      "track": 0,
+      "at": 8.35,
+      "clip": {
+        "src": "step.html",
+        "time": [
+          0,
+          2.65
+        ],
+        "size": {
+          "w": 1400,
+          "h": 360
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.32,\"y\":0.83,\"fit\":0.24}",
+          "data-props": "[{\"name\":\"Do\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Number\",\"type\":\"text\",\"at\":\".t2\"},{\"name\":\"Step\",\"type\":\"text\",\"at\":\".t3\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "Pour in slow circles"
+          },
+          {
+            "at": ".t2",
+            "text": "3"
+          },
+          {
+            "at": ".t3",
+            "text": "STEP 3 OF 3"
+          }
+        ]
+      }
+    },
+    {
+      "track": 0,
+      "at": 11.2,
+      "clip": {
+        "src": "done.html",
+        "time": [
+          0,
+          1.8
+        ],
+        "size": {
+          "w": 1400,
+          "h": 700
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.5,\"y\":0.5,\"fit\":0.56}",
+          "data-props": "[{\"name\":\"Line\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Next\",\"type\":\"text\",\"at\":\".t2\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "Enjoy your cup!"
+          },
+          {
+            "at": ".t2",
+            "text": "NEXT: LATTE ART"
+          },
+          {
+            "fade": [
+              0,
+              0.35
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 4.15,
+      "clip": {
+        "src": "slide.html",
+        "time": [
+          0,
+          0.7
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 7.65,
+      "clip": {
+        "src": "slide.html",
+        "time": [
+          0,
+          0.7
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 8.8,
+      "clip": {
+        "src": "tip.html",
+        "time": [
+          0,
+          2
+        ],
+        "size": {
+          "w": 900,
+          "h": 420
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.78,\"y\":0.22,\"fit\":0.3}",
+          "data-props": "[{\"name\":\"Tip\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Tag\",\"type\":\"text\",\"at\":\".t3\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "Water at 93 °C"
+          },
+          {
+            "at": ".t3",
+            "text": "TIP"
+          }
+        ]
+      }
+    },
+    {
+      "track": 2,
+      "at": 0,
+      "clip": {
+        "src": "progress.html",
+        "time": [
+          0,
+          13
+        ],
+        "overrides": [
+          {
+            "fade": [
+              0,
+              0.35
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "track": 3,
+      "at": 0,
+      "clip": {
+        "src": "example-1.jpg",
+        "time": [
+          0,
+          4.5
+        ],
+        "style": "object-fit: cover"
+      }
+    },
+    {
+      "track": 3,
+      "at": 4.5,
+      "clip": {
+        "src": "example-2.jpg",
+        "time": [
+          0,
+          3.5
+        ],
+        "style": "object-fit: cover"
+      }
+    },
+    {
+      "track": 3,
+      "at": 8,
+      "clip": {
+        "src": "example-3.jpg",
+        "time": [
+          0,
+          5
+        ],
+        "style": "object-fit: cover",
+        "overrides": [
+          {
+            "fade": [
+              0,
+              0.5
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "durationMs": 13000
+}

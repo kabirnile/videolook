@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-synth-nasty-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-synth-nasty-whapper808",
+  "name": {
+    "en": "Synth ( nasty ) @whapper808",
+    "zh-CN": "Synth ( nasty ) @whapper808",
+    "ja": "Synth ( nasty ) @whapper808",
+    "ko": "Synth ( nasty ) @whapper808",
+    "es": "Synth ( nasty ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 7918,
+  "files": [
+    "community-sound-ganda-synth-nasty-whapper808.m4a",
+    "waves/community-sound-ganda-synth-nasty-whapper808.png"
+  ]
+}

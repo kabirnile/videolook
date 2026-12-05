@@ -1,0 +1,27 @@
+{
+  "id": "riverisbuilding/fire",
+  "category": "stickers",
+  "pack": "riverisbuilding/stickers",
+  "itemId": "sticker/fire",
+  "name": {
+    "en": "Cheeky Flame",
+    "es": "Llama pícara",
+    "ja": "いたずら炎",
+    "ko": "장난 불꽃",
+    "zh-CN": "小火苗"
+  },
+  "about": "A lively flame with a cheeky grin. For hot takes, hype and spicy food.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "fire",
+    "hot",
+    "hype"
+  ],
+  "durationMs": 3000,
+  "files": [
+    "files/sticker.html",
+    "files/sticker.png",
+    "saved.json"
+  ]
+}

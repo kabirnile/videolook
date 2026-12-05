@@ -1,0 +1,27 @@
+{
+  "id": "riverisbuilding/laughing",
+  "category": "stickers",
+  "pack": "riverisbuilding/stickers",
+  "itemId": "sticker/laughing",
+  "name": {
+    "en": "Laughing Face",
+    "es": "Cara riendo",
+    "ja": "大笑い",
+    "ko": "웃는 얼굴",
+    "zh-CN": "笑哭脸"
+  },
+  "about": "A round face laughing with tears of joy. For funny moments and reactions.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "laugh",
+    "funny",
+    "reaction"
+  ],
+  "durationMs": 3000,
+  "files": [
+    "files/sticker.html",
+    "files/sticker.png",
+    "saved.json"
+  ]
+}

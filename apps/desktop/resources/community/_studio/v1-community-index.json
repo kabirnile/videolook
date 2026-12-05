@@ -1,0 +1,1423 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "name": "browser",
+      "kind": "workbench",
+      "owner": "openfilm",
+      "via": "openfilm",
+      "version": "0.5.0",
+      "title": "Browser",
+      "description": "The web beside your chat: look things up and find references without leaving the project.",
+      "words": {
+        "source": "en",
+        "machine": {
+          "title": [],
+          "description": []
+        },
+        "title": {
+          "zh-CN": "浏览器",
+          "ja": "ブラウザ",
+          "ko": "브라우저",
+          "es": "Navegador",
+          "en": "Browser"
+        },
+        "description": {
+          "zh-CN": "聊天旁边的网页：查资料、找参考，不用离开项目。",
+          "ja": "チャットの横にウェブを。プロジェクトを離れずに調べもの、参考探し。",
+          "ko": "채팅 옆의 웹: 프로젝트를 떠나지 않고 자료를 찾고 참고할 것을 봅니다.",
+          "es": "La web junto a tu chat: consulta y busca referencias sin salir del proyecto.",
+          "en": "The web beside your chat: look things up and find references without leaving the project."
+        },
+        "authored": {
+          "title": [],
+          "description": []
+        },
+        "from": "e33e84dcbfb5799ff6283b747213dbb83837a2291104ba7f27312bb975c249db"
+      }
+    },
+    {
+      "name": "canvas",
+      "kind": "workbench",
+      "owner": "openfilm",
+      "via": "openfilm",
+      "version": "0.5.0",
+      "title": "Canvas",
+      "description": "Making material: ideas, references and shots laid out and generated on a board.",
+      "words": {
+        "source": "en",
+        "machine": {
+          "title": [],
+          "description": []
+        },
+        "title": {
+          "zh-CN": "画布",
+          "ja": "キャンバス",
+          "ko": "캔버스",
+          "es": "Lienzo",
+          "en": "Canvas"
+        },
+        "description": {
+          "zh-CN": "做素材：在画布上摆开想法、参考和镜头，并生成。",
+          "ja": "素材を作る：アイデア、参考、ショットをボードに並べて生成します。",
+          "ko": "소재 만들기: 아이디어, 참고 자료, 장면을 보드에 펼치고 생성합니다.",
+          "es": "Crear material: ideas, referencias y planos dispuestos y generados en un tablero.",
+          "en": "Making material: ideas, references and shots laid out and generated on a board."
+        },
+        "authored": {
+          "title": [],
+          "description": []
+        },
+        "from": "a624d2415232e1339db3446f81dbca48a25475eba0b043fd6aa0002c92099479"
+      }
+    },
+    {
+      "name": "cut",
+      "kind": "workbench",
+      "owner": "openfilm",
+      "via": "openfilm",
+      "version": "0.5.0",
+      "title": "Cut",
+      "description": "Making and cutting the film: the picture, the timeline and export.",
+      "words": {
+        "source": "en",
+        "machine": {
+          "title": [],
+          "description": []
+        },
+        "title": {
+          "zh-CN": "剪辑",
+          "ja": "編集",
+          "ko": "편집",
+          "es": "Edición",
+          "en": "Cut"
+        },
+        "description": {
+          "zh-CN": "做片子、剪片子：画面、时间线和导出。",
+          "ja": "映像を作って切る：画面、タイムライン、書き出し。",
+          "ko": "영상을 만들고 자르기: 화면, 타임라인, 내보내기.",
+          "es": "Crear y cortar el vídeo: la imagen, la línea de tiempo y la exportación.",
+          "en": "Making and cutting the film: the picture, the timeline and export."
+        },
+        "authored": {
+          "title": [],
+          "description": []
+        },
+        "from": "9ad79470819f7df8c5de9ea5970eae73d4f9e75b2ae778b7054f7dff5e5dcfbe"
+      }
+    },
+    {
+      "name": "openfilm-overview",
+      "kind": "tutorial",
+      "owner": "openfilm",
+      "via": "openfilm",
+      "version": 1,
+      "title": "全面认识 VideoLook",
+      "description": "VideoLook 是什么，窗口里每一块做什么，一部片子怎样从一句话做到导出和分享。",
+      "words": {
+        "title": {
+          "zh-CN": "全面认识 VideoLook"
+        },
+        "description": {
+          "zh-CN": "VideoLook 是什么，窗口里每一块做什么，一部片子怎样从一句话做到导出和分享。"
+        },
+        "source": "zh-CN",
+        "authored": {
+          "title": [],
+          "description": []
+        },
+        "machine": {
+          "title": [],
+          "description": []
+        },
+        "from": "51c049d4851c8448c7a54c96af7e507e5be7f950466a914e61fa96b9b45d40c7"
+      }
+    },
+    {
+      "name": "video-remake",
+      "kind": "skill",
+      "owner": "openfilm",
+      "via": "openfilm",
+      "version": "1.0.1",
+      "title": "视频复刻",
+      "description": "给它一条视频，说想怎么用：换成你的内容做同款、逐帧复刻、只学节奏或字幕或调色、换长度和画幅，或者只拉片，讲清它为什么好。每个切点量到帧，分层重做，做完和原片左右对照检查。",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 12991,
+          "sha256": "2140782d8813abf7719f6057dc101b88c5a0c39a0a6881d562176178d21f0e88"
+        },
+        {
+          "path": "README.zh-CN.md",
+          "size": 11379,
+          "sha256": "378bfd3e5dec0db09ba32c280478903f2d5743237a549dd14b94b1f95e0b1985"
+        },
+        {
+          "path": "SKILL.md",
+          "size": 13846,
+          "sha256": "419ab9d59b5e8dd5f4c2b1e3295ba85a32b8f4165a01a592a61bb69cb5c5fbff"
+        },
+        {
+          "path": "media/cover.jpg",
+          "size": 205734,
+          "sha256": "f902925795018a88731b64e75df7b0584663ea843f33d28650127f5bbc08020b"
+        },
+        {
+          "path": "media/how-en.webp",
+          "size": 67204,
+          "sha256": "14a9e528a45a152a0fd46c6da0c0f67b6754486f88f96a8dc24fc63a5bf521b6"
+        },
+        {
+          "path": "media/how-zh-CN.webp",
+          "size": 54026,
+          "sha256": "cbce326c92f155c46199b37c03826f2d9786d704e8658a55af49dca377af13a1"
+        },
+        {
+          "path": "media/preview.mp4",
+          "size": 3234978,
+          "sha256": "a1d90e2a210550a3bb633200076cce928fb7b875732222d9018853c0be348ba5"
+        },
+        {
+          "path": "openfilm.json",
+          "size": 20138,
+          "sha256": "abc372827afb3254bd8fcc7e375555013923945505f2aa5725ec555a285297bb"
+        },
+        {
+          "path": "scripts/measure.mjs",
+          "size": 164888,
+          "sha256": "430ea80d6d124ca34ea961217ca227b73e6f6ee0992ea10961cb40a938b55ab9"
+        }
+      ],
+      "approval": {
+        "signature": "lMutSpTa0ZwG0AJOB9haoiZFTg4w3A6uohcHm42Wh2eLVEsiNfKLtehQnPNzn4O_9RVRHrwTzuC7k3gN5sGAAA"
+      },
+      "commit": "3b9fcfa98322877c1bccd355b243e7a38cde05fa",
+      "localDir": "skills/openfilm__video-remake"
+    },
+    {
+      "name": "devs-please-give-me-a-job-and-pa-9fnrh",
+      "kind": "tutorial",
+      "owner": "ganda",
+      "via": "openfilm",
+      "version": 1,
+      "title": "Devs please give me a job and pay me a very low salary anything is good",
+      "description": "i want to help increase brand awareness while being paid"
+    },
+    {
+      "name": "good-idea-8q5ir",
+      "kind": "tutorial",
+      "owner": "ganda",
+      "via": "openfilm",
+      "version": 1,
+      "title": "good idea",
+      "description": "Something i was thinking about is a feature that makes it so the user can get ai to look at all its projects and then make a txt list of all the videos already made so no repeat videos are made"
+    },
+    {
+      "name": "idea-as4s3",
+      "kind": "tutorial",
+      "owner": "ganda",
+      "via": "openfilm",
+      "version": 1,
+      "title": "IDEA",
+      "description": "you guys should add a feature where it gives you meta data to add to your video within open film so that its more streamlined You guys should make me an affilate"
+    },
+    {
+      "name": "lets-keep-open-film-niche-qxat4",
+      "kind": "tutorial",
+      "owner": "ganda",
+      "via": "openfilm",
+      "version": 1,
+      "title": "Lets keep ts niche",
+      "description": "niche niche niche"
+    },
+    {
+      "name": "who-needs-me-to-help-with-north-cxecx",
+      "kind": "tutorial",
+      "owner": "ganda",
+      "via": "openfilm",
+      "version": 1,
+      "title": "Who needs me to help with north american side of business",
+      "description": "please message me and stuff cause im tryna lock in"
+    },
+    {
+      "name": "who-wants-to-team-up-internation-grlze",
+      "kind": "tutorial",
+      "owner": "ganda",
+      "via": "openfilm",
+      "version": 1,
+      "title": "WHO WANTS TO TEAM UP INTERNATIONALLY",
+      "description": "plan to unite and everyone becomes rich"
+    },
+    {
+      "name": "article-jyxm4",
+      "kind": "tutorial",
+      "owner": "pic",
+      "via": "openfilm",
+      "version": 1,
+      "title": "从一道群聊题目到一支 AI 视频",
+      "description": "项目 011 实战记录，写给第一次尝试借助 AI 完整制作视频的人"
+    },
+    {
+      "name": "openfilm-5fqod",
+      "kind": "tutorial",
+      "owner": "pic",
+      "via": "openfilm",
+      "version": 2,
+      "title": "新手入门：安装完成后，第一步该做什么？",
+      "description": "安装好 VideoLook，却不知道从哪里开始？这篇文章带你认识 VideoLook 的基本界面，学会使用 AI 助手，完成第一次视频创作，并看看遇到配置问题或软件 Bug 时，AI 能帮我们做些什么。"
+    },
+    {
+      "name": "article-04p8j",
+      "kind": "tutorial",
+      "owner": "riverisbuilding",
+      "via": "openfilm",
+      "version": 1,
+      "title": "视频复刻技能全攻略：一句话做任何视频的同款",
+      "description": "从装上它开始，走一遍一条真实的同款是怎么做出来的，再讲怎么说才能做得更好。"
+    },
+    {
+      "name": "article-lrbio",
+      "kind": "tutorial",
+      "owner": "riverisbuilding",
+      "via": "openfilm",
+      "version": 1,
+      "title": "如何做出自己满意的好作品",
+      "description": "满不满意，看 AI 做出来的和你心里想的对不对得上。这篇讲怎么对齐：选好模型，给够上下文，再照选、找、说、看、存五步做。"
+    },
+    {
+      "name": "screening",
+      "kind": "workbench",
+      "owner": "riverisbuilding",
+      "via": "openfilm",
+      "version": "1.0.2",
+      "title": "放映",
+      "description": "看片子，指着要改的地方说一句。不用会剪辑。",
+      "files": [
+        {
+          "path": "i18n/en.json",
+          "size": 1555,
+          "sha256": "ba2fffc78a015b42035d37490ed3ec369bf59a218c9ed8f9f2ea7024eacc6a3a"
+        },
+        {
+          "path": "i18n/es.json",
+          "size": 1662,
+          "sha256": "d55dc79eb0e6c6bcf4f53934ae7470ec9065400f197ad39c76df6f60bd9479aa"
+        },
+        {
+          "path": "i18n/ja.json",
+          "size": 1829,
+          "sha256": "3324b39000673d1239d7ca44829129d4a6349700ad255bef0acfa44ad1ee7ce5"
+        },
+        {
+          "path": "i18n/ko.json",
+          "size": 1791,
+          "sha256": "c7c5ae9f7eec168f10ac6141c512e34d028f1badade188e1489e06d72517f2ae"
+        },
+        {
+          "path": "i18n/zh-CN.json",
+          "size": 1483,
+          "sha256": "697f82bb55d4f0c3ebd9f46d27a66aa5d3499dae3fb24038668c4d6af58aa405"
+        },
+        {
+          "path": "icon.svg",
+          "size": 1268,
+          "sha256": "76a5760bd746ac2494d0e95986b2410297a1fc7b4c5ffe2b82f99247996583aa"
+        },
+        {
+          "path": "package.json",
+          "size": 76,
+          "sha256": "a451ee2dd54cbc9516e294c49bf11ab6baec14fcb11a33e4690328f26fbc394e"
+        },
+        {
+          "path": "plugin.json",
+          "size": 13679,
+          "sha256": "829d6d3bf688c10c979e154b8036b6e9e454fdb702fd1537bc43b274d3e20bca"
+        },
+        {
+          "path": "src/Controls.tsx",
+          "size": 3276,
+          "sha256": "05f7594c49e3c643241ae916cdef2c45cd20d99f8467c32aa828c0082852b503"
+        },
+        {
+          "path": "src/Scrubber.tsx",
+          "size": 21813,
+          "sha256": "603f692f4742f1f0f5d1d2bcbe93cdf16ffc713fd23c3809cbd12ddd5c370bd3"
+        },
+        {
+          "path": "src/ShortcutSheet.tsx",
+          "size": 6296,
+          "sha256": "105e477aac4427bc1d32277cdda6788f049ed855385981fa0650e2007ecaac9c"
+        },
+        {
+          "path": "src/Stage.tsx",
+          "size": 8569,
+          "sha256": "c9d1ada098e24253aff37c382ddfa69a2108d1db4b1d37131acd772cea4ff517"
+        },
+        {
+          "path": "src/index.tsx",
+          "size": 24438,
+          "sha256": "04bb6f8109f64506b9cc01e22ad30a82f269df218953a2b89af9d9eeadadd625"
+        },
+        {
+          "path": "src/screening-model.ts",
+          "size": 6438,
+          "sha256": "5d66523f42c945b7b4b80e905cb5788b6a0a6e033ce75a0994cd91da07c0462e"
+        },
+        {
+          "path": "ui.js",
+          "size": 107482,
+          "sha256": "9e0262f3ea97b3291e2e8286443da74ec3ac548538409deea811797417988332"
+        }
+      ],
+      "commit": "53c2079abae9eb2e6170fae85cdadb6e7043f801",
+      "localDir": "workbenches/riverisbuilding__screening"
+    },
+    {
+      "name": "pexels-assets-portable",
+      "kind": "skill",
+      "owner": "user_45182ae0",
+      "via": "openfilm",
+      "version": "1.2.0",
+      "title": "Pexels 素材助手（可移植版）",
+      "description": "把文案、主题和分镜转成找素材的需求，帮你检索 Pexels 图片与视频、筛选画面并交付预览及下载文件。",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 6867,
+          "sha256": "6951871851a743cab25aa2732ebabd0d3c298b8759f82fe8742c24c931215a45"
+        },
+        {
+          "path": "SKILL.md",
+          "size": 8906,
+          "sha256": "a12567de5111caaaf76dc78eb0995cfdace2c658193995049729c85a3f1ab2d9"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "size": 322,
+          "sha256": "d7b6e23083fe765d405ebc6dbfab67c27897f191252610f6cce9b6dfe13f487a"
+        },
+        {
+          "path": "openfilm.json",
+          "size": 3709,
+          "sha256": "83000be001bd7f28c25e3cfc582a188871113f33e32e5cb74ec235b8a399c451"
+        },
+        {
+          "path": "references/annotation-rules.md",
+          "size": 4816,
+          "sha256": "91f2f7b52bff0b1ceaedd00ce75143a78ca55c69a9fe8b4b17f90667771e9312"
+        },
+        {
+          "path": "references/api-notes.md",
+          "size": 2161,
+          "sha256": "fc6853128fe24ea4a64b5d4a0f59c17cede3ffab37c3df3a3cccdb0163b9a2c7"
+        },
+        {
+          "path": "references/local-library.md",
+          "size": 4487,
+          "sha256": "f46f2812676f4f30d64a587fbc32300cd6259b4e7d7b913fa9c4f05542096e28"
+        },
+        {
+          "path": "references/portability.md",
+          "size": 4380,
+          "sha256": "55bf0cd018446b6a2e41046c7f979cff37a3ba5109c5c13d263b0d8e30b00d9e"
+        },
+        {
+          "path": "references/search-confirmation.md",
+          "size": 2181,
+          "sha256": "00e079b1a4c59099d3ef0425cb5237ca27fc372c52b368b8ba68cba695035e39"
+        },
+        {
+          "path": "references/search-order.md",
+          "size": 2558,
+          "sha256": "deddc2b727d353f99af6fabd12ebff10dc9bbbc9bc5475c92ee1b10a13e51f7e"
+        },
+        {
+          "path": "references/usage.md",
+          "size": 5876,
+          "sha256": "26f10165fc749a79eb298013731177b24ffc9ecb524549131851df7842fc6d47"
+        },
+        {
+          "path": "scripts/asset_library.py",
+          "size": 21522,
+          "sha256": "bc893a7ed17792fa894ea54eaf3161fb6d9b43083f0dec3f94cb317e1d6acbef"
+        },
+        {
+          "path": "scripts/pexels_assets.py",
+          "size": 50155,
+          "sha256": "579fec6706a5fdab19e66891514e6d6b21bccd1176122fc47f122f37f96b47a2"
+        },
+        {
+          "path": "scripts/portable_paths.py",
+          "size": 5163,
+          "sha256": "4b99babf0b08b02086d9d77914fe53bf2bb186d940d433de9e21737c186bce49"
+        },
+        {
+          "path": "scripts/safe_http.py",
+          "size": 2793,
+          "sha256": "aa9e611fca3aba7d9da0dd540d0929abeb5ff4c759e213606f90346baf13465e"
+        },
+        {
+          "path": "scripts/search_consent.py",
+          "size": 2196,
+          "sha256": "8419ab55d81e115cce9fcbab59d0dc362ff94a6e492c6b9bf2fd507ca4c3a1a5"
+        },
+        {
+          "path": "scripts/search_preference.py",
+          "size": 848,
+          "sha256": "1ef64e8994fdb9f23acc1f5eb4f79cbf69c5508388dc4883aa1ed6fa560b347a"
+        },
+        {
+          "path": "tests/test_domain_declarations.py",
+          "size": 1643,
+          "sha256": "6dd783a8a537a14bc5e203862c517ad92651528aef1390439454167278891ea3"
+        },
+        {
+          "path": "tests/test_gallery_local_only.py",
+          "size": 4503,
+          "sha256": "1a8e487f1d2cac1d30c57e1558ce4cb05df4aeb132cb98f4f636a7ca6af557bf"
+        },
+        {
+          "path": "tests/test_search_order.py",
+          "size": 4057,
+          "sha256": "35bcf3551b555d15c648ee5efd664c9544d4d2d5fb79c7407b14d0058e227510"
+        },
+        {
+          "path": "tests/test_security_review.py",
+          "size": 9451,
+          "sha256": "27c365e829b23e4a93b379abda59c51f2f918163149ba585f652b67379624e2e"
+        }
+      ],
+      "commit": "0b78eeab83aab565057c91dcef75642551a2e9e7",
+      "localDir": "skills/user_45182ae0__pexels-assets-portable"
+    },
+    {
+      "name": "photo-frames",
+      "kind": "skill",
+      "owner": "user_b55e014d",
+      "via": "openfilm",
+      "version": "0.3.0",
+      "title": "相框出场",
+      "description": "斜放的奶油色相框和它的出场音一起出现：人身边是短音，拼贴是呼啸加落地快门。",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 4204,
+          "sha256": "8896379f324425033adcc3b4e959745f10c159ea0b43338ffc19af1a521c8779"
+        },
+        {
+          "path": "openfilm-cover-1667bd6e-ee75-4f38-93ff-eb82faad87fe.png",
+          "size": 1048915,
+          "sha256": "6103e66db1cd6ef4360ef58967d9df5f0f7019728fed2f1ea3c39f437054a22e"
+        },
+        {
+          "path": "openfilm.json",
+          "size": 1354,
+          "sha256": "67c22f5767dbd41a4372d80d1b617714efaf865b0440f1f5c8d530eafc1f8498"
+        },
+        {
+          "path": "sounds/camera-shutter.mp3",
+          "size": 8821,
+          "sha256": "abfb046521acc580592ae70da55c5d3aa4941fb0036f868eb8793b568feff142"
+        },
+        {
+          "path": "sounds/inspection.wav",
+          "size": 25038,
+          "sha256": "6236530c427642fbfa33a0ed5fa3a763e503fc6a6791805f0b4128f9b2a1c031"
+        },
+        {
+          "path": "sounds/lead.wav",
+          "size": 15438,
+          "sha256": "54cebfe9e17a518b11cb040afa8275af34451cd6c49d0a98af3bf1e5c4006d42"
+        },
+        {
+          "path": "sounds/moq.wav",
+          "size": 26958,
+          "sha256": "afb78de206d8da90e19b557ce5e49c29932c746ce3ef5c756af5be7542de9a36"
+        },
+        {
+          "path": "sounds/price.wav",
+          "size": 29838,
+          "sha256": "255ece73e09ebc0e50cf68caefdc2acc90dd92fcd0bcf20d4f204be89db8fffd"
+        },
+        {
+          "path": "sounds/quality.wav",
+          "size": 11598,
+          "sha256": "516fe9eff1def052695874b968e9b317e640aab491e590bbd1d3ddf55bccadd7"
+        },
+        {
+          "path": "sounds/whoosh-short.m4a",
+          "size": 7114,
+          "sha256": "253849953767524e7638534ea5b65185e86c2caffda5f5e45f2fd6865943a0bc"
+        }
+      ],
+      "approval": {
+        "signature": "2igUPYwlFBGaiRb3JEVXds2-GX0e3GFu8wh1Db5QhCMoIWa-6kMRct36ysmts7SwgeI_O2Sy12-_iRYKbTlnCg"
+      },
+      "commit": "db122f8dd11c313ea845e0632d5fce8afab66253",
+      "localDir": "skills/user_b55e014d__photo-frames"
+    },
+    {
+      "name": "beat-cut",
+      "kind": "skill",
+      "owner": "webgrs",
+      "via": "openfilm",
+      "version": "0.4.1",
+      "title": "Cut on the beat",
+      "description": "A film that hits with its music: calm shots before the drop, a flash on it, then a cut or a zoom punch on nearly every beat.",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 4309,
+          "sha256": "68d938258a9a5ae557ee0e349bb33f7179d1d693c0cf6c813393094dc0b08990"
+        },
+        {
+          "path": "cover.jpg",
+          "size": 61526,
+          "sha256": "5a375d82be6da6a6415e6770cdb8ad75c2a4c2f9d7ad77d690b444d0d764f0d7"
+        },
+        {
+          "path": "openfilm.json",
+          "size": 7765,
+          "sha256": "09cea00e376bb25b94dc83a806d56224a3b0fdc3a4f738fa5f2fcbcea2832c71"
+        },
+        {
+          "path": "scripts/beats.mjs",
+          "size": 106475,
+          "sha256": "a00893d0e5663bc12132bbca5830f109daf73415bd0cdc23fef7af63b966a254"
+        }
+      ],
+      "commit": "720dfb284a7ac589da0baa7ce04dfc283718fc8d",
+      "localDir": "skills/webgrs__beat-cut"
+    }
+  ],
+  "revoked": [],
+  "examples": [
+    {
+      "name": "openai-the-intelligence-age",
+      "owner": "recreation",
+      "via": "openfilm",
+      "version": 1,
+      "title": "复刻 OpenAI《The Intelligence Age》：点阵拉片",
+      "description": "原片《The Intelligence Age》是 OpenAI 的品牌片，2025 年 2 月 9 日播出。制作：Builders Club；音乐：Ratatat《Neckbrace》。  这部复刻只用来拉片学习，画面是在VideoLook拉片实现的；原片的声音、ChatGPT 字样和 OpenAI 标志都属于各自的作者， 不在这部作品的许可之内。",
+      "poster": {
+        "size": 109611,
+        "sha256": "5b23d1ef181bb84481f002e21be0062de21ba759d16c3d484d7c40ee46836a2f"
+      },
+      "duration": 60.1,
+      "license": "CC-BY-4.0",
+      "hosted": {
+        "parts": [
+          "edit"
+        ],
+        "files": 91,
+        "bytes": 2916534,
+        "manifest": "aa5c0d9fb7271a2d8a83ba03ce455fbd5177384f1a37db77e4a05c55c319ba8b"
+      },
+      "at": "2026-12-03T06:51:02.080Z",
+      "segments": [
+        {
+          "to": 4,
+          "from": 0,
+          "title": "S01-点"
+        },
+        {
+          "to": 6.25,
+          "from": 4,
+          "title": "S02-分裂"
+        },
+        {
+          "to": 10,
+          "from": 6.25,
+          "title": "S03-猎人"
+        },
+        {
+          "to": 11.75,
+          "from": 10,
+          "title": "S05-火"
+        },
+        {
+          "to": 14.625,
+          "from": 11.75,
+          "title": "S06-轮"
+        },
+        {
+          "to": 18,
+          "from": 14.625,
+          "title": "S08-马"
+        },
+        {
+          "to": 20,
+          "from": 18,
+          "title": "S09-玉米"
+        },
+        {
+          "to": 21.917,
+          "from": 20,
+          "title": "S10-日出"
+        },
+        {
+          "to": 23,
+          "from": 21.917,
+          "title": "S11-月落"
+        },
+        {
+          "to": 28.75,
+          "from": 23,
+          "title": "S12-浪与船"
+        },
+        {
+          "to": 31,
+          "from": 28.75,
+          "title": "S14-落点"
+        },
+        {
+          "to": 32.917,
+          "from": 31,
+          "title": "S15-火车"
+        },
+        {
+          "to": 34,
+          "from": 32.917,
+          "title": "S17-电灯"
+        },
+        {
+          "to": 35.375,
+          "from": 34,
+          "title": "S18-X光"
+        },
+        {
+          "to": 37,
+          "from": 35.375,
+          "title": "S20-飞机"
+        },
+        {
+          "to": 38.625,
+          "from": 37,
+          "title": "S21 DNA"
+        },
+        {
+          "to": 41,
+          "from": 38.625,
+          "title": "S22-电视"
+        },
+        {
+          "to": 43.25,
+          "from": 41,
+          "title": "S23-登月"
+        },
+        {
+          "to": 45.25,
+          "from": 43.25,
+          "title": "S24-联网"
+        },
+        {
+          "to": 46.75,
+          "from": 45.25,
+          "title": "S25-芯片"
+        },
+        {
+          "to": 50,
+          "from": 46.75,
+          "title": "S26-四个点"
+        },
+        {
+          "to": 53,
+          "from": 50,
+          "title": "S27-星爆"
+        },
+        {
+          "to": 55.25,
+          "from": 53,
+          "title": "S28-聚"
+        },
+        {
+          "to": 57.125,
+          "from": 55.25,
+          "title": "S29-光球"
+        },
+        {
+          "to": 60.083,
+          "from": 57.125,
+          "title": "S30 ChatGPT"
+        }
+      ],
+      "language": "en",
+      "spoken": "en",
+      "playback": {
+        "master": "/api/community/films/recreation/openai-the-intelligence-age/preview",
+        "preview": "/api/community/films/recreation/openai-the-intelligence-age/preview"
+      }
+    },
+    {
+      "name": "one-prompt",
+      "owner": "openfilm",
+      "via": "openfilm",
+      "version": 1,
+      "title": "One Prompt",
+      "description": "A 90-second lyric music video where every frame is code.",
+      "words": {
+        "title": {
+          "en": "One Prompt"
+        },
+        "description": {
+          "en": "A 90-second lyric music video where every frame is code."
+        },
+        "source": "en",
+        "authored": {
+          "title": [],
+          "description": []
+        },
+        "machine": {
+          "title": [],
+          "description": []
+        },
+        "from": "e4190cf9f3a917cefc2d9de0d20a031f44907d4451c3dcb314a0e0edab85814d"
+      },
+      "poster": {
+        "size": 27198,
+        "sha256": "52aa69542e45f8f6489871c9df8fc67130d55403bedf984d216634688faf8366"
+      },
+      "duration": 90.9,
+      "category": "music-video",
+      "license": "CC-BY-4.0",
+      "hosted": {
+        "parts": [
+          "edit"
+        ],
+        "files": 96,
+        "bytes": 7965233,
+        "manifest": "7d72ed247f03aa6145ef061e2e398d406486a63390546fb536e102b8dff48cbb"
+      },
+      "at": "2026-11-23T16:58:20.083Z",
+      "playback": {
+        "master": "/api/community/films/openfilm/one-prompt/preview",
+        "preview": "/api/community/films/openfilm/one-prompt/preview"
+      }
+    },
+    {
+      "name": "011",
+      "owner": "pic",
+      "via": "openfilm",
+      "version": 1,
+      "title": "011_为什么你总觉得隔壁那条队伍走得更快？",
+      "description": "为什么排队时，总觉得隔壁那条队伍走得更快？  你刚站好，它动了；你刚换过去，原来那条又动了。  这到底是运气不好，还是我们真的不会排队？  从一个日常生活中的小烦恼出发，用概率实验和动态模拟，聊聊排队背后的有趣规律。  看完下次排队，或许你就不会那么纠结该选哪一条了。",
+      "poster": {
+        "size": 10097,
+        "sha256": "0c23409649303612a305e2f817e16b980014db7846b3bd5ba1a1e6d45eeba8f8"
+      },
+      "duration": 87.6,
+      "category": "explainer",
+      "license": "CC-BY-4.0",
+      "hosted": {
+        "parts": [
+          "edit"
+        ],
+        "files": 74,
+        "bytes": 53162266,
+        "manifest": "b19d5acc701f3596a1d1189eefd93645efe60b33c7b22639b33483de9dfc8603"
+      },
+      "at": "2026-12-02T09:23:02.599Z",
+      "segments": [
+        {
+          "to": 4.3,
+          "from": 0,
+          "title": "S01"
+        },
+        {
+          "to": 11.6,
+          "from": 4.3,
+          "title": "S02"
+        },
+        {
+          "to": 18.5,
+          "from": 11.6,
+          "title": "S03"
+        },
+        {
+          "to": 27.4,
+          "from": 18.5,
+          "title": "S04"
+        },
+        {
+          "to": 36.5,
+          "from": 27.4,
+          "title": "S05"
+        },
+        {
+          "to": 46.2,
+          "from": 36.5,
+          "title": "S06"
+        },
+        {
+          "to": 56.4,
+          "from": 46.2,
+          "title": "S07"
+        },
+        {
+          "to": 69.9,
+          "from": 56.4,
+          "title": "S08"
+        },
+        {
+          "to": 77.8,
+          "from": 69.9,
+          "title": "S09"
+        },
+        {
+          "to": 87.6,
+          "from": 77.8,
+          "title": "S10"
+        }
+      ],
+      "tags": [
+        "VideoLook",
+        "AI视频创作",
+        "代码生成视频",
+        "动态可视化",
+        "科普短片",
+        "AI",
+        "Agent",
+        "DeepSeek"
+      ],
+      "language": "zh-CN",
+      "spoken": "zh-CN",
+      "playback": {
+        "master": "/api/community/films/pic/011/preview",
+        "preview": "/api/community/films/pic/011/preview"
+      }
+    },
+    {
+      "name": "openfilm-intro",
+      "owner": "openfilm",
+      "via": "openfilm",
+      "version": 1,
+      "title": "VideoLook intro",
+      "description": "The 1:42 film that introduces VideoLook, made with VideoLook: footage, app recordings and motion graphics cut to an English voice-over.",
+      "words": {
+        "title": {
+          "en": "VideoLook intro"
+        },
+        "description": {
+          "en": "The 1:42 film that introduces VideoLook, made with VideoLook: footage, app recordings and motion graphics cut to an English voice-over."
+        },
+        "source": "en",
+        "authored": {
+          "title": [],
+          "description": []
+        },
+        "machine": {
+          "title": [],
+          "description": []
+        },
+        "from": "55e17f3d3932078cbbe809e16e4146e27725f0b8ed0618e9daabafaba66c104c"
+      },
+      "poster": {
+        "size": 21313,
+        "sha256": "1c4bd88e60a7871707cc080a57401e51091a6cef13593605b8e8bd8be71abbc8"
+      },
+      "duration": 102.4,
+      "category": "launch",
+      "license": "CC-BY-4.0",
+      "hosted": {
+        "parts": [
+          "edit"
+        ],
+        "files": 169,
+        "bytes": 201289470,
+        "manifest": "fc5d5477d9ae9ebf874f05d3f8c262ffaabea4d95304112b8a23082801855cbd"
+      },
+      "at": "2026-11-23T16:58:20.083Z",
+      "playback": {
+        "master": "/api/community/films/openfilm/openfilm-intro/preview",
+        "preview": "/api/community/films/openfilm/openfilm-intro/preview"
+      }
+    },
+    {
+      "name": "film-mx72tfub",
+      "owner": "msqq",
+      "via": "openfilm",
+      "version": 1,
+      "title": "几何花园",
+      "description": "使用GPT6.2Sol制作",
+      "poster": {
+        "size": 22100,
+        "sha256": "132379e027baec5141c1e3a58986b75c4d7aff30c1b9314b5ee81edbb4b9acd9"
+      },
+      "duration": 10,
+      "license": "CC-BY-4.0",
+      "hosted": {
+        "parts": [
+          "edit"
+        ],
+        "files": 3,
+        "bytes": 14900,
+        "manifest": "c860393a968556fe25d95fe585a11c95e6e57d02d0890a5301c838d328dcd9fb"
+      },
+      "at": "2026-12-03T05:44:37.508Z",
+      "language": "zh-CN",
+      "spoken": "zh-CN",
+      "playback": {
+        "master": "/api/community/films/msqq/film-mx72tfub/preview",
+        "preview": "/api/community/films/msqq/film-mx72tfub/preview"
+      }
+    },
+    {
+      "name": "helpy-media-music-video-demo",
+      "owner": "user_0ba0bmqz",
+      "via": "openfilm",
+      "version": 1,
+      "title": "HELPY Media - Music Video Demo",
+      "description": "A video demo of the animation services that we can provide in different design and style.",
+      "poster": {
+        "size": 14996,
+        "sha256": "093673f50aca885129dbea96e3fb04c1e1642ba2f6af4ea206d869847bbc3325"
+      },
+      "duration": 96.5,
+      "license": "CC-BY-4.0",
+      "hosted": {
+        "parts": [
+          "edit"
+        ],
+        "files": 46,
+        "bytes": 19875380,
+        "manifest": "f1689a93d94b540160435c306dbcc34e145a2d8164a95cfdd4f4a091d7c04822"
+      },
+      "at": "2026-12-03T21:23:42.723Z",
+      "segments": [
+        {
+          "to": 7.6,
+          "from": 0,
+          "title": "00 hook"
+        },
+        {
+          "to": 15.9,
+          "from": 7.6,
+          "title": "01 real"
+        },
+        {
+          "to": 23.5,
+          "from": 15.9,
+          "title": "02 sketch"
+        },
+        {
+          "to": 31.45,
+          "from": 23.5,
+          "title": "03 ink"
+        },
+        {
+          "to": 40.6,
+          "from": 31.45,
+          "title": "04 neon"
+        },
+        {
+          "to": 48,
+          "from": 40.6,
+          "title": "05 break"
+        },
+        {
+          "to": 55.8,
+          "from": 48,
+          "title": "06 pixel"
+        },
+        {
+          "to": 63.84,
+          "from": 55.8,
+          "title": "07 paper"
+        },
+        {
+          "to": 73,
+          "from": 63.84,
+          "title": "08 flight"
+        },
+        {
+          "to": 75.4,
+          "from": 73,
+          "title": "09 riser"
+        },
+        {
+          "to": 83.2,
+          "from": 75.4,
+          "title": "10 chorus"
+        },
+        {
+          "to": 93,
+          "from": 83.2,
+          "title": "11 reveal"
+        },
+        {
+          "to": 96.5,
+          "from": 93,
+          "title": "12 end"
+        }
+      ],
+      "language": "en",
+      "spoken": "en",
+      "playback": {
+        "master": "/api/community/films/user_0ba0bmqz/helpy-media-music-video-demo/preview",
+        "preview": "/api/community/films/user_0ba0bmqz/helpy-media-music-video-demo/preview"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "2026-11-17-examples",
+      "title": {
+        "en": "Examples are now part of the Community",
+        "zh-CN": "示例现在是社区的一部分"
+      },
+      "text": {
+        "en": "Open a whole project to see how it was made. Made a film you are proud of? Share it as an example.",
+        "zh-CN": "打开完整的项目，看看它是怎么做的。做了满意的片子？也可以分享成示例。"
+      },
+      "link": "videolook://community/examples",
+      "from": "2026-11-17"
+    }
+  ],
+  "tutorials": [
+    {
+      "kind": "tutorial",
+      "name": "openfilm-overview",
+      "owner": "openfilm",
+      "via": "openfilm",
+      "version": 1,
+      "title": "全面认识 VideoLook",
+      "description": "VideoLook 是什么，窗口里每一块做什么，一部片子怎样从一句话做到导出和分享。",
+      "language": "zh-CN",
+      "type": "tutorial",
+      "languages": [
+        "zh-CN"
+      ],
+      "tags": [
+        "入门",
+        "桌面版",
+        "新手"
+      ],
+      "license": "CC-BY-4.0",
+      "cover": {
+        "size": 63903,
+        "sha256": "cda172c1d2d7aec5031badd2e1aad7ab47228f2753996f989c3f132c839635a7"
+      },
+      "pictures": 18,
+      "length": 4694,
+      "words": {
+        "title": {
+          "zh-CN": "全面认识 VideoLook"
+        },
+        "description": {
+          "zh-CN": "VideoLook 是什么，窗口里每一块做什么，一部片子怎样从一句话做到导出和分享。"
+        },
+        "source": "zh-CN",
+        "authored": {
+          "title": [],
+          "description": []
+        },
+        "machine": {
+          "title": [],
+          "description": []
+        },
+        "from": "51c049d4851c8448c7a54c96af7e507e5be7f950466a914e61fa96b9b45d40c7"
+      },
+      "at": "2026-11-29T08:02:35.285Z"
+    },
+    {
+      "kind": "tutorial",
+      "name": "devs-please-give-me-a-job-and-pa-9fnrh",
+      "owner": "ganda",
+      "via": "openfilm",
+      "version": 1,
+      "title": "Devs please give me a job and pay me a very low salary anything is good",
+      "description": "i want to help increase brand awareness while being paid",
+      "language": "en",
+      "type": "collab",
+      "languages": [
+        "en"
+      ],
+      "tags": [],
+      "license": "CC0-1.0",
+      "pictures": 0,
+      "length": 204,
+      "at": "2026-12-01T16:03:32.567Z"
+    },
+    {
+      "kind": "tutorial",
+      "name": "good-idea-8q5ir",
+      "owner": "ganda",
+      "via": "openfilm",
+      "version": 1,
+      "title": "good idea",
+      "description": "Something i was thinking about is a feature that makes it so the user can get ai to look at all its projects and then make a txt list of all the videos already made so no repeat videos are made",
+      "language": "en",
+      "type": "discussion",
+      "languages": [
+        "en"
+      ],
+      "tags": [],
+      "license": "CC0-1.0",
+      "pictures": 0,
+      "length": 193,
+      "at": "2026-12-01T21:09:09.643Z"
+    },
+    {
+      "kind": "tutorial",
+      "name": "idea-as4s3",
+      "owner": "ganda",
+      "via": "openfilm",
+      "version": 1,
+      "title": "IDEA",
+      "description": "you guys should add a feature where it gives you meta data to add to your video within open film so that its more streamlined You guys should make me an affilate",
+      "language": "en",
+      "type": "discussion",
+      "languages": [
+        "en"
+      ],
+      "tags": [],
+      "license": "CC0-1.0",
+      "pictures": 0,
+      "length": 162,
+      "at": "2026-12-01T20:40:13.179Z"
+    },
+    {
+      "kind": "tutorial",
+      "name": "lets-keep-open-film-niche-qxat4",
+      "owner": "ganda",
+      "via": "openfilm",
+      "version": 1,
+      "title": "Lets keep ts niche",
+      "description": "niche niche niche",
+      "language": "en",
+      "type": "making-of",
+      "languages": [
+        "en"
+      ],
+      "tags": [],
+      "license": "CC0-1.0",
+      "cover": {
+        "size": 38120,
+        "sha256": "5c298bd33fc8a5a59c054482903d7f76a838a7d5f6b65164b2e11ab0216668f0"
+      },
+      "pictures": 0,
+      "length": 121,
+      "at": "2026-11-30T05:26:46.054Z"
+    },
+    {
+      "kind": "tutorial",
+      "name": "who-needs-me-to-help-with-north-cxecx",
+      "owner": "ganda",
+      "via": "openfilm",
+      "version": 1,
+      "title": "Who needs me to help with north american side of business",
+      "description": "please message me and stuff cause im tryna lock in",
+      "language": "en",
+      "type": "discussion",
+      "languages": [
+        "en"
+      ],
+      "tags": [],
+      "license": "CC0-1.0",
+      "pictures": 0,
+      "length": 50,
+      "at": "2026-12-01T13:42:14.395Z"
+    },
+    {
+      "kind": "tutorial",
+      "name": "who-wants-to-team-up-internation-grlze",
+      "owner": "ganda",
+      "via": "openfilm",
+      "version": 1,
+      "title": "WHO WANTS TO TEAM UP INTERNATIONALLY",
+      "description": "plan to unite and everyone becomes rich",
+      "language": "en",
+      "type": "making-of",
+      "languages": [
+        "en"
+      ],
+      "tags": [],
+      "license": "CC0-1.0",
+      "cover": {
+        "size": 35422,
+        "sha256": "7290961766b9aed5938eb9328831bdfc0cedae333faf18350286a5f651c2a134"
+      },
+      "pictures": 0,
+      "length": 221,
+      "at": "2026-11-30T05:32:05.824Z"
+    },
+    {
+      "kind": "tutorial",
+      "name": "article-jyxm4",
+      "owner": "pic",
+      "via": "openfilm",
+      "version": 1,
+      "title": "从一道群聊题目到一支 AI 视频",
+      "description": "项目 011 实战记录，写给第一次尝试借助 AI 完整制作视频的人",
+      "language": "zh-CN",
+      "type": "making-of",
+      "languages": [
+        "zh-CN"
+      ],
+      "tags": [
+        "VideoLook",
+        "AI视频创作",
+        "代码生成视频",
+        "动态可视化",
+        "科普短片",
+        "AI",
+        "Agent",
+        "DeepSeek"
+      ],
+      "license": "CC-BY-4.0",
+      "cover": {
+        "size": 74594,
+        "sha256": "82e13eb544ac385ed2044b8f155f641fdcfdae198412c2b2cb9ab194d9c647df"
+      },
+      "pictures": 18,
+      "length": 7383,
+      "at": "2026-12-02T10:03:14.377Z"
+    },
+    {
+      "kind": "tutorial",
+      "name": "openfilm-5fqod",
+      "owner": "pic",
+      "via": "openfilm",
+      "version": 2,
+      "title": "新手入门：安装完成后，第一步该做什么？",
+      "description": "安装好 VideoLook，却不知道从哪里开始？这篇文章带你认识 VideoLook 的基本界面，学会使用 AI 助手，完成第一次视频创作，并看看遇到配置问题或软件 Bug 时，AI 能帮我们做些什么。",
+      "language": "zh-CN",
+      "type": "lessons",
+      "languages": [
+        "zh-CN"
+      ],
+      "tags": [],
+      "license": "CC-BY-4.0",
+      "cover": {
+        "size": 68612,
+        "sha256": "4d23b08f8a94299faf3c77e9b21ea30ea41c9b6f79624cf38575ac07dddb0070"
+      },
+      "pictures": 13,
+      "length": 3527,
+      "at": "2026-11-30T04:07:47.121Z"
+    },
+    {
+      "kind": "tutorial",
+      "name": "article-04p8j",
+      "owner": "riverisbuilding",
+      "via": "openfilm",
+      "version": 1,
+      "title": "视频复刻技能全攻略：一句话做任何视频的同款",
+      "description": "从装上它开始，走一遍一条真实的同款是怎么做出来的，再讲怎么说才能做得更好。",
+      "language": "zh-CN",
+      "type": "tutorial",
+      "languages": [
+        "zh-CN"
+      ],
+      "tags": [
+        "skill",
+        "视频复刻"
+      ],
+      "license": "CC-BY-4.0",
+      "cover": {
+        "size": 63398,
+        "sha256": "acdd1e9ce167ac2e957bee386fb3838685a5495ec04ec625947333d18db918ca"
+      },
+      "pictures": 9,
+      "length": 7754,
+      "at": "2026-12-03T10:47:36.353Z"
+    },
+    {
+      "kind": "tutorial",
+      "name": "article-lrbio",
+      "owner": "riverisbuilding",
+      "via": "openfilm",
+      "version": 1,
+      "title": "如何做出自己满意的好作品",
+      "description": "满不满意，看 AI 做出来的和你心里想的对不对得上。这篇讲怎么对齐：选好模型，给够上下文，再照选、找、说、看、存五步做。",
+      "language": "zh-CN",
+      "type": "tutorial",
+      "languages": [
+        "zh-CN"
+      ],
+      "tags": [
+        "基础",
+        "核心",
+        "制作经验"
+      ],
+      "license": "CC-BY-4.0",
+      "cover": {
+        "size": 38411,
+        "sha256": "211e0b404ca0cf18f4f3e306691954b2c02c2a2dcbc72611b38b4fbe3d7b2efe"
+      },
+      "pictures": 7,
+      "length": 4722,
+      "at": "2026-12-03T10:49:55.403Z"
+    }
+  ],
+  "trusted": [
+    "riverisbuilding/screening"
+  ],
+  "trustedSigned": {
+    "trusted": [
+      "riverisbuilding/screening"
+    ],
+    "at": "2026-11-29T17:41:11.401Z",
+    "signature": "jFEYI1uuFX3f3BNXoYn9mMYb9gtCC7DRkSdndgCGEk06BPJgpi2ni-oM5lVMDUigDHATm_8c4InluGaOM7kEBw"
+  },
+  "replaced": [
+    {
+      "uid": "openfilm/replicate",
+      "successor": "openfilm/video-remake",
+      "date": "2026-12-03"
+    }
+  ],
+  "featured": {
+    "shelves": [
+      {
+        "id": "start-here",
+        "title": {
+          "en": "Start here",
+          "zh-CN": "从这里开始",
+          "ja": "ここから始める",
+          "ko": "여기서 시작하기",
+          "es": "Empieza aquí"
+        },
+        "text": {
+          "en": "Whole films to open as your own, and a skill worth trying first.",
+          "zh-CN": "可以当成自己的项目打开的完整片子，还有一个值得先试试的技能。",
+          "ja": "自分のプロジェクトとして開ける作品と、最初に試したいスキル。",
+          "ko": "내 프로젝트로 열 수 있는 완성된 영상과, 먼저 써 볼 만한 스킬.",
+          "es": "Películas completas para abrir como tuyas y una habilidad para probar primero."
+        },
+        "items": [
+          "example:recreation/openai-the-intelligence-age",
+          "example:openfilm/one-prompt",
+          "example:pic/011",
+          "example:openfilm/openfilm-intro",
+          "skill:openfilm/video-remake"
+        ]
+      }
+    ],
+    "makers": [],
+    "pins": [
+      "tutorial:riverisbuilding/article-04p8j",
+      "tutorial:pic/openfilm-5fqod",
+      "tutorial:pic/article-jyxm4",
+      "tutorial:openfilm/openfilm-overview"
+    ],
+    "homeOrder": [
+      "hero",
+      "films",
+      "posts",
+      "plugins",
+      "skills",
+      "assets",
+      "creators",
+      "benchmark"
+    ],
+    "homeItems": {
+      "films": [
+        "example:chance/film-mx9z9l1h",
+        "example:recreation/openai-the-intelligence-age",
+        "example:user_0ba0bmqz/helpy-media-music-video-demo",
+        "example:openfilm/one-prompt"
+      ]
+    }
+  }
+}

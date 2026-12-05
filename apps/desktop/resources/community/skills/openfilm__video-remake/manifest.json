@@ -1,0 +1,56 @@
+{
+  "id": "openfilm/video-remake",
+  "category": "skills",
+  "kind": "skill",
+  "name": "video-remake",
+  "owner": "openfilm",
+  "version": "1.0.1",
+  "commit": "3b9fcfa98322877c1bccd355b243e7a38cde05fa",
+  "files": [
+    {
+      "path": "README.md",
+      "size": 12991,
+      "sha256": "2140782d8813abf7719f6057dc101b88c5a0c39a0a6881d562176178d21f0e88"
+    },
+    {
+      "path": "README.zh-CN.md",
+      "size": 11379,
+      "sha256": "378bfd3e5dec0db09ba32c280478903f2d5743237a549dd14b94b1f95e0b1985"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 13846,
+      "sha256": "419ab9d59b5e8dd5f4c2b1e3295ba85a32b8f4165a01a592a61bb69cb5c5fbff"
+    },
+    {
+      "path": "media/cover.jpg",
+      "size": 205734,
+      "sha256": "f902925795018a88731b64e75df7b0584663ea843f33d28650127f5bbc08020b"
+    },
+    {
+      "path": "media/how-en.webp",
+      "size": 67204,
+      "sha256": "14a9e528a45a152a0fd46c6da0c0f67b6754486f88f96a8dc24fc63a5bf521b6"
+    },
+    {
+      "path": "media/how-zh-CN.webp",
+      "size": 54026,
+      "sha256": "cbce326c92f155c46199b37c03826f2d9786d704e8658a55af49dca377af13a1"
+    },
+    {
+      "path": "media/preview.mp4",
+      "size": 3234978,
+      "sha256": "a1d90e2a210550a3bb633200076cce928fb7b875732222d9018853c0be348ba5"
+    },
+    {
+      "path": "openfilm.json",
+      "size": 20138,
+      "sha256": "abc372827afb3254bd8fcc7e375555013923945505f2aa5725ec555a285297bb"
+    },
+    {
+      "path": "scripts/measure.mjs",
+      "size": 164888,
+      "sha256": "430ea80d6d124ca34ea961217ca227b73e6f6ee0992ea10961cb40a938b55ab9"
+    }
+  ]
+}

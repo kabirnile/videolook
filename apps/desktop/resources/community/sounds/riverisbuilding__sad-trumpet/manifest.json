@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/sad-trumpet",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/sad-trumpet",
+  "name": {
+    "en": "Sad Trumpet",
+    "es": "Trompeta triste",
+    "ja": "悲しいトランペット",
+    "ko": "슬픈 트럼펫",
+    "zh-CN": "失败小号"
+  },
+  "about": "A trumpet sliding down wah-wah, for a fail or a joke.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "fail",
+    "trumpet",
+    "funny"
+  ],
+  "durationMs": 20000,
+  "files": [
+    "community-sound-sad-trumpet.m4a",
+    "waves/community-sound-sad-trumpet.png"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/sad-trombone",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/sad-trombone",
+  "name": {
+    "en": "Sad Trombone",
+    "es": "Trombón triste",
+    "ja": "悲しいトロンボーン",
+    "ko": "슬픈 트롬본",
+    "zh-CN": "失败长号"
+  },
+  "about": "The wah-wah sad trombone for a fail or a letdown.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "fail",
+    "trombone",
+    "funny"
+  ],
+  "durationMs": 4819,
+  "files": [
+    "community-sound-sad-trombone.m4a",
+    "waves/community-sound-sad-trombone.png"
+  ]
+}

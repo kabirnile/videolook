@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-lead-vamp-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-lead-vamp-whapper808",
+  "name": {
+    "en": "Lead ( vamp ) @whapper808",
+    "zh-CN": "Lead ( vamp ) @whapper808",
+    "ja": "Lead ( vamp ) @whapper808",
+    "ko": "Lead ( vamp ) @whapper808",
+    "es": "Lead ( vamp ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 13686,
+  "files": [
+    "community-sound-ganda-lead-vamp-whapper808.m4a",
+    "waves/community-sound-ganda-lead-vamp-whapper808.png"
+  ]
+}

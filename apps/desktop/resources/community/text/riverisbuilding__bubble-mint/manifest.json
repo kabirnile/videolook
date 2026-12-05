@@ -1,0 +1,23 @@
+{
+  "id": "riverisbuilding/bubble-mint",
+  "category": "text",
+  "pack": "riverisbuilding/word-art",
+  "itemId": "text/bubble-mint",
+  "name": {
+    "en": "Bubble Mint",
+    "es": "Burbuja menta",
+    "ja": "バブルミント",
+    "ko": "버블 민트",
+    "zh-CN": "薄荷泡泡"
+  },
+  "about": "Round mint letters in a soft dark box, cheerful and clean. For tips, labels and friendly captions.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "variety",
+    "label",
+    "fresh"
+  ],
+  "durationMs": 0,
+  "files": []
+}

@@ -1,0 +1,25 @@
+{
+  "id": "riverisbuilding/sunset-glow",
+  "category": "filters",
+  "pack": "riverisbuilding/filters",
+  "itemId": "filter/sunset-glow",
+  "name": {
+    "en": "Sunset Glow",
+    "es": "Atardecer",
+    "ja": "サンセットグロウ",
+    "ko": "노을빛",
+    "zh-CN": "夕阳暖光"
+  },
+  "about": "Strong warm orange glow with gentle contrast. For evenings, beaches and road trips.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "sunset",
+    "warm",
+    "orange"
+  ],
+  "durationMs": 0,
+  "files": [
+    "sample.jpg"
+  ]
+}

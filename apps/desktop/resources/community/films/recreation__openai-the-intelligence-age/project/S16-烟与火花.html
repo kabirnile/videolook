@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S16 烟与火花</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S16 烟与火花（原片 768–789 帧）：火车的蒸汽铺满画面，白点黑底，16.47 px 的固定屏、锚在正中；5 帧暗下去，6 帧全黑。
+// 然后暗着的灯泡用自己的屏起来（13.6 × 13.9 px，格子略高于宽），一颗火花从左边窜进来。
+// 技法：
+//   网点素材 inked('S16-steam')：蒸汽、黑场和灯泡的头 10 帧（780–789）在同一份素材里，每帧带自己的屏；trueSize。
+//           灯泡从 S17 起才是 inked('S17-bulb')
+//   火花    spark()：停着是在 Ø60–80 之间跳的白点，动起来是从上一帧拉到这一帧的拖影胶囊；逐帧的位置是量的（SPARK）。
+//           读回素材时火花已经擦掉，这里画回去
+import { stage, dots, frameOf, clamp, INK, PAPER } from './lib/core.js';
+import { inked } from './lib/footage.js';
+import { trueSize } from './lib/screen.js';
+import { spark } from './lib/spark.js';
+
+const N = 22;
+const SPARK_FROM = 12;          // 火花的第一帧（原片 780）
+// 火花逐帧（原片 780–789）：[x, y, r] 停着的点，[后 x, 后 y, 前 x, 前 y, 宽] 拖影
+const SPARK = [
+  [35.2, 496.1, 76.4, 477.9, 73.2],
+  [210.3, 405.9, 262.9, 389.1, 82.5],
+  [370.1, 363.2, 30.0],
+  [389.7, 361.9, 441.3, 358.1, 71.7],
+  [543.6, 359.9, 40.0],
+  [708.8, 387.3, 30.0],
+  [726.2, 393.0, 770.8, 408.4, 71.4],
+  [714.8, 358.1, 40.0],
+  [708.1, 353.5, 683.5, 335.5, 81.1],
+  [637.8, 302.7, 629.4, 293.9, 68.6],
+];
+
+const s = stage();
+let steam;
+const ready = inked('S16-steam').then((f) => { steam = f; });
+
+window.film = {
+  duration: N / 24,
+  ready,
+  frame(t) {
+    const k = clamp(frameOf(t), 0, N - 1), ctx = s.begin(INK);
+    dots(ctx, trueSize(ctx, steam.dots(k)), PAPER);
+    if (k >= SPARK_FROM) spark(ctx, SPARK[k - SPARK_FROM]);
+  },
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-nnCP0sRr9EX/iEbSzp+7fvutsPhFTUk4hdNSXOgaLGc='">
+<title>VideoLook community template page</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:transparent}/* A thin progress bar along the top edge that fills over 13 s, the length of the template. */
+.w { position: fixed; inset: 0; }
+.track { position: absolute; left: 0; right: 0; top: 0; height: 1vh; background: rgba(13, 27, 42, 0.45); }
+.fill { display: block; height: 100%; background: linear-gradient(90deg, #2ec4b6, #ff9f1c); transform-origin: left; animation: fill 13s linear both; }
+@keyframes fill { from { transform: scaleX(0); } }
+</style>
+</head><body><div class="w"><div class="track"><span class="fill"></span></div></div>
+<script>window.film={duration:13,frame(){}};</script></body></html>

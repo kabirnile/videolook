@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-key-jonh-kennedy-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-key-jonh-kennedy-whapper808",
+  "name": {
+    "en": "Key ( jonh kennedy ) @whapper808",
+    "zh-CN": "Key ( jonh kennedy ) @whapper808",
+    "ja": "Key ( jonh kennedy ) @whapper808",
+    "ko": "Key ( jonh kennedy ) @whapper808",
+    "es": "Key ( jonh kennedy ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 1460,
+  "files": [
+    "community-sound-ganda-key-jonh-kennedy-whapper808.m4a",
+    "waves/community-sound-ganda-key-jonh-kennedy-whapper808.png"
+  ]
+}

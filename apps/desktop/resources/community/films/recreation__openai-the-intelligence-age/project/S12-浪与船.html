@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S12 浪与船</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S12 浪与船（原片 552–671 帧，5 秒）：白点黑底，四段素材过点阵屏。S11 铺下的海面（粗屏 39.4 → 37.2 px 收紧）；
+// 巨浪立起来、镜头钻进浪里（18.9–19.1 px，屏跟着推镜绕正中呼吸）；风暴里的三桅帆船（19.17 px，不动）；
+// 船和海的全景在后拉（12.5 → 12.0 px）。最后十帧白纸上一个边缘锐利的黑圆收进来，圆外是纸，圆里是画面：S13 吞没从这里接着走。
+// 技法：
+//   网点素材 inked('S12-sea')：每帧带自己的屏（间距、相位），每格的墨量按面积律变回半径；trueSize 补回小圆少的墨
+//   巨浪    原片是两层网点叠着（WAVE_LAYERS：19.0 px 亮层、18.6 px 暗层，相位不同，各自随镜头缩放）；素材只按一张屏读回，
+//           这里也只画一张屏：画面一致，点的位置不同（模糊 σ=8 后差 1.4–4.6）
+//   收圆    SWALLOW.iris：吞没的前 10 帧，黑圆逐帧的圆心和半径（量的；r 5408 → 2302，约 ×0.885 一帧，圆心同时往上走），
+//           圆里只画离圆边 2 px 以外的点
+import { stage, dots, frameOf, clamp, INK, PAPER } from './lib/core.js';
+import { inked } from './lib/footage.js';
+import { trueSize } from './lib/screen.js';
+import { SWALLOW } from './lib/presets.js';
+
+const N = 120;
+const IRIS_FROM = 110;          // 黑圆的第一帧（原片 662）
+const s = stage();
+let sea;
+const ready = inked('S12-sea').then((f) => { sea = f; });
+
+window.film = {
+  duration: N / 24,
+  ready,
+  frame(t) {
+    const k = clamp(frameOf(t), 0, N - 1);
+    if (k < IRIS_FROM) {
+      const ctx = s.begin(INK);
+      return dots(ctx, trueSize(ctx, sea.dots(k)), PAPER);
+    }
+    const [cx, cy, r] = SWALLOW.iris[k - IRIS_FROM], ctx = s.begin(PAPER);
+    dots(ctx, [[cx, cy, r]], INK);
+    dots(ctx, trueSize(ctx, sea.dots(k).filter(([x, y]) => Math.hypot(x - cx, y - cy) < r - 2)), PAPER);
+  },
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/comfort-games",
+  "category": "music",
+  "pack": "riverisbuilding/music",
+  "itemId": "music/comfort-games",
+  "name": {
+    "en": "Comfort Games",
+    "es": "Juegos tranquilos",
+    "ja": "コンフォート・ゲーム",
+    "ko": "컴포트 게임",
+    "zh-CN": "舒适游戏"
+  },
+  "about": "A calm lo-fi game track for study, chill and cozy scenes.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "lofi",
+    "chill",
+    "game"
+  ],
+  "durationMs": 141300,
+  "files": [
+    "community-music-comfort-games.m4a",
+    "waves/community-music-comfort-games.png"
+  ]
+}

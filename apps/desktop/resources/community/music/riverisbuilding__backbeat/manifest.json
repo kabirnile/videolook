@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/backbeat",
+  "category": "music",
+  "pack": "riverisbuilding/music",
+  "itemId": "music/backbeat",
+  "name": {
+    "en": "Backbeat",
+    "es": "Contratiempo",
+    "ja": "バックビート",
+    "ko": "백비트",
+    "zh-CN": "反拍"
+  },
+  "about": "A short electronic beat for tech, intros and fast cuts.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "electronic",
+    "beat",
+    "tech"
+  ],
+  "durationMs": 46201,
+  "files": [
+    "community-music-backbeat.m4a",
+    "waves/community-music-backbeat.png"
+  ]
+}

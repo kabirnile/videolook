@@ -1,0 +1,25 @@
+{
+  "id": "riverisbuilding/bleach-bypass",
+  "category": "filters",
+  "pack": "riverisbuilding/filters",
+  "itemId": "filter/bleach-bypass",
+  "name": {
+    "en": "Bleach Bypass",
+    "es": "Blanqueo",
+    "ja": "ブリーチバイパス",
+    "ko": "블리치 바이패스",
+    "zh-CN": "漂白效果"
+  },
+  "about": "Low colour and hard contrast, gritty and metallic. For war, sport and tough drama.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "gritty",
+    "desaturated",
+    "contrast"
+  ],
+  "durationMs": 0,
+  "files": [
+    "sample.jpg"
+  ]
+}

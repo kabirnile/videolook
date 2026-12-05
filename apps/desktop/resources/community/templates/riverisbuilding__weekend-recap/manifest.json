@@ -1,0 +1,40 @@
+{
+  "id": "riverisbuilding/weekend-recap",
+  "category": "templates",
+  "pack": "riverisbuilding/templates",
+  "itemId": "template/weekend-recap",
+  "name": {
+    "en": "Weekend recap",
+    "es": "Resumen del fin de semana",
+    "ja": "週末のふりかえり",
+    "ko": "주말 리캡",
+    "zh-CN": "周末回顾"
+  },
+  "about": "12 s, five slots under a camcorder viewfinder: a SAT + SUN title, numbered moment tags, whip-pan flashes on the cuts and a moonlit sign-off. For weekend and week recaps.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "vlog",
+    "weekend",
+    "recap",
+    "camcorder",
+    "whip",
+    "fast"
+  ],
+  "durationMs": 12000,
+  "files": [
+    "files/example-1.jpg",
+    "files/example-2.jpg",
+    "files/example-3.jpg",
+    "files/example-4.jpg",
+    "files/example-5.jpg",
+    "files/moment.html",
+    "files/outro.html",
+    "files/recap-title.html",
+    "files/viewfinder.html",
+    "files/whip.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

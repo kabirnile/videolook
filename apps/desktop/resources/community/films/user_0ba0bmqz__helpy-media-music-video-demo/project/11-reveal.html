@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html, body { margin: 0; background: #000; overflow: hidden }</style></head>
+<body>
+<script type="module">
+// 1:24 · The reveal. It opens on the chorus's last frame, and the camera pulls back: the film was playing in an editor.
+// The scene itself is in editor.js, which the end card shares.
+import { lens } from "./kit.js";
+import { edit, ready } from "./editor.js";
+
+const START = 83.2;
+const film = lens({ glow: .2, bloom: .7, halo: .35, grain: .05, vig: .5, rain: 0, wet: 0 });
+const draw = T => film(T, edit(T));
+
+window.film = { duration: 9.8, ready: ready.then(() => draw(START)), frame: t => draw(START + t) };
+</script>
+</body></html>

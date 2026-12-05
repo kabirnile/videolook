@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/boom-metal",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/boom-metal",
+  "name": {
+    "en": "Metallic Boom",
+    "es": "Golpe metálico",
+    "ja": "金属ブーム",
+    "ko": "금속성 붐",
+    "zh-CN": "金属重击"
+  },
+  "about": "A long, deep metallic boom for a heavy hit.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "boom",
+    "impact",
+    "metal"
+  ],
+  "durationMs": 4188,
+  "files": [
+    "community-sound-boom-metal.m4a",
+    "waves/community-sound-boom-metal.png"
+  ]
+}

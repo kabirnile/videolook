@@ -1,0 +1,235 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<link rel="stylesheet" href="lib/base.css">
+<style>
+  .edge { position:absolute; inset:0; box-shadow: inset 0 0 240px 50px rgba(2,5,9,.9); }
+  .rowlab { position:absolute; font-size:var(--t-body); letter-spacing:.08em; opacity:0; font-weight:500; }
+  .dim { position:absolute; inset:0; background:#050A11; opacity:0; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas class="bg" id="c" width="1920" height="1080"></canvas>
+  <div class="hdr on-dark" id="hdr" style="opacity:0">
+    <div class="kicker">实验 01 · 记数</div>
+  </div>
+  <div class="hdr-rule on-dark" id="hrule" style="opacity:0"></div>
+  <div class="rowlab" id="lab1" style="left:180px; top:742px; color:var(--orange)">别的队伍</div>
+  <div class="rowlab" id="lab2" style="left:180px; top:830px; color:var(--blue-2)">自己的队伍</div>
+</div>
+<script type="module">
+import { Cam, drawFloor, drawWall, drawWindow, drawReflections, drawPerson, drawHaze, vignette, drawGrain, W, H } from "./lib/hall.js";
+import { drawLine, stepGlow } from "./lib/queue.js";
+import { fontsReady, S, io, lerp, easeOut, clamp01, rise, yIn } from "./lib/util.js";
+
+const cv = document.getElementById("c");
+const ctx = cv.getContext("2d");
+const T0 = 46.2, DUR = 10.2;
+const LX = [-2.6, 0, 2.6];
+
+// advances, in film seconds
+const EV = [
+  [48.6, 50.4, 52.0, 53.5],
+  [46.9, 48.2, 49.6, 51.0, 52.4],
+  [47.9, 49.9, 51.6, 53.0],
+];
+const EVO = EV.map(a => a.map(t0 => ({ t0, dur: 0.55 })));
+
+function people(lane) {
+  const a = [];
+  for (let k = 0; k < 11; k++) a.push({
+    x: LX[lane] + (k % 2 ? 0.12 : -0.06) + Math.sin(k * 2.3 + lane) * 0.05,
+    h: 1.58 + ((k * 7 + lane * 3) % 6) * 0.045,
+    seed: 1.3 + lane * 1.7 + k * 0.37,
+    sw: 0.94 + ((k * 5 + lane) % 4) * 0.035,
+  });
+  return a;
+}
+const PL = [people(0), people(1), people(2)];
+
+function camera(t) {
+  const u = io(S(t, 0, 8.1));
+  return new Cam({
+    x: lerp(-2.15, 2.35, u),
+    y: 1.86,
+    z: lerp(1.85, 2.05, u),
+    yaw: 0.012,
+    pitch: 0.032,
+    f: 1050,
+  });
+}
+
+// one mark per advance
+const MARKS = [];
+EV.forEach((arr, li) => arr.forEach((t0, i) => {
+  MARKS.push({ lane: li, t0, i });
+}));
+
+function markScreen(cam, m, t) {
+  const z = 8.72 - m.i * 0.34 - m.lane * 0.05;
+  const p = cam.project(LX[m.lane] + (m.lane === 0 ? -0.16 : 0.16), 0.02, z);
+  return p;
+}
+
+function frame(t) {
+  const T = t + T0;
+  ctx.clearRect(0, 0, W, H);
+  const cam = camera(t);
+
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#03070C"); bg.addColorStop(0.5, "#06101C"); bg.addColorStop(1, "#040A12");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+  drawWall(ctx, cam);
+  drawFloor(ctx, cam);
+  drawReflections(ctx, cam, LX.map(x => ({ x, z: 9.4, w: 1.55 })));
+
+  for (const sx of [-1, 1]) {
+    const a = cam.project(sx * 5.15, 0, 13.0), b = cam.project(sx * 5.15, 0, 5.6);
+    const c = cam.project(sx * 5.15, 2.35, 5.6), d = cam.project(sx * 5.15, 2.35, 13.0);
+    ctx.fillStyle = "rgba(3,6,10,0.92)";
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.closePath(); ctx.fill();
+  }
+
+  drawHaze(ctx, cam, [
+    { x: LX[0], y: 1.9, z: 9.0, r: 2.6, a: 0.05 },
+    { x: LX[1], y: 1.9, z: 9.0, r: 2.6, a: 0.05 },
+    { x: LX[2], y: 1.9, z: 9.0, r: 2.6, a: 0.05 },
+  ]);
+
+  const z = 9.4;
+  const panel = [cam.project(-3.66, 0.1, z + 0.02), cam.project(3.66, 0.1, z + 0.02), cam.project(3.66, 2.98, z + 0.02), cam.project(-3.66, 2.98, z + 0.02)];
+  const pg = ctx.createLinearGradient(0, panel[3].y, 0, panel[0].y);
+  pg.addColorStop(0, "#0A0E14"); pg.addColorStop(1, "#10151C");
+  ctx.fillStyle = pg;
+  ctx.beginPath(); panel.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath(); ctx.fill();
+  const hb = [cam.project(-3.66, 2.62, z), cam.project(3.66, 2.62, z), cam.project(3.66, 2.98, z), cam.project(-3.66, 2.98, z)];
+  ctx.fillStyle = "rgba(5,8,11,0.92)";
+  ctx.beginPath(); hb.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath(); ctx.fill();
+  for (const dx of [-1.32, 1.32]) {
+    const p1 = cam.project(dx, 0.1, z - 0.01), p2 = cam.project(dx, 2.98, z - 0.01);
+    ctx.strokeStyle = "rgba(0,0,0,0.55)"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+  }
+
+  LX.forEach((x, i) => {
+    const glow = 1 + 0.3 * stepGlow(T, EVO[i], 0.9);
+    drawWindow(ctx, cam, { x, z: 9.4, glow, w: 1.5, dx: 0.05 * Math.sin(i * 2.1 + 1) });
+    const p = cam.project(x, 2.80, 9.4);
+    ctx.save();
+    ctx.font = `500 ${Math.max(12, 0.16 * p.s)}px Geist`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = "rgba(232,220,198,0.55)";
+    ctx.fillText("0" + (i + 1), p.x, p.y);
+    ctx.restore();
+  });
+
+  {
+    const zc = 8.62, top = 0.95, x0 = -3.8, x1 = 3.8;
+    const f = [cam.project(x0, 0, zc), cam.project(x1, 0, zc), cam.project(x1, top, zc), cam.project(x0, top, zc)];
+    const fg = ctx.createLinearGradient(0, f[3].y, 0, f[0].y);
+    fg.addColorStop(0, "#12151A"); fg.addColorStop(0.55, "#0A0C10"); fg.addColorStop(1, "#05070A");
+    ctx.beginPath(); f.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath();
+    ctx.fillStyle = fg; ctx.fill();
+  }
+
+  for (let li = 0; li < 3; li++) {
+    drawLine(ctx, cam, {
+      t: T, events: EVO[li], n: 11, people: PL[li],
+      zFront: 8.45, spacing: 0.98, visibleMax: 3.15, rim: 0.85,
+    });
+  }
+
+  // marks on the floor, then lifted into a strip
+  const lift = io(S(t, 7.95, 8.55));
+  if (lift > 0) {
+    ctx.fillStyle = `rgba(4,9,16,${0.94 * lift})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+  const rows = { 0: 0, 1: 0, 2: 0 };
+  const SLOT = { 0: [], 1: [], 2: [] };
+  const x0s = 420, step = 92;
+  // strip slots: others (B then C), self (A)
+  let bi = 0, ci = 0, ai = 0;
+  for (const m of MARKS) {
+    if (m.lane === 1) SLOT[1].push({ x: x0s + (bi++) * step, y: 768 });
+    if (m.lane === 2) SLOT[2].push({ x: x0s + (bi++) * step, y: 768 });
+    if (m.lane === 0) SLOT[0].push({ x: x0s + (ai++) * step, y: 856 });
+  }
+
+  for (const m of MARKS) {
+    const p = markScreen(cam, m, t);
+    if (!p.ok) continue;
+    const born = clamp01((T - m.t0) / 0.25);
+    if (born <= 0) continue;
+    // slot target
+    let slot;
+    if (m.lane === 1) slot = SLOT[1][m.i];
+    else if (m.lane === 2) slot = SLOT[2][m.i];
+    else slot = SLOT[0][m.i];
+    const sx = lerp(p.x, slot.x, lift);
+    const sy = lerp(p.y, slot.y, lift);
+
+    const isOther = m.lane !== 0;
+    const col = m.lane === 0 ? "rgba(104,152,196,0.72)" : m.lane === 1 ? "rgba(206,78,43,0.95)" : "rgba(206,78,43,0.62)";
+    const hgt = Math.max(40, 0.62 * p.s) * (1 - lift) + 74 * lift * born;
+    const wid = Math.max(5, p.s * 0.021) * (1 - lift) + 9 * lift;
+    // glow
+    const gr = ctx.createLinearGradient(sx, sy - hgt, sx, sy);
+    gr.addColorStop(0, "rgba(255,255,255,0)");
+    gr.addColorStop(0.6, col);
+    gr.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = gr;
+    ctx.globalAlpha = 0.86 + 0.14 * lift;
+    ctx.fillRect(sx - wid / 2, sy - hgt, wid, hgt);
+    ctx.globalAlpha = 1;
+    // a soft pool of light where the mark lands, so it reads on the dark floor
+    if (lift < 1) {
+      const pool = ctx.createRadialGradient(sx, sy, 0, sx, sy, 34);
+      pool.addColorStop(0, m.lane === 0 ? "rgba(104,152,196,0.16)" : "rgba(206,78,43,0.18)");
+      pool.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = pool;
+      ctx.fillRect(sx - 34, sy - 34, 68, 68);
+    }
+    // the pulse when it is born: a flush of light on the floor, no outline
+    const pulse = Math.sin(clamp01((T - m.t0) / 0.55) * Math.PI);
+    if (pulse > 0.01 && lift < 0.4) {
+      const rr = 12 + 18 * (1 - clamp01((T - m.t0) / 0.55));
+      const fl = ctx.createRadialGradient(p.x, p.y - 2, 0, p.x, p.y - 2, rr);
+      fl.addColorStop(0, m.lane === 0 ? `rgba(120,168,210,${0.30 * pulse})` : `rgba(226,104,64,${0.34 * pulse})`);
+      fl.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = fl;
+      ctx.beginPath(); ctx.arc(p.x, p.y - 2, rr, 0, 7); ctx.fill();
+    }
+  }
+
+  if (lift > 0.02) {
+    ctx.fillStyle = `rgba(200,190,175,${0.18 * lift})`;
+    ctx.fillRect(404, 780, 9 * 92 + 10, 1);
+    ctx.fillRect(404, 868, 4 * 92 + 10, 1);
+    ctx.font = "500 26px Geist";
+    ctx.fillStyle = `rgba(206,78,43,${0.85 * lift})`;
+    ctx.fillText("9 次", 404 + 9 * 92 + 30, 768);
+    ctx.fillStyle = `rgba(92,139,182,${0.8 * lift})`;
+    ctx.fillText("4 次", 404 + 4 * 92 + 30, 856);
+  }
+  document.getElementById("lab1").style.opacity = (Math.max(0, (lift - 0.45) / 0.55) * 0.95).toFixed(3);
+  document.getElementById("lab2").style.opacity = (Math.max(0, (lift - 0.45) / 0.55) * 0.95).toFixed(3);
+
+  vignette(ctx, 0.9);
+  drawGrain(ctx, 0.04, T);
+
+  const hu = rise(t, 0.28, 0);
+  const hdr = document.getElementById("hdr");
+  hdr.style.opacity = hu;
+  hdr.style.transform = yIn(hu, 10);
+  document.getElementById("hrule").style.opacity = easeOut(S(t, 0.28, 0.88)) * 0.8;
+}
+
+window.film = { frame, duration: DUR, ready: fontsReady() };
+</script>
+</body>
+</html>

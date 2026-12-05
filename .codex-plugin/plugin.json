@@ -1,0 +1,31 @@
+{
+  "name": "openfilm",
+  "description": "The open source AI video agent: films as web pages, and skills that teach your coding agent to make them.",
+  "author": {
+    "name": "OpenFilm",
+    "url": "https://github.com/openfilm"
+  },
+  "homepage": "https://deducia.com",
+  "repository": "https://github.com/openfilm/openfilm",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "motion-graphics",
+    "agents",
+    "animation"
+  ],
+  "skills": [
+    "./plugins/film/skills/",
+    "./plugins/media/skills/"
+  ],
+  "interface": {
+    "displayName": "OpenFilm",
+    "shortDescription": "Open source AI video agent for coding agents.",
+    "category": "Coding",
+    "developerName": "OpenFilm",
+    "websiteUrl": "https://deducia.com",
+    "privacyPolicyUrl": "https://deducia.com",
+    "termsOfServiceUrl": "https://deducia.com",
+    "logo": "./.claude-plugin/icon.png"
+  }
+}

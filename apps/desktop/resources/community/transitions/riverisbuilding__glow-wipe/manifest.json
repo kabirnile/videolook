@@ -1,0 +1,31 @@
+{
+  "id": "riverisbuilding/glow-wipe",
+  "category": "transitions",
+  "pack": "riverisbuilding/transitions",
+  "itemId": "transition/glow-wipe",
+  "name": {
+    "en": "Glow Wipe",
+    "es": "Barrido luminoso",
+    "ja": "グローワイプ",
+    "ko": "글로우 와이프",
+    "zh-CN": "光边擦除"
+  },
+  "about": "A slanted wall of white light with warm glowing edges sweeps from left to right, filling the frame on the cut. A clean, bright wipe for vlogs and travel.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "wipe",
+    "glow",
+    "light",
+    "clean",
+    "bright",
+    "transition"
+  ],
+  "durationMs": 900,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

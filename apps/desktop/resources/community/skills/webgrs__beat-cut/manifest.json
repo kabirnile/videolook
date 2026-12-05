@@ -1,0 +1,31 @@
+{
+  "id": "webgrs/beat-cut",
+  "category": "skills",
+  "kind": "skill",
+  "name": "beat-cut",
+  "owner": "webgrs",
+  "version": "0.4.1",
+  "commit": "720dfb284a7ac589da0baa7ce04dfc283718fc8d",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "size": 4309,
+      "sha256": "68d938258a9a5ae557ee0e349bb33f7179d1d693c0cf6c813393094dc0b08990"
+    },
+    {
+      "path": "cover.jpg",
+      "size": 61526,
+      "sha256": "5a375d82be6da6a6415e6770cdb8ad75c2a4c2f9d7ad77d690b444d0d764f0d7"
+    },
+    {
+      "path": "openfilm.json",
+      "size": 7765,
+      "sha256": "09cea00e376bb25b94dc83a806d56224a3b0fdc3a4f738fa5f2fcbcea2832c71"
+    },
+    {
+      "path": "scripts/beats.mjs",
+      "size": 106475,
+      "sha256": "a00893d0e5663bc12132bbca5830f109daf73415bd0cdc23fef7af63b966a254"
+    }
+  ]
+}

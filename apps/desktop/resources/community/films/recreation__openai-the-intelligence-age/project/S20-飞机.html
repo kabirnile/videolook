@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S20 飞机</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S20 飞机（原片 849–887 帧）：一架喷气机迎面飞来、从头顶飞过，亮在一张固定的 LED 屏上：33.48 px，锚在正中，
+// 点只有亮和灭（Ø27.6，间距的 0.82），黑点白底。开头接 S19 的拉回（屏 87.7 → 33.5 px，每帧缩小的倍数从 0.72 升到 0.99），
+// 然后飞机从几颗点长到铺满全屏：仰视的三维飞机，透视让机翼从一字变成后掠，最后机尾从上边出去。最后两帧是 S21 的 DNA 进场。
+// 技法：
+//   LED 屏  SPACING.plane、PIXEL_R.plane：亮哪些格是逐帧从原片读回的（data/S20-plane.json 的 cells，[行, 列] 从正中数起）；
+//           点和屏一起缩放，一直占间距 PIXEL_R.plane / SPACING.plane（0.41）
+//   拉回    COMEOUT[3..9]：接着 S19，849–855 帧屏的间距（量的），855 帧起就是 33.48
+//   DNA    drawShapes：S21 的大点按形状画（data/S20-plane.json 的 dna），镜头分界比 S21 早两帧
+import { stage, dots, frameOf, clamp, INK, PAPER } from './lib/core.js';
+import { trueSize } from './lib/screen.js';
+import { drawShapes } from './lib/goo.js';
+import { SPACING, PIXEL_R, COMEOUT } from './lib/presets.js';
+
+const FIRST = 849, N = 39;
+const RATIO = PIXEL_R.plane / SPACING.plane;        // 点的半径占间距（0.41）
+
+const s = stage();
+let plane;
+const ready = fetch('data/S20-plane.json').then((r) => r.json()).then((d) => { plane = d; });
+
+window.film = {
+  duration: N / 24,
+  ready,
+  frame(t) {
+    const n = FIRST + clamp(frameOf(t), 0, N - 1), ctx = s.begin(PAPER);
+    if (plane.dna[n]) return drawShapes(ctx, plane.dna[n], 0, INK);
+    const sp = COMEOUT[3 + n - FIRST] ?? SPACING.plane;
+    dots(ctx, trueSize(ctx, plane.cells[n].map(([j, i]) => [960 + i * sp, 540 + j * sp, sp * RATIO])), INK);
+  },
+};
+</script>
+</body>
+</html>

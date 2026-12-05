@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-ep-two-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-ep-two-whapper808",
+  "name": {
+    "en": "EP ( two ) @whapper808",
+    "zh-CN": "EP ( two ) @whapper808",
+    "ja": "EP ( two ) @whapper808",
+    "ko": "EP ( two ) @whapper808",
+    "es": "EP ( two ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 7808,
+  "files": [
+    "community-sound-ganda-ep-two-whapper808.m4a",
+    "waves/community-sound-ganda-ep-two-whapper808.png"
+  ]
+}

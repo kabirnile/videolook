@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-ep-sippin-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-ep-sippin-whapper808",
+  "name": {
+    "en": "EP ( sippin' ) @whapper808",
+    "zh-CN": "EP ( sippin' ) @whapper808",
+    "ja": "EP ( sippin' ) @whapper808",
+    "ko": "EP ( sippin' ) @whapper808",
+    "es": "EP ( sippin' ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 9005,
+  "files": [
+    "community-sound-ganda-ep-sippin-whapper808.m4a",
+    "waves/community-sound-ganda-ep-sippin-whapper808.png"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/pluck",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/pluck",
+  "name": {
+    "en": "Pluck",
+    "es": "Pulsación",
+    "ja": "プラック",
+    "ko": "퉁김",
+    "zh-CN": "拨弦"
+  },
+  "about": "A soft pluck for a gentle pop-up or a light accent.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "pluck",
+    "pop",
+    "accent"
+  ],
+  "durationMs": 112,
+  "files": [
+    "community-sound-pluck.m4a",
+    "waves/community-sound-pluck.png"
+  ]
+}

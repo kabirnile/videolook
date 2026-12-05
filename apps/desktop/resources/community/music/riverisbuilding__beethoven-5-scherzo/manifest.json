@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/beethoven-5-scherzo",
+  "category": "music",
+  "pack": "riverisbuilding/music",
+  "itemId": "music/beethoven-5-scherzo",
+  "name": {
+    "en": "Beethoven 5: Scherzo",
+    "es": "Beethoven 5: Scherzo",
+    "ja": "ベートーヴェン第5番：スケルツォ",
+    "ko": "베토벤 5번: 스케르초",
+    "zh-CN": "贝多芬第五：谐谑曲"
+  },
+  "about": "Beethoven's Fifth Symphony, third movement, played by a full orchestra.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "classical",
+    "orchestra",
+    "dramatic"
+  ],
+  "durationMs": 336100,
+  "files": [
+    "community-music-beethoven-5-scherzo.m4a",
+    "waves/community-music-beethoven-5-scherzo.png"
+  ]
+}

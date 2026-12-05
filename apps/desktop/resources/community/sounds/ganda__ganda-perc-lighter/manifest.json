@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-perc-lighter",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-perc-lighter",
+  "name": {
+    "en": "perc   lighter",
+    "zh-CN": "perc   lighter",
+    "ja": "perc   lighter",
+    "ko": "perc   lighter",
+    "es": "perc   lighter"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 717,
+  "files": [
+    "community-sound-ganda-perc-lighter.m4a",
+    "waves/community-sound-ganda-perc-lighter.png"
+  ]
+}

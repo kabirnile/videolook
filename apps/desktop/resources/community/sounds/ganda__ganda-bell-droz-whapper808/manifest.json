@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-bell-droz-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-bell-droz-whapper808",
+  "name": {
+    "en": "Bell ( droz ) @whapper808",
+    "zh-CN": "Bell ( droz ) @whapper808",
+    "ja": "Bell ( droz ) @whapper808",
+    "ko": "Bell ( droz ) @whapper808",
+    "es": "Bell ( droz ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 4029,
+  "files": [
+    "community-sound-ganda-bell-droz-whapper808.m4a",
+    "waves/community-sound-ganda-bell-droz-whapper808.png"
+  ]
+}

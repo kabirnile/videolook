@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/boing",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/boing",
+  "name": {
+    "en": "Boing",
+    "es": "Boing",
+    "ja": "ボヨン",
+    "ko": "뾰잉",
+    "zh-CN": "弹簧声"
+  },
+  "about": "A cartoon boing for a bounce, a jump or a funny moment.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "boing",
+    "cartoon",
+    "funny"
+  ],
+  "durationMs": 3661,
+  "files": [
+    "community-sound-boing.m4a",
+    "waves/community-sound-boing.png"
+  ]
+}

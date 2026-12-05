@@ -1,0 +1,40 @@
+{
+  "owner": "ganda",
+  "name": "who-needs-me-to-help-with-north-cxecx",
+  "version": 1,
+  "title": "Who needs me to help with north american side of business",
+  "about": "please message me and stuff cause im tryna lock in",
+  "language": "en",
+  "tags": [],
+  "license": "CC0-1.0",
+  "body": "please message me and stuff cause im tryna lock in",
+  "doc": {
+    "v": 1,
+    "blocks": [
+      {
+        "id": "e8ea18bd-45b0-454d-a6e0-91c3551fb5a2",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "please message me and stuff cause im tryna lock in ",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "type": "discussion",
+  "languages": [
+    "en"
+  ],
+  "cover": "",
+  "pictures": [],
+  "at": "2026-12-01T13:42:14.395Z"
+}

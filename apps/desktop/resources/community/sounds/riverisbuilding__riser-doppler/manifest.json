@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/riser-doppler",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/riser-doppler",
+  "name": {
+    "en": "Doppler Riser",
+    "es": "Subida Doppler",
+    "ja": "ドップラーライザー",
+    "ko": "도플러 라이저",
+    "zh-CN": "多普勒上升音"
+  },
+  "about": "A riser that rushes past, for a transition with energy.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "riser",
+    "doppler",
+    "transition"
+  ],
+  "durationMs": 9126,
+  "files": [
+    "community-sound-riser-doppler.m4a",
+    "waves/community-sound-riser-doppler.png"
+  ]
+}

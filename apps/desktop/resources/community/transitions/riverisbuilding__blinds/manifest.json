@@ -1,0 +1,31 @@
+{
+  "id": "riverisbuilding/blinds",
+  "category": "transitions",
+  "pack": "riverisbuilding/transitions",
+  "itemId": "transition/blinds",
+  "name": {
+    "en": "Blinds",
+    "es": "Persianas",
+    "ja": "ブラインド",
+    "ko": "블라인드",
+    "zh-CN": "百叶窗"
+  },
+  "about": "Dark slats turn shut one after another from top to bottom, close over the cut, then open the same way. A tidy, graphic cut for lists and chapters.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "blinds",
+    "slats",
+    "stripes",
+    "graphic",
+    "tidy",
+    "transition"
+  ],
+  "durationMs": 800,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

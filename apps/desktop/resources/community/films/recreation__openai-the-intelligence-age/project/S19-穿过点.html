@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S19 穿过点</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S19 穿过点（原片 840–848 帧）：俯冲接着走，X 光的屏绕正中继续变粗（69.0 → 97.6 → 160.9 → 522.9 → 574.5 → 613.2 px），
+// 最后只剩十来颗巨点，最大的半径停在格子的 0.362。846 帧黑白翻转：那些巨点已经是飞机的点，屏反过来绕同一个中心变细
+// （447 → 239 → 135 px），一路拉回到 S20 那张 33.48 px 的屏。变粗的屏钻进点里、变细的屏从点里出来：同一个手法正反两用。
+// 技法：
+//   俯冲    DIVE[5..7]：头 3 帧把 inked('S19-dive') 的点挪到绕正中、间距 DIVE 的屏上（rescreen），白点黑底
+//   巨点    DIVE[8..10]：HUGE 的点在 DIVE 的格子上，半径是量的（画面切掉大半的格子按整格的墨亮，最大 0.362 格）
+//   翻转出来 COMEOUT[0..2]：黑点白底，飞机亮的格子是量的（PLANE），点径 0.84 × 间距
+import { stage, dots, frameOf, clamp, INK, PAPER } from './lib/core.js';
+import { inked } from './lib/footage.js';
+import { trueSize, rescreen } from './lib/screen.js';
+import { DIVE, COMEOUT } from './lib/presets.js';
+
+const N = 9;
+const DIVE_FROM = 5;            // 这一镜的第一帧是 DIVE[5]（原片 840）
+const HUGE_FROM = 3, FLIP_FROM = 6;
+// 843–845 的巨点：[行, 列, 半径]，行列从正中那格数起
+const HUGE = [
+  [[-1, -1, 189.5], [-1, 1, 189.5], [0, -2, 189.5], [0, -1, 107], [0, 0, 189.5], [0, 1, 87], [0, 2, 189.5], [1, -2, 142], [1, -1, 189.5], [1, 0, 51.5], [1, 1, 189.5]],
+  [[-1, -1, 95.5], [-1, 1, 95.5], [0, -2, 208.5], [0, -1, 117.5], [0, 0, 208], [0, 1, 208], [1, -1, 208], [1, 1, 208]],
+  [[-1, -1, 102], [-1, 1, 102], [0, -1, 166.5], [0, 0, 222], [0, 1, 222], [1, -1, 222], [1, 1, 139]],
+];
+// 846–848 飞机亮的格子：[行, 列]，从正中那格数起
+const PLANE = [
+  [[0, 0], [0, 1], [1, -2], [1, -1], [1, 0], [1, 1], [1, 2]],
+  [[0, 0], [0, 1], [1, -4], [1, -2], [1, -1], [1, 0], [1, 1], [1, 2], [1, 3]],
+  [[0, 0], [0, 1], [1, -4], [1, -2], [1, -1], [1, 0], [1, 1], [1, 2], [1, 3], [1, 5]],
+];
+const DOT = 0.84;               // 点径占间距
+
+// 以正中为锚、间距 sp 的屏上第 (行, 列) 格
+const cell = (j, i, sp, r) => [960 + i * sp, 540 + j * sp, r];
+
+const s = stage();
+let dive;
+const ready = inked('S19-dive').then((f) => { dive = f; });
+
+window.film = {
+  duration: N / 24,
+  ready,
+  frame(t) {
+    const k = clamp(frameOf(t), 0, N - 1);
+    if (k < HUGE_FROM) {
+      const ctx = s.begin(INK);
+      return dots(ctx, trueSize(ctx, rescreen(dive.dots(k), dive.screenOf(k).sx, DIVE[DIVE_FROM + k])), PAPER);
+    }
+    if (k < FLIP_FROM) {
+      const sp = DIVE[DIVE_FROM + k];
+      return dots(s.begin(INK), HUGE[k - HUGE_FROM].map(([j, i, r]) => cell(j, i, sp, r)), PAPER);
+    }
+    const sp = COMEOUT[k - FLIP_FROM];
+    dots(s.begin(PAPER), PLANE[k - FLIP_FROM].map(([j, i]) => cell(j, i, sp, sp * DOT / 2)), INK);
+  },
+};
+</script>
+</body>
+</html>

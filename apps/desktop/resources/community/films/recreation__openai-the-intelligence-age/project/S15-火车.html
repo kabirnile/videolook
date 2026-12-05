@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S15 火车</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S15 火车（原片 744–767 帧，1 秒）：迎面开来的蒸汽机车，白点黑底。整张网点图作为一层被推近：锚在正中，间距接着 S14 每帧
+// +0.315 px，749 帧以后每帧 +0.46 px（6.3 → 16.2），点随火车靠近变大；同一次推近一直到底，没有切。开头四帧还在 S14 合成的舷窗里：
+// 白纸上的黑圆，边软 ±5 px，每帧 ×1.21–1.25 长到铺满（585 → 1093 px）。
+// 技法：
+//   网点素材 inked('S15-train') 的点挪到推近的屏上（rescreen）：以正中为锚，pushSpacing(PUSH_IN)，间距从 S14 的 730 帧
+//           （1.92 px）起每帧 +0.315 到 749 帧，之后每帧 +0.46；trueSize
+//   舷窗    PORTHOLE.keys：圆心和半径逐帧（量的，每帧 ×1.21–1.25）；边按 PORTHOLE.soft 线性软 ±5 px。
+//           舷窗里只画离圆边 12 px 以外的点
+import { stage, dots, frameOf, clamp, INK, PAPER } from './lib/core.js';
+import { inked } from './lib/footage.js';
+import { trueSize, rescreen, pushSpacing } from './lib/screen.js';
+import { PORTHOLE } from './lib/presets.js';
+
+const FIRST = 744, N = 24;
+
+const s = stage();
+let train;
+const ready = inked('S15-train').then((f) => { train = f; });
+
+// 软边的黑圆：圆里实心，圆边 ±PORTHOLE.soft px 线性过渡到纸
+function porthole(ctx, [cx, cy, r]) {
+  const e = PORTHOLE.soft, g = ctx.createRadialGradient(cx, cy, r - e, cx, cy, r + e);
+  g.addColorStop(0, INK);
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r + e, 0, Math.PI * 2);
+  ctx.fill();
+  dots(ctx, [[cx, cy, r - e + 0.5]], INK);
+}
+
+window.film = {
+  duration: N / 24,
+  ready,
+  frame(t) {
+    const k = clamp(frameOf(t), 0, N - 1), list = rescreen(train.dots(k), train.screenOf(k).sx, pushSpacing(FIRST + k - 730));
+    if (k >= PORTHOLE.keys.length) {
+      const ctx = s.begin(INK);
+      return dots(ctx, trueSize(ctx, list), PAPER);
+    }
+    const [cx, cy, r] = PORTHOLE.keys[k], ctx = s.begin(PAPER);
+    porthole(ctx, PORTHOLE.keys[k]);
+    dots(ctx, trueSize(ctx, list).filter(([x, y]) => Math.hypot(x - cx, y - cy) < r - 12), PAPER);
+  },
+};
+</script>
+</body>
+</html>

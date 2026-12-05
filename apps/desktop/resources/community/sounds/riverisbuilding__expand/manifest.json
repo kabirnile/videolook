@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/expand",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/expand",
+  "name": {
+    "en": "Expand",
+    "es": "Expandir",
+    "ja": "展開",
+    "ko": "펼치기",
+    "zh-CN": "展开"
+  },
+  "about": "A rising tone for something opening or growing on screen.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "expand",
+    "open",
+    "ui"
+  ],
+  "durationMs": 212,
+  "files": [
+    "community-sound-expand.m4a",
+    "waves/community-sound-expand.png"
+  ]
+}

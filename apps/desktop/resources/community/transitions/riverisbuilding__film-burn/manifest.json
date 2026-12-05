@@ -1,0 +1,32 @@
+{
+  "id": "riverisbuilding/film-burn",
+  "category": "transitions",
+  "pack": "riverisbuilding/transitions",
+  "itemId": "transition/film-burn",
+  "name": {
+    "en": "Film Burn",
+    "es": "Quemado de película",
+    "ja": "フィルムバーン",
+    "ko": "필름 번",
+    "zh-CN": "胶片灼烧"
+  },
+  "about": "Orange burns with white-hot centers spread from two corners, blow out to white over the cut, then fade off warm. For vintage, dreamy or retro edits.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "film-burn",
+    "burn",
+    "film",
+    "vintage",
+    "warm",
+    "retro",
+    "transition"
+  ],
+  "durationMs": 1200,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "riverisbuilding/peach-skin",
+  "category": "filters",
+  "pack": "riverisbuilding/filters",
+  "itemId": "filter/peach-skin",
+  "name": {
+    "en": "Peach Skin",
+    "es": "Piel melocotón",
+    "ja": "ピーチスキン",
+    "ko": "피치 스킨",
+    "zh-CN": "蜜桃肤色"
+  },
+  "about": "Gently warm with soft highlights that flatter skin. For faces, beauty and selfies.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "portrait",
+    "skin",
+    "warm"
+  ],
+  "durationMs": 0,
+  "files": [
+    "sample.jpg"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-wobble-bass-yale-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-wobble-bass-yale-whapper808",
+  "name": {
+    "en": "Wobble bass ( yale ) @whapper808",
+    "zh-CN": "Wobble bass ( yale ) @whapper808",
+    "ja": "Wobble bass ( yale ) @whapper808",
+    "ko": "Wobble bass ( yale ) @whapper808",
+    "es": "Wobble bass ( yale ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 902,
+  "files": [
+    "community-sound-ganda-wobble-bass-yale-whapper808.m4a",
+    "waves/community-sound-ganda-wobble-bass-yale-whapper808.png"
+  ]
+}

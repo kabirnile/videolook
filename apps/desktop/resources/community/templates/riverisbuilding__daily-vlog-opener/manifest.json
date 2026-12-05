@@ -1,0 +1,37 @@
+{
+  "id": "riverisbuilding/daily-vlog-opener",
+  "category": "templates",
+  "pack": "riverisbuilding/templates",
+  "itemId": "template/daily-vlog-opener",
+  "name": {
+    "en": "Daily vlog opener",
+    "es": "Apertura de vlog diario",
+    "ja": "日常Vlogオープニング",
+    "ko": "일상 브이로그 오프닝",
+    "zh-CN": "日常 Vlog 开场"
+  },
+  "about": "10 s, three slots: a REC-chip title with the date, a name pill lower third, colour-bar swipes over the cuts and a handwritten sign-off with a beating heart. For day-in-my-life vlogs.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "vlog",
+    "daily",
+    "opener",
+    "title",
+    "lower-third",
+    "warm"
+  ],
+  "durationMs": 10000,
+  "files": [
+    "files/example-1.jpg",
+    "files/example-2.jpg",
+    "files/example-3.jpg",
+    "files/name-tag.html",
+    "files/opener.html",
+    "files/sign-off.html",
+    "files/swipe.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

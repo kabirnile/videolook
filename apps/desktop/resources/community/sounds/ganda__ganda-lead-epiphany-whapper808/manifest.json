@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-lead-epiphany-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-lead-epiphany-whapper808",
+  "name": {
+    "en": "Lead ( epiphany ) @whapper808",
+    "zh-CN": "Lead ( epiphany ) @whapper808",
+    "ja": "Lead ( epiphany ) @whapper808",
+    "ko": "Lead ( epiphany ) @whapper808",
+    "es": "Lead ( epiphany ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 27255,
+  "files": [
+    "community-sound-ganda-lead-epiphany-whapper808.m4a",
+    "waves/community-sound-ganda-lead-epiphany-whapper808.png"
+  ]
+}

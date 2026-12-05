@@ -1,0 +1,180 @@
+{
+  "version": 2,
+  "kind": "group",
+  "clips": [
+    {
+      "track": 0,
+      "at": 0.3,
+      "clip": {
+        "src": "opener.html",
+        "time": [
+          0,
+          3
+        ],
+        "size": {
+          "w": 1600,
+          "h": 700
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.5,\"y\":0.5,\"fit\":0.62}",
+          "data-props": "[{\"name\":\"Title\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Date\",\"type\":\"text\",\"at\":\".t2\"},{\"name\":\"Label\",\"type\":\"text\",\"at\":\".t3\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "A Day in My Life"
+          },
+          {
+            "at": ".t2",
+            "text": "TUESDAY · NOV 17"
+          },
+          {
+            "at": ".t3",
+            "text": "VLOG · NO. 12"
+          },
+          {
+            "fade": [
+              0.2,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "track": 0,
+      "at": 4,
+      "clip": {
+        "src": "name-tag.html",
+        "time": [
+          0,
+          2.6
+        ],
+        "size": {
+          "w": 1200,
+          "h": 300
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.3,\"y\":0.84,\"fit\":0.22}",
+          "data-props": "[{\"name\":\"Name\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Doing\",\"type\":\"text\",\"at\":\".t2\"},{\"name\":\"Initial\",\"type\":\"text\",\"at\":\".t3\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "@yourname"
+          },
+          {
+            "at": ".t2",
+            "text": "morning routine"
+          },
+          {
+            "at": ".t3",
+            "text": "Y"
+          }
+        ]
+      }
+    },
+    {
+      "track": 0,
+      "at": 7.3,
+      "clip": {
+        "src": "sign-off.html",
+        "time": [
+          0,
+          2.7
+        ],
+        "size": {
+          "w": 1600,
+          "h": 600
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.5,\"y\":0.52,\"fit\":0.52}",
+          "data-props": "[{\"name\":\"Sign-off\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Call to action\",\"type\":\"text\",\"at\":\".t2\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "See you tomorrow"
+          },
+          {
+            "at": ".t2",
+            "text": "SUBSCRIBE FOR MORE"
+          },
+          {
+            "fade": [
+              0,
+              0.4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 3.2,
+      "clip": {
+        "src": "swipe.html",
+        "time": [
+          0,
+          0.8
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 6.4,
+      "clip": {
+        "src": "swipe.html",
+        "time": [
+          0,
+          0.8
+        ]
+      }
+    },
+    {
+      "track": 3,
+      "at": 0,
+      "clip": {
+        "src": "example-1.jpg",
+        "time": [
+          0,
+          3.6
+        ],
+        "style": "object-fit: cover"
+      }
+    },
+    {
+      "track": 3,
+      "at": 3.6,
+      "clip": {
+        "src": "example-2.jpg",
+        "time": [
+          0,
+          3.2
+        ],
+        "style": "object-fit: cover"
+      }
+    },
+    {
+      "track": 3,
+      "at": 6.8,
+      "clip": {
+        "src": "example-3.jpg",
+        "time": [
+          0,
+          3.2
+        ],
+        "style": "object-fit: cover",
+        "overrides": [
+          {
+            "fade": [
+              0,
+              0.5
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "durationMs": 10000
+}

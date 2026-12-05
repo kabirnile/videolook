@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S21 DNA</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S21 DNA（原片 888–926 帧）：白底上一条三维的点双螺旋，近大远小。先贴近看两条链，画面往右下滑；切到整条螺旋横过画面，
+// 原地转；再贴到一个点跟前：一圈圈越远越小的点挤向角落的一片黑，每帧漂 3 px。最后两帧硬切成电视雪花。
+// 技法：
+//   双螺旋   helix()：两条链加横档，点放在三维里透视看（space.js），每帧转 0.04 rad
+//   近景     888–896：HELIX_CLOSE（更近更低的镜头），开头 4 帧往右下滑 HELIX_SLIDE
+//   全景     897–908：HELIX_WIDE（拟合原片的镜头），螺旋原地转，每帧 HELIX_TURN
+//   钻进点里 909–924：原片第 917 帧描回来的点和角落的一片黑（data/S21-dive.json）；909 还在推近 ×1.105，之后每帧漂 (+3, +3)
+//   硬切雪花 925–926：tv.js 雪花循环的第 1、2 帧（staticInk、tvDots），白点黑底
+import { stage, frameOf, dots, INK, PAPER } from './lib/core.js';
+import { helix, HELIX_CLOSE, HELIX_WIDE, HELIX_TURN, HELIX_SLIDE } from './lib/space.js';
+import { staticInk, tvDots } from './lib/tv.js';
+
+const FIRST = 888, LAST = 926;
+
+const s = stage();
+let dive;
+const ready = fetch('data/S21-dive.json').then((r) => r.json()).then((d) => { dive = { mass: new Path2D(d.mass), dots: d.dots }; });
+
+// 转到第 k 帧的螺旋：相位加 HELIX_TURN·(k − k0)
+const turned = (P, k, k0) => helix(P.map((v, i) => (i === 9 ? v + HELIX_TURN * (k - k0) : v)), { rungs: 6 });
+
+window.film = {
+  duration: (LAST - FIRST + 1) / 24,
+  ready,
+  frame(t) {
+    const k = FIRST + Math.min(frameOf(t), LAST - FIRST);
+    if (k >= 925) return dots(s.begin(INK), tvDots(staticInk(k === 925 ? 1 : 2)), PAPER);
+    const ctx = s.begin(PAPER);
+    if (k >= 909) {
+      ctx.save();
+      if (k === 909) { ctx.translate(-120, -84); ctx.scale(1.105, 1.105); } else ctx.translate(3 * (k - 917), 3 * (k - 917));
+      ctx.fillStyle = INK;
+      ctx.fill(dive.mass, 'evenodd');
+      dots(ctx, dive.dots, INK);
+      ctx.restore();
+      return;
+    }
+    if (k >= 897) return dots(ctx, turned(HELIX_WIDE, k, 897), INK);
+    const [ox, oy] = HELIX_SLIDE[k - FIRST] ?? [0, 0];
+    dots(ctx, turned(HELIX_CLOSE, k, 892).map(([x, y, r]) => [x + ox, y + oy, r]), INK);
+  },
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html, body { margin: 0; background: #000; overflow: hidden }</style></head>
+<body>
+<script type="module">
+// 0:00 · The hook, before anyone sings. Inside the dark workshop at dusk: the spark trembles in its jar on the
+// bench while the world walks past the window. On six beats of the intro the window shows another world for a
+// blink and floods the room with its colour; then the lamps flick on, and the film cuts to the street outside.
+// Painted on 2D sheets as a function of T, the film second, and filmed through the lens: the varnished bench is its floor.
+import { W, H, ramp, ease, lerp, hash, rnd, sheet, spark, jar, wash, walker, cat, lens } from "./kit.js";
+
+const G = 700, VX = 960, VY = 500, FY = 470;           // G: where the window wall meets the bench; (VX, VY): where the room's lines meet; FY: the height the camera moves in on
+const RH = 800;                                        // the room is painted down to here (the side walls reach below G)
+const OUT = [440, 118, 1040, 492], [OX, OY, OW, OH] = OUT;                   // the glass, from the top of the small panes to the sill
+const PANE = [440, 200, 1040, 410];                                          // the big pane
+const TOPS = [...Array(8)].map((_, i) => [440 + i * 131.3, 118, 121, 64]);   // the row of small panes over it
+const JAR = { x: 660, y: 815, w: 150, h: 220 }, HOME = 735;                  // the jar on the bench, and how high the spark floats in it
+const LAMPS = [560, 960, 1360];
+// The intro is a soft swell with no distinct notes, so the flashes sit on its beats (two a second), closer together at the end.
+const FLASH = [2, 4, 5, 6, 6.5, 7];
+const AMB = [60, 78, 125], WARM = [255, 190, 120];     // the dusk's light on things, and the lamps'
+
+// ---------------------------------------------------------------- the six worlds, each painted once at the size of the glass
+
+const blot = (c, x, y, r, rgb, a) => {                 // a soft round stain
+  const g = c.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`);
+  c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r);
+};
+/** A line through points, the way a hand draws it: twice, never quite in the same place. */
+const wobbly = (c, pts, n) => {
+  for (let pass = 0; pass < 2; pass++) {
+    c.beginPath();
+    pts.forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](x + (hash(n + i * 3 + pass * 71) - .5) * 3.4, y + (hash(n + i * 5 + pass * 37 + 1) - .5) * 3.4));
+    c.stroke();
+  }
+};
+
+function ink(c) {                                      // mountains in ink wash, a seal-red sun
+  c.fillStyle = "#ebe4d3"; c.fillRect(0, 0, OW, OH);
+  for (let i = 0; i < 30; i++) blot(c, rnd(i, 0, OW), rnd(i + 40, 0, OH), rnd(i + 80, 60, 180), "120,104,80", .07);
+  c.fillStyle = "#c3271b"; c.beginPath(); c.arc(790, 112, 44, 0, 7); c.fill();
+  c.filter = "blur(1.5px)";
+  [[152, 70, 232, .55], [106, 98, 292, .7], [62, 122, 358, .85], [24, 112, 442, .96]].forEach(([v, amp, base, a], l) => {
+    const g = c.createLinearGradient(0, base - amp, 0, base + 64), col = `${v},${v},${v + 6}`;
+    g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(.55, `rgba(${col},${a * .66})`); g.addColorStop(1, `rgba(${col},0)`);   // each ridge fades into the mist at its foot
+    const peaks = [...Array(8)].map((_, k) => [rnd(l * 50 + k, -.05, 1.05) * OW, rnd(l * 50 + k + 20, .4, 1), rnd(l * 50 + k + 40, 110, 250)]);   // where, how high, how wide
+    c.fillStyle = g; c.beginPath(); c.moveTo(0, OH);
+    for (let x = 0; x <= OW; x += 4)
+      c.lineTo(x, base - amp * (Math.max(...peaks.map(([px, h, w]) => h * Math.max(0, 1 - Math.abs(x - px) / w) ** 1.5)) + .1 * Math.sin(x * .021 + l * 3)) - 3 * hash(x + l * 999));
+    c.lineTo(OW, OH); c.fill();
+  });
+  c.filter = "none";
+  c.strokeStyle = "rgba(30,30,36,.8)"; c.lineWidth = 2.2; c.lineCap = "round";
+  for (const [x, y, s] of [[300, 96, 1], [338, 78, .8], [392, 108, .7]]) { c.beginPath(); c.moveTo(x - 12 * s, y - 5 * s); c.quadraticCurveTo(x - 4 * s, y - 8 * s, x, y); c.quadraticCurveTo(x + 5 * s, y - 9 * s, x + 14 * s, y - 6 * s); c.stroke(); }   // birds
+  c.fillStyle = "#c3271b"; c.fillRect(70, 388, 34, 34);                         // the painter's seal
+  c.fillStyle = "#ebe4d3"; c.fillRect(77, 396, 20, 3); c.fillRect(77, 404, 20, 3); c.fillRect(85, 404, 3, 12);
+}
+
+function neon(c) {                                     // a striped sun over a glowing grid
+  const hz = 300;
+  let g = c.createLinearGradient(0, 0, 0, hz);
+  g.addColorStop(0, "#090118"); g.addColorStop(.6, "#3b0a63"); g.addColorStop(1, "#ff3d9a");
+  c.fillStyle = g; c.fillRect(0, 0, OW, hz);
+  for (let i = 0; i < 60; i++) { c.fillStyle = `rgba(255,255,255,${rnd(i, .3, .9)})`; c.fillRect(rnd(i + 100, 0, OW), rnd(i + 200, 0, 170), 2, 2); }
+  g = c.createLinearGradient(0, 100, 0, hz + 40);
+  g.addColorStop(0, "#fff27a"); g.addColorStop(.55, "#ff8a3d"); g.addColorStop(1, "#ff2d95");
+  c.save(); c.beginPath();
+  for (let y = 100, i = 0; y < hz; i++) { const h = Math.max(30 - i * 3.2, 5); c.rect(0, y, OW, h); y += h + 3 + i * 1.6; }   // the bands the sun is cut into
+  c.clip(); c.fillStyle = g; c.beginPath(); c.arc(520, 250, 150, 0, 7); c.fill(); c.restore();
+  c.fillStyle = "#12032b"; c.strokeStyle = "#ff4fd8"; c.lineWidth = 2.5; c.lineJoin = "round";
+  for (const side of [0, 1]) {                                                  // wire mountains either side
+    c.beginPath(); c.moveTo(side ? OW : 0, hz);
+    for (let i = 0; i <= 7; i++) c.lineTo(side ? OW - i * 52 : i * 52, hz - (i === 7 ? 0 : rnd(i + side * 20, 30, 125) * (1 - i / 8)));
+    c.fill(); c.stroke();
+  }
+  c.fillStyle = "#0a0118"; c.fillRect(0, hz, OW, OH - hz);
+  c.strokeStyle = "#35ecff"; c.lineWidth = 2; c.shadowColor = "#35ecff"; c.shadowBlur = 10; c.beginPath();
+  for (let i = -16; i <= 16; i++) { c.moveTo(520 + i * 22, hz); c.lineTo(520 + i * 150, OH); }
+  for (let j = 1; j <= 8; j++) { const y = hz + (OH - hz) * (j / 8) ** 2.2; c.moveTo(0, y); c.lineTo(OW, y); }
+  c.stroke(); c.shadowBlur = 0;
+  c.fillStyle = "#ff9be6"; c.fillRect(0, hz - 1, OW, 3);
+}
+
+function pixel(c) {                                    // a game's sky and hills, ten screen pixels to each of its own
+  const p = sheet(104, 49);
+  ["#3466d6", "#4a80e6", "#69a0f6", "#93c2ff"].forEach((col, i) => { p.fillStyle = col; p.fillRect(0, i * 9, 104, 49); });
+  p.fillStyle = "#f2cf3a"; p.fillRect(81, 5, 7, 9); p.fillRect(80, 6, 9, 7);
+  p.fillStyle = "#f8e690"; p.fillRect(82, 7, 2, 2);
+  p.fillStyle = "#b9cdf0";
+  for (const [x, y] of [[10, 7], [44, 13], [64, 4]]) { p.fillRect(x, y, 14, 3); p.fillRect(x + 3, y - 2, 7, 2); p.fillRect(x + 2, y + 3, 9, 1); }
+  for (const [col, edge, base, amp, f] of [["#2c8f5a", "#1c6a40", 34, 7, .11], ["#48c46c", "#2f9a50", 40, 4, .19]])
+    for (let x = 0; x < 104; x++) {
+      const y = Math.round(base - amp * (Math.sin(x * f + base) + .5 * Math.sin(x * f * 2.3)));
+      p.fillStyle = col; p.fillRect(x, y, 1, 49 - y); p.fillStyle = edge; p.fillRect(x, y, 1, 1);
+    }
+  p.fillStyle = "#a8642e"; p.fillRect(0, 43, 104, 6); p.fillStyle = "#6fe07a"; p.fillRect(0, 42, 104, 1);
+  p.fillStyle = "#7a431c"; p.fillRect(0, 46, 104, 1);
+  for (let x = 0; x < 104; x += 4) { p.fillRect(x, 44, 1, 2); p.fillRect(x + 2, 47, 1, 2); }
+  for (const [x, y, w] of [[30, 26, 12], [50, 20, 8]]) { p.fillStyle = "#6fe07a"; p.fillRect(x, y, w, 1); p.fillStyle = "#a8642e"; p.fillRect(x, y + 1, w, 2); p.fillStyle = "#7a431c"; p.fillRect(x + 1, y + 3, w - 2, 1); }   // two ledges to jump to
+  p.fillStyle = "#fff3a0"; p.fillRect(53, 14, 1, 3); p.fillRect(52, 15, 3, 1);                                                   // and something shining over one
+  c.imageSmoothingEnabled = false; c.drawImage(p.canvas, 0, 0, OW, OH);
+}
+
+function paper(c) {                                    // cut paper hills, each sheet shading the one behind
+  let g = c.createLinearGradient(0, 0, 0, OH);
+  g.addColorStop(0, "#efdcb8"); g.addColorStop(1, "#ecc998");
+  c.fillStyle = g; c.fillRect(0, 0, OW, OH);
+  c.shadowColor = "rgba(60,30,15,.5)"; c.shadowBlur = 16; c.shadowOffsetY = -5;
+  c.fillStyle = "#f6a13a"; c.beginPath(); c.arc(250, 130, 62, 0, 7); c.fill();
+  c.fillStyle = "#f8ecd4";
+  for (const [x, y, s] of [[640, 96, 1], [850, 160, .7]]) { c.beginPath(); c.roundRect(x, y, 170 * s, 44 * s, 22 * s); c.arc(x + 62 * s, y + 4 * s, 34 * s, 0, 7); c.arc(x + 112 * s, y + 8 * s, 26 * s, 0, 7); c.fill(); }
+  ["#edb46c", "#e8805a", "#c9553f", "#2f7f78", "#1c5458"].forEach((col, l) => {
+    if (l === 2) {                                                              // a house behind the third hill
+      c.fillStyle = "#fff4dc"; c.fillRect(668, 262, 64, 70);
+      c.fillStyle = "#8a2f24"; c.beginPath(); c.moveTo(654, 264); c.lineTo(700, 224); c.lineTo(746, 264); c.fill();
+      c.fillStyle = "#b9683e"; for (const x of [560, 596, 800]) { c.beginPath(); c.moveTo(x - 22, 330); c.lineTo(x, 250 + (x % 7) * 4); c.lineTo(x + 22, 330); c.fill(); }
+    }
+    c.fillStyle = col; c.beginPath(); c.moveTo(0, OH);
+    for (let x = 0; x <= OW; x += 8) c.lineTo(x, 235 + l * 52 - (62 - l * 6) * Math.sin(x * (.0045 + l * .0011) + l * 2.1) - 18 * Math.sin(x * .013 + l * 5));
+    c.lineTo(OW, OH); c.fill();
+  });
+  c.shadowColor = "transparent";
+  for (let i = 0; i < 500; i++) { c.fillStyle = `rgba(80,50,30,${rnd(i, .02, .07)})`; c.fillRect(rnd(i + 500, 0, OW), rnd(i + 1000, 0, OH), 1.6, 1.6); }   // the paper's grain
+}
+
+function flight(c) {                                   // above the clouds at sunset, a paper plane
+  let g = c.createLinearGradient(0, 0, 0, OH);
+  g.addColorStop(0, "#172566"); g.addColorStop(.42, "#8a4a86"); g.addColorStop(.6, "#ff9d4a"); g.addColorStop(.72, "#ffe2a0");
+  c.fillStyle = g; c.fillRect(0, 0, OW, OH);
+  blot(c, 700, 300, 330, "255,244,200", .95);
+  c.fillStyle = "#fffdf0"; c.beginPath(); c.arc(700, 300, 40, 0, 7); c.fill();
+  [[318, "#f0b078", "#9a5a80"], [372, "#b86a8c", "#5a3a78"], [432, "#62407f", "#231b4e"]].forEach(([y, top, low], l) => {
+    const bumps = [];
+    for (let x = -60; x < OW + 60;) { const r = rnd(x + l * 77, 34, 80); bumps.push([x, y + r * .35, r]); x += r * 1.1; }
+    const puff = dy => { c.beginPath(); for (const [x, cy, r] of bumps) { c.moveTo(x + r, cy + dy); c.arc(x, cy + dy, r, 0, 7); } c.rect(0, y + 24, OW, OH); c.fill(); };
+    c.fillStyle = "rgba(255,238,196,.85)"; puff(-3);                            // the sun on every crest
+    g = c.createLinearGradient(0, y - 60, 0, OH); g.addColorStop(0, top); g.addColorStop(1, low);
+    c.fillStyle = g; puff(0);
+  });
+  c.save(); c.translate(300, 150); c.rotate(-.22);
+  c.fillStyle = "#fff"; c.beginPath(); c.moveTo(70, 0); c.lineTo(-50, -26); c.lineTo(-30, 0); c.fill();
+  c.fillStyle = "#c9c2d8"; c.beginPath(); c.moveTo(70, 0); c.lineTo(-50, 22); c.lineTo(-30, 0); c.fill();
+  c.restore();
+}
+
+function sketch(c) {                                   // white paper, a road in pencil
+  c.fillStyle = "#dcd8cc"; c.fillRect(0, 0, OW, OH);
+  c.strokeStyle = "rgba(30,30,40,.92)"; c.lineWidth = 2.8; c.lineCap = c.lineJoin = "round";
+  const line = (f, n, steps = 24) => wobbly(c, [...Array(steps + 1)].map((_, i) => f(i / steps)), n);
+  const hz = 262, hill = x => x < 420 ? 120 * Math.sin(x / 420 * Math.PI) : x > 600 ? 84 * Math.sin((x - 600) / 440 * Math.PI) : 0;
+  line(k => [k * OW, hz - hill(k * OW)], 1, 60);                                // the horizon and its two hills
+  const road = (k, side) => [560 + 150 * Math.sin((1 - k) * 2.6) * (1 - k) + side * 210 * (1 - k) ** 1.4, lerp(OH + 10, hz + 2, k)];
+  line(k => road(k, -1), 11); line(k => road(k, 1), 21);
+  for (let i = 0; i < 7; i++) line(k => road((i + .2 + .45 * k) / 7.5, 0), 40 + i, 3);    // the dashes down its middle
+  line(k => [840 + 38 * Math.cos(k * 6.4), 104 + 38 * Math.sin(k * 6.4)], 80);            // a sun
+  for (let i = 0; i < 10; i++) { const a = i * .628; wobbly(c, [[840 + 50 * Math.cos(a), 104 + 50 * Math.sin(a)], [840 + 70 * Math.cos(a), 104 + 70 * Math.sin(a)]], 90 + i); }
+  c.lineWidth = 1.6; c.strokeStyle = "rgba(30,30,40,.55)";                                // hatching in the hills' shade
+  for (let x = 24; x < OW; x += 13) { const h = hill(x); if (h > 16) wobbly(c, [[x, hz - h + 8], [x - .3 * h, hz - h + 8 + .55 * h]], 100 + x); }
+  for (let i = 0; i < 26; i++) { const x = rnd(i, 0, OW), y = rnd(i + 30, hz + 20, OH); if (Math.abs(x - road((OH - y) / (OH - hz), 0)[0]) > 260 * (y - hz) / 230 + 30) wobbly(c, [[x, y], [x + 16, y - 3], [x + 30, y + 1]], 200 + i); }   // grass
+}
+
+const WORLDS = [                                       // what the window shows on each flash, and the colour it throws into the room
+  { paint: ink, rgb: [236, 228, 210] }, { paint: neon, rgb: [255, 70, 180] }, { paint: pixel, rgb: [110, 180, 255] },
+  { paint: paper, rgb: [255, 150, 110] }, { paint: flight, rgb: [255, 190, 90] }, { paint: sketch, rgb: [255, 255, 248] },
+];
+
+// ---------------------------------------------------------------- the ordinary evening outside, and the glass
+
+/** The shops across the street at blue hour, out of focus. */
+function street() {
+  const c = sheet(OW, OH), soft = sheet(OW, OH);
+  for (let x = -60, i = 0; x < OW; i++) {
+    const w = rnd(i, 260, 400), tone = rnd(i + 40, 12, 19), hue = rnd(i + 20, 212, 245);
+    c.fillStyle = `hsl(${hue},18%,${tone}%)`; c.fillRect(x, 0, w, OH);
+    for (let wx = x + 34; wx < x + w - 100; wx += 118) {                        // the windows upstairs
+      const on = hash(i * 31 + wx) > .5;
+      c.fillStyle = `hsl(${hue},20%,${tone + 6}%)`; c.fillRect(wx - 8, 6, 86, 152);
+      c.fillStyle = on ? `rgb(255,${rnd(wx, 176, 210) | 0},${rnd(wx + 1, 96, 140) | 0})` : "#1b2440"; c.fillRect(wx, 14, 70, 136);
+      if (on) { c.fillStyle = "rgba(120,50,20,.5)"; c.fillRect(wx, 14, 18, 136); c.fillRect(wx + 52, 14, 18, 136); }
+      c.fillStyle = `hsl(${hue},18%,${tone - 4}%)`; c.fillRect(wx + 33, 14, 4, 136); c.fillRect(wx, 78, 70, 4);
+    }
+    c.fillStyle = `hsl(${hue},22%,${tone - 5}%)`; c.fillRect(x, 178, w, 40);    // the board over the shop
+    const kind = hash(i + 50), glow = kind > .45 ? "255,196,124" : kind > .2 ? "120,205,210" : null;
+    c.fillStyle = glow ? `rgb(${glow})` : "#131a2e"; c.fillRect(x + 22, 232, w - 50, 268);
+    if (glow) {
+      c.fillStyle = "rgba(40,20,10,.5)";                                        // its shelves and what it sells, against the light
+      for (const sy of [322, 404, 486]) {
+        c.fillRect(x + 28, sy, w - 62, 5);
+        for (let k = x + 40, n = sy; k < x + w - 70; n++) { const iw = rnd(i * 9 + n, 12, 30), ih = rnd(i * 7 + n, 16, 54); c.fillRect(k, sy - ih, iw, ih); k += iw + rnd(i * 5 + n, 6, 24); }
+      }
+      c.fillStyle = `rgba(${glow},.85)`; c.fillRect(x + 44, 192, w - 94, 12);
+    }
+    c.fillStyle = `hsl(${hue},18%,${tone - 6}%)`; c.fillRect(x + w / 2 - 3, 232, 6, 268); c.fillRect(x + w - 6, 0, 6, OH);
+    x += w;
+  }
+  c.fillStyle = "#0a0d18"; c.beginPath(); c.roundRect(560, 424, 420, 120, 26); c.moveTo(640, 430); c.lineTo(690, 372); c.lineTo(870, 372); c.lineTo(930, 430); c.fill();   // a parked car
+  c.fillStyle = "#27324f"; c.beginPath(); c.moveTo(660, 426); c.lineTo(698, 382); c.lineTo(776, 382); c.lineTo(776, 426); c.moveTo(788, 426); c.lineTo(788, 382); c.lineTo(862, 382); c.lineTo(904, 426); c.fill();
+  c.fillStyle = "rgba(180,200,255,.35)"; c.fillRect(694, 372, 174, 3);
+  wash(c, 972, 456, 46, "rgba(255,70,40,.9)"); c.fillStyle = "#ff5a3c"; c.fillRect(960, 448, 20, 14);   // its tail light
+  c.fillStyle = "#080a12"; c.fillRect(300, 66, 9, OH); c.fillRect(300, 62, 44, 7);   // the street lamp
+  wash(c, 344, 78, 210, "rgba(255,210,160,.6)");
+  c.fillStyle = "#fff0d0"; c.beginPath(); c.ellipse(344, 72, 14, 8, 0, 0, 7); c.fill();
+  c.fillStyle = "rgba(60,80,130,.2)"; c.fillRect(0, 0, OW, OH);                 // the wet air
+  soft.filter = "blur(3.5px)"; soft.drawImage(c.canvas, 0, 0);
+  return soft.canvas;
+}
+
+/** Rain standing on the glass, and mist along the sill. */
+function drops() {
+  const c = sheet(OW, OH);
+  for (let i = 0; i < 260; i++) {
+    const x = rnd(i, 0, OW), y = rnd(i + 300, 0, OH), r = rnd(i + 600, 1.2, 4.2);
+    c.fillStyle = "rgba(190,215,255,.09)"; c.beginPath(); c.ellipse(x, y, r, r * 1.25, 0, 0, 7); c.fill();
+    c.strokeStyle = "rgba(235,244,255,.4)"; c.lineWidth = 1; c.beginPath(); c.arc(x, y, r * .8, .4, 2.2); c.stroke();   // the light each one holds at its foot
+  }
+  const g = c.createLinearGradient(0, OH - 90, 0, OH);
+  g.addColorStop(0, "rgba(170,190,220,0)"); g.addColorStop(1, "rgba(170,190,220,.16)");
+  c.fillStyle = g; c.fillRect(0, OH - 90, OW, 90);
+  return c.canvas;
+}
+
+// ---------------------------------------------------------------- the room, painted once as the window's light finds it
+
+const far = x => Math.abs(x - VX) / 660;               // how much nearer a thing on a side wall is than the corner of the window wall
+const up = (x, y) => VY + (y - VY) * far(x);            // a height at that corner, followed along the side wall to x
+
+/** The left wall and its shelves (the right wall is this one, mirrored). */
+function shelves(c, seed) {
+  const g = c.createLinearGradient(300, 0, 0, 0);
+  g.addColorStop(0, "#66503c"); g.addColorStop(.5, "#3a2c20"); g.addColorStop(1, "#1a130d");
+  c.fillStyle = g; c.beginPath(); c.moveTo(301, 0); c.lineTo(0, 0); c.lineTo(0, up(0, G)); c.lineTo(301, G); c.fill();
+  c.strokeStyle = "rgba(0,0,0,.3)"; c.lineWidth = 2; c.beginPath();
+  for (let y = -220; y < G; y += 58) { c.moveTo(300, y); c.lineTo(0, up(0, y)); }
+  c.stroke();
+  const quad = (x, w, top, low) => { c.beginPath(); c.moveTo(x, up(x, low)); c.lineTo(x - w, up(x - w, low)); c.lineTo(x - w, up(x - w, top)); c.lineTo(x, up(x, top)); c.fill(); };
+  for (const y0 of [140, 285, 430, 575]) {
+    for (let x = 284, i = 0; x > 8; i++) {                                      // books, jars and boxes, from the corner toward us
+      const n = seed + y0 * 7 + i * 13, f = far(x), w = rnd(n, 11, 30) * f, h = rnd(n + 1, 40, 104);
+      if (hash(n + 2) < .82) {
+        c.fillStyle = `hsl(${rnd(n + 3, 8, 48)},${rnd(n + 4, 14, 40)}%,${rnd(n + 5, 18, 42)}%)`; quad(x, w, y0 - h, y0);
+        c.fillStyle = "rgba(255,255,255,.45)"; quad(x, 1.6 * f, y0 - h, y0);    // the edge that faces the window
+        if (hash(n + 6) > .6) { c.fillStyle = "rgba(255,240,210,.35)"; quad(x - w * .25, w * .5, y0 - h * .7, y0 - h * .55); }
+      }
+      x -= w + rnd(n + 7, 1, 12) * f;
+    }
+    c.fillStyle = "#7a6450"; quad(292, 292, y0, y0 + 5); c.fillStyle = "#2a1f16"; quad(292, 292, y0 + 5, y0 + 13);
+  }
+}
+
+function room() {
+  const c = sheet(W, RH);
+  c.fillStyle = "#18120d"; c.fillRect(300, 0, 1320, G);                         // the window wall, which its own light barely touches
+  c.fillStyle = "rgba(0,0,0,.3)"; for (let x = 300; x < 1620; x += 66) c.fillRect(x, 0, 2, G);
+  c.save(); c.beginPath(); c.rect(300, 0, 1320, G); c.clip();
+  wash(c, 960, 364, 820, "rgba(255,255,255,.15)");
+  c.restore();
+  c.fillStyle = "#120d09"; c.fillRect(300, 640, 1320, 60); c.fillStyle = "rgba(255,255,255,.12)"; c.fillRect(300, 640, 1320, 2);
+  c.fillStyle = "#2c2119"; c.fillRect(414, 92, 1092, 524);                      // the window's frame
+  c.fillStyle = "#4a3a2c"; c.fillRect(400, 610, 1120, 8); c.fillStyle = "#231a13"; c.fillRect(408, 618, 1104, 18);
+  c.fillStyle = "#231a13"; c.fillRect(330, 240, 64, 84); c.fillStyle = "#3d3226"; c.fillRect(338, 248, 48, 68);     // a small frame, a rule and scissors hung either side
+  c.fillStyle = "#0c0806"; c.fillRect(1540, 210, 12, 250);
+  c.strokeStyle = "#0c0806"; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.arc(1578, 330, 11, 0, 7); c.moveTo(1611, 330); c.arc(1600, 330, 11, 0, 7); c.moveTo(1581, 320); c.lineTo(1601, 240); c.moveTo(1597, 320); c.lineTo(1578, 240); c.stroke();
+  shelves(c, 0);
+  c.save(); c.translate(W, 0); c.scale(-1, 1); shelves(c, 500); c.restore();
+  for (const x of [300, 1620]) {                                                // the corners keep their shadow
+    const g = c.createLinearGradient(x - 50, 0, x + 50, 0);
+    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(.5, "rgba(0,0,0,.5)"); g.addColorStop(1, "rgba(0,0,0,0)");
+    c.fillStyle = g; c.fillRect(x - 50, 0, 100, G);
+  }
+  for (const r of [...TOPS, PANE]) c.clearRect(...r);                           // the glass
+  c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = 2;
+  for (const [x, y, w, h] of [...TOPS, PANE]) c.strokeRect(x - 1, y - 1, w + 2, h + 2);   // the light on the edges of the frame
+  c.fillStyle = "rgba(255,255,255,.75)"; c.fillRect(440, 609, 1040, 3);
+  return c.canvas;
+}
+
+/** A sheet lit in one colour: the room as light of that colour would show it. */
+function tinted(img, rgb) {
+  const c = sheet(W, RH);
+  c.drawImage(img, 0, 0);
+  c.globalCompositeOperation = "multiply"; c.fillStyle = `rgb(${rgb})`; c.fillRect(0, 0, W, RH);
+  c.globalCompositeOperation = "destination-in"; c.drawImage(img, 0, 0);
+  return c.canvas;
+}
+
+const PEOPLE = [                                       // from in here everyone walks right: where at t0, pixels a second, feet line (under the sill), height
+  { x0: 330, v: 430, t0: 0, y: 735, h: 500, ph: 0, umbrella: 1, long: 1 },
+  { x0: 300, v: 455, t0: 2.5, y: 742, h: 520, ph: 2, bag: 1, hat: 1 },
+  { x0: 240, v: 470, t0: 4.3, y: 730, h: 480, ph: 4.1, pocket: 1, hood: 1, long: 1 },
+  { x0: 200, v: 440, t0: 5.2, y: 748, h: 510, ph: 1, umbrella: 1 },
+];
+
+let dusk, glass, dim, warm, film;
+const wall = sheet(W, RH), S = sheet(), R = sheet(), folk = sheet(OW / 2, OH / 2);
+
+function build() {
+  dusk = street(); glass = drops();
+  const lit = room(), d = sheet(W, RH);
+  d.drawImage(lit, 0, 0);                                                       // the room at dusk: its own shape in black, and a little of the evening on it
+  d.globalCompositeOperation = "source-in"; d.fillStyle = "#030305"; d.fillRect(0, 0, W, RH);
+  d.globalCompositeOperation = "lighter"; d.globalAlpha = .8; d.drawImage(tinted(lit, [120, 150, 220]), 0, 0);
+  dim = d.canvas; warm = tinted(lit, WARM);
+  for (const w of WORLDS) { const c = sheet(OW, OH); w.paint(c); w.view = c.canvas; w.room = tinted(lit, w.rgb); }
+  film = lens({ ground: G, eye: VY, rain: 0, joint: 0, wet: .75, floor: [.02, .012, .007], glow: 1.6, bloom: .9, halo: .6, grain: .055, vig: .75, shade: [.9, 1, 1.12], light: [1.06, 1, .92] });
+}
+
+// ---------------------------------------------------------------- what moves
+
+/** The flash that is on at T: which world, how long ago, how much of it is left (e), and its white-hot first instant. */
+const flashAt = T => {
+  const i = FLASH.findLastIndex(at => T >= at);
+  if (i < 0) return null;
+  const age = T - FLASH[i], e = 1 - ease(ramp(age, .2, .5));
+  return e > 0 ? { i, age, e, hot: 1 - ramp(age, 0, .1) } : null;
+};
+/** The lamps come on just before the cut, the way old bulbs do. */
+const lampOn = t => t < 7.2 ? 0 : t < 7.25 ? .7 : t < 7.31 ? 0 : t < 7.35 ? .9 : t < 7.39 ? .2 : lerp(.75, 1, ramp(t, 7.39, 7.55));
+const tone = (light, k, tint = [1, 1, 1]) => `rgb(${light.map((v, i) => Math.min(255, v * k * tint[i]) | 0)})`;
+
+function pendants(c, on) {
+  LAMPS.forEach((x, i) => {
+    const y = 236;
+    c.strokeStyle = "#050404"; c.lineWidth = 4; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, y); c.stroke();
+    if (on[i] > 0) wash(c, x, y + 56, 340, `rgba(255,190,110,${.5 * on[i]})`);
+    c.fillStyle = "#060404"; c.beginPath(); c.moveTo(x - 76, y + 52); c.quadraticCurveTo(x - 60, y - 3, x, y - 8); c.quadraticCurveTo(x + 60, y - 3, x + 76, y + 52); c.fill();
+    if (on[i] > 0) { c.fillStyle = `rgba(255,244,214,${on[i]})`; c.beginPath(); c.ellipse(x, y + 53, 50, 10, 0, 0, 7); c.fill(); }
+  });
+}
+
+// What stands on the bench: each is drawn upright, and again upside down from its own foot for the varnish to mirror.
+const puss = (c, T) => { c.save(); c.translate(474, 762); c.scale(-2.3, 2.3); cat(c, 0, 0, T, 0); c.restore(); };
+function plant(c) {
+  c.fillStyle = "#0b0806"; c.beginPath(); c.moveTo(1410, 670); c.lineTo(1470, 670); c.lineTo(1462, 726); c.lineTo(1418, 726); c.fill();
+  c.strokeStyle = "#08120c"; c.lineWidth = 9; c.lineCap = "round";
+  for (let i = 0; i < 9; i++) {
+    const a = -1.57 + (i - 4) * .3, r = rnd(i, 70, 122);
+    c.beginPath(); c.moveTo(1440, 674); c.quadraticCurveTo(1440 + Math.cos(a) * r * .5, 674 - r * .9, 1440 + Math.cos(a) * r, 674 + Math.sin(a) * r * .75 + 14); c.stroke();
+  }
+}
+function books(c, T, st) {
+  for (const [x, y, w, h, col] of [[978, 750, 118, 20, "#1d0b0a"], [988, 730, 100, 17, "#0a1c1b"]]) {
+    c.fillStyle = col; c.fillRect(x, y - h, w, h); c.fillStyle = tone(st.light, .4); c.fillRect(x, y - h, w, 2);
+  }
+}
+/** A sheet of paper lying on the bench with a road pencilled on it, and the pencil. */
+function page(c, T, st) {
+  const P = [[1140, 884], [1430, 876], [1530, 968], [1180, 980]];
+  const at = (u, v) => [lerp(lerp(P[0][0], P[1][0], u), lerp(P[3][0], P[2][0], u), v), lerp(lerp(P[0][1], P[1][1], u), lerp(P[3][1], P[2][1], u), v)];
+  c.fillStyle = tone(st.light, .4); c.beginPath(); P.forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](x, y)); c.fill();
+  c.strokeStyle = "rgba(14,14,24,.6)"; c.lineWidth = 1.6; c.lineCap = c.lineJoin = "round";
+  for (const side of [-1, 1]) {
+    c.beginPath();
+    for (let k = 0; k <= 10; k++) c[k ? "lineTo" : "moveTo"](...at(.5 + .16 * Math.sin(k * .5) * (1 - k / 10) + side * .15 * (1 - k / 10 * .85), 1 - k / 10 * .8));
+    c.stroke();
+  }
+  c.lineWidth = 7; c.strokeStyle = tone(st.light, .5, [1, .8, .3]); c.beginPath(); c.moveTo(1068, 946); c.lineTo(1196, 918); c.stroke();
+  c.strokeStyle = tone(st.light, .6, [1, .85, .7]); c.beginPath(); c.moveTo(1196, 918); c.lineTo(1206, 916); c.stroke();
+}
+function hero(c, T, st) {
+  c.globalAlpha = 1;
+  c.fillStyle = "rgba(0,0,0,.5)"; c.beginPath(); c.ellipse(JAR.x, JAR.y, 84, 9, 0, 0, 7); c.fill();
+  for (let i = 0; i < 7; i++) {                                                 // motes rising off the spark
+    const k = (T * .4 + hash(i)) % 1;
+    c.fillStyle = `rgba(255,205,130,${.55 * st.appear * Math.sin(Math.PI * k)})`;
+    c.fillRect(st.sx + (hash(i + 9) - .5) * 70 + 5 * Math.sin(T * 3 + i), st.sy - k * 96, 2.5, 2.5);
+  }
+  spark(c, st.sx, st.sy, st.r, T);
+  c.globalAlpha = .7 * st.appear; jar(c, JAR.x, JAR.y, JAR.w, JAR.h);
+  if (st.e > 0) { c.globalCompositeOperation = "lighter"; c.globalAlpha = .5 * st.e; jar(c, JAR.x, JAR.y, JAR.w, JAR.h); c.globalCompositeOperation = "source-over"; }   // the glass catches every flash
+  c.globalAlpha = 1;
+}
+const PROPS = [[726, plant], [762, puss], [750, books], [0, page], [JAR.y, hero]];   // each with the line it stands on (0: it lies flat, nothing to mirror)
+
+function draw(T) {
+  const f = flashAt(T), e = f ? f.e : 0, on = LAMPS.map((_, i) => lampOn(T - i * .05)), lamp = (on[0] + on[1] + on[2]) / 3;
+  const a = ease(ramp(T, .3, 1.7));                                             // the room comes out of the dark after the spark does
+  const s = 1 + .06 * T / 7.6 + .1 * ease(ramp(T, 5.4, 7.6)) + (f ? .012 * (1 - ramp(f.age, 0, .3)) ** 2 : 0);   // the camera moves in, faster as the flashes do
+  const q = 1.15 / (1 + .75 * (s - 1));                                         // the street is far away: it grows less than the window
+  const light = AMB.map((v, i) => (v + (f ? WORLDS[f.i].rgb[i] * e : 0) + WARM[i] * lamp * .8) * a);
+  const dart = f ? Math.sin(Math.PI * ramp(f.age, 0, .45)) : 0, rattle = f ? 1 - ramp(f.age, 0, .5) : 0, appear = ease(ramp(T, -.2, .6));
+  const st = {                                                                  // the spark jumps toward every flash, and shrinks when the lamps find it
+    e, light, appear, r: (8.5 + 5 * dart - 1.5 * lamp) * appear,
+    sx: JAR.x + 3 * Math.sin(T * 31) + 2 * Math.sin(T * 53) + 20 * dart + 5 * rattle * Math.sin(T * 91),
+    sy: HOME + 2.5 * Math.sin(T * 27 + 1) + 2 * Math.cos(T * 41) - 46 * dart + 10 * lamp,
+  };
+
+  // the window wall, as it stands: the street or another world behind the glass, then the room around it
+  const c = wall;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; c.clearRect(0, 0, W, RH);
+  const through = img => c.drawImage(img, OX + OW / 2 * (1 - q), OY + OH / 2 * (1 - q), OW * q, OH * q);
+  through(dusk);
+  folk.canvas.width = OW / 2; folk.fillStyle = "rgba(0,0,0,.004)"; folk.fillRect(0, 0, 1, 1);   // the corner dot: a sheet that gets nothing visible drawn on it is handed on with its last picture
+  folk.setTransform(.5, 0, 0, .5, -OX / 2, -OY / 2);
+  for (const p of PEOPLE) walker(folk, p, T);
+  c.drawImage(folk.canvas, OX, OY, OW, OH);
+  c.strokeStyle = "rgba(190,210,255,.13)"; c.lineWidth = 1.5; c.beginPath();    // rain in the street
+  for (let i = 0; i < 50; i++) {
+    const fall = T * rnd(i, 1.5, 2.4) + hash(i + 70), y = OY - 60 + (fall % 1) * (OH + 60), x = OX + hash(i * 31 + Math.floor(fall) * 17) * OW, len = rnd(i + 210, 28, 60);
+    c.moveTo(x, y); c.lineTo(x - .1 * len, y + len);
+  }
+  c.stroke();
+  if (f) {
+    c.globalAlpha = e; through(WORLDS[f.i].view); c.globalAlpha = 1;
+    if (f.hot > 0) { c.globalCompositeOperation = "lighter"; c.fillStyle = `rgba(255,255,255,${.7 * f.hot})`; c.fillRect(...OUT); c.globalCompositeOperation = "source-over"; }
+  }
+  c.drawImage(glass, OX, OY);
+  for (let i = 0; i < 10; i++) {                                                // drops finding their way down the pane
+    const k = (T * rnd(i, .04, .11) + hash(i + 5)) % 1, x = OX + rnd(i + 20, 20, OW - 20), y = OY + k * OH;
+    const g = c.createLinearGradient(0, y - 70, 0, y);
+    g.addColorStop(0, "rgba(200,220,255,0)"); g.addColorStop(1, "rgba(200,220,255,.22)");
+    c.strokeStyle = g; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y - 70); c.lineTo(x, y); c.stroke();
+    c.fillStyle = "rgba(225,238,255,.5)"; c.beginPath(); c.ellipse(x, y, 2.6, 4, 0, 0, 7); c.fill();
+  }
+  c.drawImage(dim, 0, 0);
+  c.globalCompositeOperation = "lighter";
+  if (f) { c.globalAlpha = e; c.drawImage(WORLDS[f.i].room, 0, 0); }            // the flash, on everything that faces the window
+  if (lamp > 0) { c.globalAlpha = .85 * lamp; c.drawImage(warm, 0, 0); }
+  c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
+  c.save(); c.beginPath(); c.rect(0, 0, W, G); c.clip();                        // light is added only above the bench: added below, it would hide what the bench mirrors
+  wash(c, st.sx, st.sy, 330, `rgba(255,160,70,${.2 * appear})`);                // the spark's own light on the wall behind it
+  pendants(c, on);
+  c.restore();
+
+  // the picture: the wall, the bench's boards, what stands on the bench, dust in the light
+  const view = (c, foot) => foot === undefined ? c.setTransform(s, 0, 0, s, VX * (1 - s), FY * (1 - s)) : c.setTransform(s, 0, 0, -s, VX * (1 - s), FY * (1 - s) + 2 * foot * s);
+  S.setTransform(1, 0, 0, 1, 0, 0); S.globalCompositeOperation = "source-over"; S.globalAlpha = 1; S.clearRect(0, 0, W, H);
+  view(S); S.globalAlpha = a; S.drawImage(wall.canvas, 0, 0);
+  S.strokeStyle = "rgba(0,0,0,.3)"; S.lineWidth = 2; S.beginPath();
+  for (let x = 355; x < 1620; x += 110) { S.moveTo(x, G); S.lineTo(VX + (x - VX) * 4.2, G + 640); }
+  S.stroke(); S.fillStyle = "rgba(0,0,0,.7)"; S.fillRect(300, G - 2, 1320, 5);
+  wash(S, JAR.x, JAR.y + 10, 260, `rgba(255,150,60,${.13 * appear})`, .3);
+  for (const [, prop] of PROPS) { S.globalAlpha = a; prop(S, T, st); }
+  S.fillStyle = tone(light, 1);
+  for (let i = 0; i < 40; i++) {
+    const r = rnd(i + 90, 1, 2.2);
+    S.globalAlpha = rnd(i + 130, .15, .5);
+    S.fillRect(rnd(i, 320, 1600) + 26 * Math.sin(T * .31 + i), rnd(i + 50, 120, 680) + 16 * Math.sin(T * .23 + i * 2.1) - 4 * T, r, r);
+  }
+
+  // what the bench mirrors: the wall turned over at its foot, and each thing on the bench at its own
+  R.setTransform(1, 0, 0, 1, 0, 0); R.globalCompositeOperation = "source-over"; R.globalAlpha = 1; R.fillStyle = "#000"; R.fillRect(0, 0, W, H);
+  view(R, G); R.globalAlpha = a; R.drawImage(wall.canvas, 0, 0);
+  for (const [foot, prop] of PROPS) if (foot) { view(R, foot); R.globalAlpha = a; prop(R, T, st); }
+  film(T, S, R, { ground: FY + (G - FY) * s, eye: FY + (VY - FY) * s, zoom: s });
+}
+
+window.film = {
+  duration: 7.6,
+  ready: Promise.resolve().then(() => { build(); draw(0); }),
+  frame: t => draw(t),
+};
+</script>
+</body></html>

@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/door-open",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/door-open",
+  "name": {
+    "en": "Door Opening",
+    "es": "Puerta abriéndose",
+    "ja": "ドアを開ける",
+    "ko": "문 열림",
+    "zh-CN": "开门"
+  },
+  "about": "An apartment door opening, for an entrance or coming home.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "door",
+    "home",
+    "entrance"
+  ],
+  "durationMs": 4495,
+  "files": [
+    "community-sound-door-open.m4a",
+    "waves/community-sound-door-open.png"
+  ]
+}

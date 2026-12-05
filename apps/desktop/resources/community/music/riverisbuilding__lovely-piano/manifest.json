@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/lovely-piano",
+  "category": "music",
+  "pack": "riverisbuilding/music",
+  "itemId": "music/lovely-piano",
+  "name": {
+    "en": "Lovely Piano Song",
+    "es": "Canción de piano",
+    "ja": "やさしいピアノ曲",
+    "ko": "사랑스러운 피아노",
+    "zh-CN": "温柔钢琴曲"
+  },
+  "about": "A gentle piano piece for family, memories and warm stories.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "piano",
+    "warm",
+    "emotional"
+  ],
+  "durationMs": 95900,
+  "files": [
+    "community-music-lovely-piano.m4a",
+    "waves/community-music-lovely-piano.png"
+  ]
+}

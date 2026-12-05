@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-synth-war-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-synth-war-whapper808",
+  "name": {
+    "en": "Synth ( war# ) @whapper808",
+    "zh-CN": "Synth ( war# ) @whapper808",
+    "ja": "Synth ( war# ) @whapper808",
+    "ko": "Synth ( war# ) @whapper808",
+    "es": "Synth ( war# ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 13710,
+  "files": [
+    "community-sound-ganda-synth-war-whapper808.m4a",
+    "waves/community-sound-ganda-synth-war-whapper808.png"
+  ]
+}

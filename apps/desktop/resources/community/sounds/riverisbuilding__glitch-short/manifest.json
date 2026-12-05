@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/glitch-short",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/glitch-short",
+  "name": {
+    "en": "Short Glitch",
+    "es": "Glitch corto",
+    "ja": "短いグリッチ",
+    "ko": "짧은 글리치",
+    "zh-CN": "短故障"
+  },
+  "about": "A short digital glitch for a cut or a flicker on screen.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "glitch",
+    "digital",
+    "cut"
+  ],
+  "durationMs": 1217,
+  "files": [
+    "community-sound-glitch-short.m4a",
+    "waves/community-sound-glitch-short.png"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "openfilm/notion",
+  "category": "connectors",
+  "title": "Notion",
+  "description": "Scripts and shot lists from Notion: the agent reads your pages and writes back what it made.",
+  "author": "Deducia Inc."
+}

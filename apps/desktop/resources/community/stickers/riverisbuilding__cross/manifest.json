@@ -1,0 +1,27 @@
+{
+  "id": "riverisbuilding/cross",
+  "category": "stickers",
+  "pack": "riverisbuilding/stickers",
+  "itemId": "sticker/cross",
+  "name": {
+    "en": "Cross",
+    "es": "Cruz",
+    "ja": "バツ",
+    "ko": "엑스",
+    "zh-CN": "打叉"
+  },
+  "about": "A red marker cross. For wrong answers, cons and don'ts.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "cross",
+    "no",
+    "handdrawn"
+  ],
+  "durationMs": 3000,
+  "files": [
+    "files/sticker.html",
+    "files/sticker.png",
+    "saved.json"
+  ]
+}

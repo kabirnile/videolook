@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html, body { margin: 0; background: #000; overflow: hidden }</style></head>
+<body>
+<script type="module">
+// World 5, the pixel world: the spark drops onto START and runs a side-scroller. The game itself is pixel.js.
+import { L, W, H, ramp, sheet, lens } from "./kit.js";
+import { game } from "./pixel.js";
+
+const START = 48, GO = L[8][1][1], LEVEL = L[9][1][1];
+const film = lens({ glow: 0, bloom: .35, halo: .2, grain: .04, vig: .4, rain: 0, wet: 0 });
+const S = sheet();
+S.imageSmoothingEnabled = false;
+
+function draw(T) {
+  S.drawImage(game(T).canvas, 0, 0, W, H);
+  const hit = t => T >= t ? 1 - ramp(T, t, t + .3) : 0;                 // the picture jumps on the button and on the level
+  film(T, S, null, { expo: 1.05 + .4 * hit(GO) + .3 * hit(LEVEL) });
+}
+
+window.film = { duration: 7.8, ready: Promise.resolve().then(() => draw(START)), frame: t => draw(START + t) };
+</script>
+</body></html>

@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/city-run",
+  "category": "music",
+  "pack": "riverisbuilding/music",
+  "itemId": "music/city-run",
+  "name": {
+    "en": "City Run",
+    "es": "Carrera urbana",
+    "ja": "シティ・ラン",
+    "ko": "시티 런",
+    "zh-CN": "城市追逐"
+  },
+  "about": "A short, tense chase cue for action, hurry and pursuit.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "tension",
+    "chase",
+    "action"
+  ],
+  "durationMs": 34700,
+  "files": [
+    "community-music-city-run.m4a",
+    "waves/community-music-city-run.png"
+  ]
+}

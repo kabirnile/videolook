@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/glitch-growl",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/glitch-growl",
+  "name": {
+    "en": "Growl Glitch",
+    "es": "Glitch gruñido",
+    "ja": "うなるグリッチ",
+    "ko": "으르렁 글리치",
+    "zh-CN": "低吼故障"
+  },
+  "about": "A growling digital glitch for tech, horror or a broken screen.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "glitch",
+    "digital",
+    "distortion"
+  ],
+  "durationMs": 20000,
+  "files": [
+    "community-sound-glitch-growl.m4a",
+    "waves/community-sound-glitch-growl.png"
+  ]
+}

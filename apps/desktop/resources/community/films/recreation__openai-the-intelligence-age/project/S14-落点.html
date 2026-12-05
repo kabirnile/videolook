@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S14 落点</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S14 落点（原片 690–743 帧，2.25 秒）：白底黑水滴，镜头一路往左平移。水滴从上面落下或从下面升起，是被速度拉长的胶囊，
+// 落地那帧是尖头指着来路的水滴形，下一帧收成圆点：8 帧里胀到 1.2 倍再回来，同时往来路反弹 43–71 px。
+// 727 帧起四颗点绕最后落下的那颗转，顺着路径拉成弧，绕一圈后和它融成一个黑圆（火车的舷窗），一直长进 S15；
+// 730 帧起舷窗里出现火车，用自己的屏，以正中为锚，间距每帧 +0.315 px，跟着屏一起长大。
+// 技法：
+//   水滴    dropTemplate()：原片第 4 颗水滴（709–724）逐帧量的形状当模板，另外两颗只给落点、方向、落差、往回弹多少
+//           （DROPS），模板按落差缩放下落段、按回弹缩放落地段；和逐帧取形比只差 0.01–0.09
+//   旋涡    drawShapes：726 帧起四颗点绕最后落下的那颗转、融成舷窗，太自由，按帧取形（data/S14-swirl.json 的 shapes，
+//           make/b-drops.py 从原片逐帧取的）；最先那颗（S13 收成的点）和第 5 颗也在里面
+//   平移    panAt(f)：f 从平移开始（原片 674.71 帧）算起，853 px，61.32 帧，ease.landing
+//   火车    inked('S14-swirl') 的点挪到推近的屏上（rescreen）：以正中为锚，pushSpacing(PUSH_IN)：间距 1.92 起每帧 +0.315 px，
+//           和素材每帧量的屏一样；trueSize，白点。推近一直走到 S15
+import { stage, dots, frameOf, clamp, INK, PAPER } from './lib/core.js';
+import { inked } from './lib/footage.js';
+import { trueSize, rescreen, pushSpacing } from './lib/screen.js';
+import { panAt, drawShapes, dropTemplate, LANDS } from './lib/goo.js';
+
+const FIRST = 690, N = 54, TRAIN_FROM = 730, PAN_FROM = 674.71;
+
+const s = stage();
+let swirl, drop;
+// 用模板的三颗水滴：[落地那帧（原片）, 落点, 落下的方向, 落差 px, 往回弹 px]
+const DROPS = [[692, [1222.8, 375.3], Math.PI / 2, 375.3, 43.3], [704, [1480.6, 670.6], -Math.PI / 2, 409.4, 47.5],
+  [714, [1820.6, 607.4], Math.PI / 2, 607.4, 70]];
+const SWIRL = 726;               // 旋涡从这帧起，之后全按帧取形
+const ready = Promise.all([inked('S14-swirl').then((f) => { swirl = f; }), dropTemplate().then((d) => { drop = d; })]);
+
+window.film = {
+  duration: N / 24,
+  ready,
+  frame(t) {
+    const n = FIRST + clamp(frameOf(t), 0, N - 1), ctx = s.begin(PAPER);
+    const dx = panAt(n - PAN_FROM);
+    let shapes = swirl.meta.shapes[n];
+    if (n < SWIRL) for (const [land, at, dir, fall, recoil] of DROPS) {
+      const f = n - (land - LANDS);
+      if (f < 0) continue;
+      shapes = shapes.filter((sh) => Math.abs((sh[0] === 'balls' ? sh[1][0][0] : sh[1]) - at[0]) >= 60);
+      shapes = shapes.concat(drop.shapes(Math.min(f, drop.frames - 1), { at, dir, fall, recoil }));
+    }
+    drawShapes(ctx, shapes, dx, INK);
+    if (n < TRAIN_FROM) return;
+    const k = n - TRAIN_FROM;
+    dots(ctx, trueSize(ctx, rescreen(swirl.dots(k), swirl.screenOf(k).sx, pushSpacing(n - TRAIN_FROM))), PAPER);
+  },
+};
+</script>
+</body>
+</html>

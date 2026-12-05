@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/confirm",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/confirm",
+  "name": {
+    "en": "Confirm",
+    "es": "Confirmar",
+    "ja": "確認",
+    "ko": "확인",
+    "zh-CN": "确认"
+  },
+  "about": "A bright confirmation tone for something done or correct.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "confirm",
+    "success",
+    "ui"
+  ],
+  "durationMs": 294,
+  "files": [
+    "community-sound-confirm.m4a",
+    "waves/community-sound-confirm.png"
+  ]
+}

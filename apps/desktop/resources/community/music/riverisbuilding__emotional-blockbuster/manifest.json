@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/emotional-blockbuster",
+  "category": "music",
+  "pack": "riverisbuilding/music",
+  "itemId": "music/emotional-blockbuster",
+  "name": {
+    "en": "Emotional Blockbuster",
+    "es": "Épica emotiva",
+    "ja": "感動ブロックバスター",
+    "ko": "감동 블록버스터",
+    "zh-CN": "动人大片"
+  },
+  "about": "A big, emotional cinematic build for trailers and turning points.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "epic",
+    "cinematic",
+    "emotional"
+  ],
+  "durationMs": 128800,
+  "files": [
+    "community-music-emotional-blockbuster.m4a",
+    "waves/community-music-emotional-blockbuster.png"
+  ]
+}

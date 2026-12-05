@@ -1,0 +1,1450 @@
+{
+  "owner": "pic",
+  "name": "openfilm-5fqod",
+  "version": 2,
+  "title": "新手入门：安装完成后，第一步该做什么？",
+  "about": "安装好 VideoLook，却不知道从哪里开始？这篇文章带你认识 VideoLook 的基本界面，学会使用 AI 助手，完成第一次视频创作，并看看遇到配置问题或软件 Bug 时，AI 能帮我们做些什么。",
+  "language": "zh-CN",
+  "tags": [],
+  "license": "CC-BY-4.0",
+  "body": "## VideoLook 新手入门：安装完成后，第一步该做什么？\n\n折腾了半天，终于把 VideoLook 安装好了。\n\n打开软件，却发现不知道从哪里开始：左边是项目列表，中间可以和 AI 对话，右边还有画布和时间轴。看起来功能不少，但如果你既不会剪辑，也不懂编程，可能还是会有点无从下手。\n\n我的建议是：先别急着研究那些按钮。VideoLook 最有意思的地方，是你可以让 AI 帮你完成视频创作。与其一开始就学一大堆操作，不如先试着和它合作一次。\n\n### 01 先熟悉一下界面\n\nVideoLook 的主界面主要分为三个区域。\n\n左侧是项目导航，可以管理自己的项目；中间是 AI 对话区，你在这里描述需求、和 AI 沟通；右侧是编辑器，可以预览画面、查看时间轴和调整视频。\n\n![](pictures/b6a4011a85d944032ed17c8915272f9ff33ff4ec4d9cb757843a238c1524ba5f.jpg)\n\n【主界面全览】\n\n\n刚开始记住这三个区域就够了。大部分时候，你只需要在中间告诉 AI 想做什么，然后到右边看看它做出来的效果。\n\n### 02 认识你的 AI 助手\n\nVideoLook 不只是一个带聊天窗口的视频编辑软件。它可以让 AI 读取项目文件、运行命令、编辑文件，甚至直接完成视频制作。\n\n而且，它并不局限于某一个 AI。VideoLook 支持连接多种智能体，也可以切换不同的模型。你可以根据自己的使用习惯和实际需求，选择合适的智能体与模型。\n\n在界面中打开智能体和模型设置面板，就能看到当前可用的选项。这次实际看到的智能体包括 Codex、VideoLook、CodeBuddy 和 Google Antigravity，模型与思考强度也可以进一步选择。\n\n![](pictures/13c4d45322d0817e1230fae763b9cbd3d243bb5eb875465d2707f0911e8d028f.jpg)\n\n【智能体与模型设置面板】\n\n如果你暂时还不清楚它们有什么区别，也不用着急。先用已经配置好的智能体和模型完成任务，等熟悉了 VideoLook，再慢慢了解不同选择的特点。\n\n对话框里还有两个挺实用的小技巧：\n\n输入 `/`，可以查看可用的 Skills（技能）；输入 `@`，可以引用项目里的素材或当前画面时间点。这样在要求 AI 修改某个素材、调整某个片段时，就不用费劲描述半天了。\n\n![](pictures/189d0b15321ffb45a61baeef1f05777e16d832b656a067feb7e5ab25134a0f0d.jpg)\n\n【Skills 技能列表】\n\n![](pictures/8610bc8706dcf9e602649eba5ee8f5a4536c9e552d30bbfd2fe0b2220e614e14.jpg)\n\n【引用项目素材与时间点】\n\n### 03 不妨先让 AI 做一条小短片\n\n认识了界面，接下来最好亲手试一次。\n\n我没有一上来就做复杂的视频，而是新建了一个演示项目，让 AI 制作一条 8 秒的标题短片。\n\n给它的要求很简单：深色背景，中央显示「你好，VideoLook」，下面再加一行「我的第一次 AI 协作」，两行文字依次淡入，最后停留在画面上。\n\n需求发出去后，AI 就开始工作了。\n\n![](pictures/a02099d0208a309af2ee4461f7767bee2f696dd866e77f4e0efb07060a09f6a1.jpg)\n\n【发送需求，AI 开始执行】\n\n这次它实际读取了项目文件、运行了命令，还编辑了两个文件。完成后，右侧预览自动刷新，时间轴上也出现了对应的片段。\n\n![](pictures/de199a005eb294e90f6a1c4f9d17f2314bbe79c1d3e2cf822e59fce0f046efa3.jpg)\n\n【AI 对话与执行结果】\n\n整个过程不需要我手动编写代码，也没有自己去搭建动画。只要把想要的效果说清楚，AI 就能把它制作出来。\n\n![](pictures/9d8a922ae3684aa850d3aa30f5294ea8d19cfdc13d70f6bd0be91dc52800527e.jpg)\n\n【成片预览】\n\n这当然只是一个很简单的标题短片，但它足以让你感受到 VideoLook 的工作方式：你提出想法，AI 负责执行，你再根据实际效果决定是否需要修改。\n\n### 04 遇到问题，先让 AI 帮你看看\n\n刚开始使用 VideoLook，可能会遇到配置问题，也可能碰上软件本身的 Bug。\n\n我的经验是，先别急着到处搜索教程。可以把问题和完整报错交给 AI，让它检查原因。很多时候，它不仅能解释问题，还能帮你找到解决办法。\n\n这次使用过程中，我就遇到了两个不同的问题。\n\n第一个是命令行调用问题。当时我在 PowerShell 里直接运行 `VideoLook.exe`，没有得到预期的命令行输出，反而出现了缓存相关的报错。\n\n![](pictures/a8510641a810b62fcb0071a07f72de7d59e3054dde30c9e09e90e7582aa7a425.jpg)\n\n【技术排查用户提问】\n\n我把报错发给 AI，并要求它先做只读检查。它找到了原因：我用错了命令行入口，应该使用 `openfilm.cmd`。按照它给出的办法重新运行后，命令行就恢复正常了。\n\n![](pictures/90e0763b6363c3dee454c819593fddc1979bb30ef72a2b4a22b7db1360c8be0c.jpg)\n\n【AI技术排查过程】\n\n第二个问题更有意思：VideoLook 自己的导出功能出现了故障。\n\n当时导出 H.264 视频时，软件直接报错，预览虽然正常播放，却始终无法正常导出成片。\n\n我把报错和问题交给 AI，让它帮忙排查和修复。\n\n这一次，AI 没有只停留在分析原因，而是进一步检查了 VideoLook 的相关代码，找到了问题所在，修改了几个相关调用位置，并进行了实际测试。\n\n![](pictures/25fed7e1d95edf984f43f9196fdf5740700bfa04575f7effff96065fa79f6e34.jpg)\n\n【导出失败报错】\n\n修复后，命令行和软件界面里的导出功能都成功生成了视频，文件也通过了检查。\n\n![](pictures/5795eeb7bfb44aabd5298821216a7f0013c8b13900b7678043931a3f12022c74.jpg)\n\n【AI 修复过程及导出成功】\n\n目前，官方已经发布补丁修复了这个问题。\n\n这两个案例让我感受到，AI 助手的价值不只是回答问题。遇到普通的使用问题，它可以帮你分析原因、给出解决办法；遇到软件本身的 Bug，它甚至可以检查代码、尝试修复，再通过实际运行验证结果。\n\n当然，AI 给出的建议和修改结果仍然需要检查。不要只听它说「已经解决」，最终还是要看实际运行效果。\n\n### 05 导出视频，完成第一次创作\n\n预览效果满意之后，就可以试着把视频导出来了。\n\n点击编辑器右上角的「导出」，就能看到导出设置面板，可以选择视频类型、编码、画幅和分辨率等参数。\n\n![](pictures/1c1ed9e0b974591a9cca3c229cb6705a75cf671d3781794b39798a16b0d291b6.jpg)\n\n【导出设置面板】\n\n这次制作的标题短片，命令行和软件界面两种方式都成功导出了视频。导出后还检查了文件的分辨率、帧率和时长，结果与预期一致。\n\n![](pictures/9c808f89c2fee0a487ce372dd8f2fef0c4d6bf8b5b0de674f87c014b44d57e26.jpg)\n\n【配图：导出完成】\n\n至此，从提出需求、AI 制作、预览检查到导出成片，第一次完整的创作流程就走通了。\n\n### 写在最后\n\n如果你也是第一次接触 VideoLook，我想说的是：真的不用因为不懂剪辑、不懂代码，就觉得自己用不了它。\n\n先熟悉界面，试着和 AI 说说你想做什么。遇到不懂的问题，就把问题交给它分析；遇到软件 Bug，也可以让它尝试排查和修复。\n\n不必一开始就研究所有功能，更不需要什么都会了才开始创作。\n\n**先动手做起来，才是最好的开始。**",
+  "doc": {
+    "v": 1,
+    "blocks": [
+      {
+        "id": "224ac5de-bfc5-4db4-b38d-34272344758c",
+        "type": "heading",
+        "props": {
+          "level": 1,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "VideoLook 新手入门：安装完成后，第一步该做什么？",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "fdff9695-f1c0-493b-9e5e-aab4e04886a7",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "折腾了半天，终于把 VideoLook 安装好了。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "2ea2590a-4e99-4f13-8f29-5d0d75e29cc2",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "打开软件，却发现不知道从哪里开始：左边是项目列表，中间可以和 AI 对话，右边还有画布和时间轴。看起来功能不少，但如果你既不会剪辑，也不懂编程，可能还是会有点无从下手。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "93fb70f4-d510-4235-a45b-f48c6044ea12",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "我的建议是：先别急着研究那些按钮。VideoLook 最有意思的地方，是你可以让 AI 帮你完成视频创作。与其一开始就学一大堆操作，不如先试着和它合作一次。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "63219283-c495-4d4d-838b-80d4287a5cd1",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "01 先熟悉一下界面",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "5e7f9cd1-2748-44ac-a7ea-59a157878c16",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "VideoLook 的主界面主要分为三个区域。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "12f28e36-710e-402f-bd11-c95c552e3a96",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "左侧是项目导航，可以管理自己的项目；中间是 AI 对话区，你在这里描述需求、和 AI 沟通；右侧是编辑器，可以预览画面、查看时间轴和调整视频。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "2412c031-5203-4ec2-a3fe-4a7e7686e93b",
+        "type": "image",
+        "props": {
+          "url": "pictures/b6a4011a85d944032ed17c8915272f9ff33ff4ec4d9cb757843a238c1524ba5f.jpg",
+          "name": "01_主界面全览_新建的空项目.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "d754f778-0505-4aa4-a046-8e1faa643f69",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "【主界面全览】\n",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "db3c6afa-4bf9-430b-a19d-4526b7bb347f",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "刚开始记住这三个区域就够了。大部分时候，你只需要在中间告诉 AI 想做什么，然后到右边看看它做出来的效果。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "a3822689-c866-4f81-b4c2-1902fd732f55",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "02 认识你的 AI 助手",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "bf134527-ca82-48c2-88b2-b2ca2d8c2d91",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "VideoLook 不只是一个带聊天窗口的视频编辑软件。它可以让 AI 读取项目文件、运行命令、编辑文件，甚至直接完成视频制作。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "bfee7c48-b894-42f1-abec-540d5fa47f58",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "而且，它并不局限于某一个 AI。VideoLook 支持连接多种智能体，也可以切换不同的模型。你可以根据自己的使用习惯和实际需求，选择合适的智能体与模型。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "a48543cf-9e84-40e0-960f-cf548f0f024f",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "在界面中打开智能体和模型设置面板，就能看到当前可用的选项。这次实际看到的智能体包括 Codex、VideoLook、CodeBuddy 和 Google Antigravity，模型与思考强度也可以进一步选择。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "ca108b33-7fcb-4117-936e-3813c5d69635",
+        "type": "image",
+        "props": {
+          "url": "pictures/13c4d45322d0817e1230fae763b9cbd3d243bb5eb875465d2707f0911e8d028f.jpg",
+          "name": "03_智能体与模型设置面板.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "be17163f-c0f0-4a3d-a1bd-46b9b946b6a0",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "【智能体与模型设置面板】",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "b05e95d6-4d38-46c5-a6de-c7ba0204870f",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "f28a813a-eb4c-4d1a-97d5-3084fd0144e5",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "如果你暂时还不清楚它们有什么区别，也不用着急。先用已经配置好的智能体和模型完成任务，等熟悉了 VideoLook，再慢慢了解不同选择的特点。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "58a84559-4da8-4341-b5e6-d209dfabebb1",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "对话框里还有两个挺实用的小技巧：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "cfa24d4c-83ca-4998-9a87-9b788b3bcde3",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "输入 ",
+            "type": "text",
+            "styles": {}
+          },
+          {
+            "text": "/",
+            "type": "text",
+            "styles": {
+              "code": true
+            }
+          },
+          {
+            "text": "，可以查看可用的 Skills（技能）；输入 ",
+            "type": "text",
+            "styles": {}
+          },
+          {
+            "text": "@",
+            "type": "text",
+            "styles": {
+              "code": true
+            }
+          },
+          {
+            "text": "，可以引用项目里的素材或当前画面时间点。这样在要求 AI 修改某个素材、调整某个片段时，就不用费劲描述半天了。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "def26db0-8a24-493f-8e4c-d8f504f3228a",
+        "type": "image",
+        "props": {
+          "url": "pictures/189d0b15321ffb45a61baeef1f05777e16d832b656a067feb7e5ab25134a0f0d.jpg",
+          "name": "11_斜杠调用技能_技能列表.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "261038ff-5794-4540-aeea-21721145b78f",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "【Skills 技能列表】",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "94f44784-a881-40c2-82fe-047a532d5833",
+        "type": "image",
+        "props": {
+          "url": "pictures/8610bc8706dcf9e602649eba5ee8f5a4536c9e552d30bbfd2fe0b2220e614e14.jpg",
+          "name": "12_引用项目素材与时间点.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "1b380b04-76b1-4eb6-a386-8bfc912f32c5",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "【引用项目素材与时间点】",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "cb99582c-49b4-459b-b4c3-ea5e098bc85d",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "03 不妨先让 AI 做一条小短片",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "26643a86-8578-4a60-bbca-4e55b12f7151",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "认识了界面，接下来最好亲手试一次。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "f5af0080-b154-4562-a1a2-df418aef9006",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "我没有一上来就做复杂的视频，而是新建了一个演示项目，让 AI 制作一条 8 秒的标题短片。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "ca089d86-48a1-4f34-818b-f7e01073e537",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "给它的要求很简单：深色背景，中央显示「你好，VideoLook」，下面再加一行「我的第一次 AI 协作」，两行文字依次淡入，最后停留在画面上。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "cbc369d5-9956-40de-ab9d-e560ae22867f",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "需求发出去后，AI 就开始工作了。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "87d9d3cd-60b1-49b0-901f-1ea6278d9092",
+        "type": "image",
+        "props": {
+          "url": "pictures/a02099d0208a309af2ee4461f7767bee2f696dd866e77f4e0efb07060a09f6a1.jpg",
+          "name": "02_发送需求_AI开始处理.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "9b17a3b2-7eac-4f0f-8d3a-5efe75910019",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "【发送需求，AI 开始执行】",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "dcef4570-043a-4461-93b5-697b7a2744c4",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "cb163f9b-d0bf-4f71-8825-bf7002274583",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这次它实际读取了项目文件、运行了命令，还编辑了两个文件。完成后，右侧预览自动刷新，时间轴上也出现了对应的片段。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "c8491d60-8384-435e-a972-4d91801e2397",
+        "type": "image",
+        "props": {
+          "url": "pictures/de199a005eb294e90f6a1c4f9d17f2314bbe79c1d3e2cf822e59fce0f046efa3.jpg",
+          "name": "06_AI对话区_需求与回复.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "23159151-d279-453f-bddb-ca1fb6581185",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "【AI 对话与执行结果】",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "f5826643-58d4-400e-89cc-c26eba31f8c9",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "4f5753f0-ff68-4200-9ca6-817ca3061def",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "整个过程不需要我手动编写代码，也没有自己去搭建动画。只要把想要的效果说清楚，AI 就能把它制作出来。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "37c13783-c981-4f65-8090-49ab58a260c1",
+        "type": "image",
+        "props": {
+          "url": "pictures/9d8a922ae3684aa850d3aa30f5294ea8d19cfdc13d70f6bd0be91dc52800527e.jpg",
+          "name": "04_成片预览_完整界面.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "d8c167e1-04c3-4436-a912-8268db1bd3e4",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "【成片预览】",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "b608d51d-0467-410c-beed-2618661a5449",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "026b33d9-1710-4ec1-b152-6c741b76f441",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这当然只是一个很简单的标题短片，但它足以让你感受到 VideoLook 的工作方式：你提出想法，AI 负责执行，你再根据实际效果决定是否需要修改。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "4aed27b0-d716-4bb7-9eae-e44d64563d44",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "04 遇到问题，先让 AI 帮你看看",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "bf77f1ac-c8a2-46df-a7f3-7f34e835fa3d",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "刚开始使用 VideoLook，可能会遇到配置问题，也可能碰上软件本身的 Bug。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "5155bcfd-22d4-4eed-9def-ac5b9a8b7991",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "我的经验是，先别急着到处搜索教程。可以把问题和完整报错交给 AI，让它检查原因。很多时候，它不仅能解释问题，还能帮你找到解决办法。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "ae8dc73e-a6f4-406d-b7dc-5a927d3d546c",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这次使用过程中，我就遇到了两个不同的问题。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "f924d1f3-2393-4a18-9490-3de3cbfa9a0d",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "第一个是命令行调用问题。当时我在 PowerShell 里直接运行 ",
+            "type": "text",
+            "styles": {}
+          },
+          {
+            "text": "VideoLook.exe",
+            "type": "text",
+            "styles": {
+              "code": true
+            }
+          },
+          {
+            "text": "，没有得到预期的命令行输出，反而出现了缓存相关的报错。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "ab71c4ce-0c6a-4594-8e42-76ea03b205e7",
+        "type": "image",
+        "props": {
+          "url": "pictures/a8510641a810b62fcb0071a07f72de7d59e3054dde30c9e09e90e7582aa7a425.jpg",
+          "name": "07_技术排查_用户提问.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "1f3791b1-aa66-450f-bcc6-6ba7f756781c",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "【技术排查用户提问】",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "04c7a3c6-f43e-4bf6-85a8-dc29f279349a",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "9ff32ade-6bb2-4699-a773-b9ef710aa835",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "我把报错发给 AI，并要求它先做只读检查。它找到了原因：我用错了命令行入口，应该使用 ",
+            "type": "text",
+            "styles": {}
+          },
+          {
+            "text": "openfilm.cmd",
+            "type": "text",
+            "styles": {
+              "code": true
+            }
+          },
+          {
+            "text": "。按照它给出的办法重新运行后，命令行就恢复正常了。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "366eeb39-59ee-40e0-8f12-92ef541b6f45",
+        "type": "image",
+        "props": {
+          "url": "pictures/90e0763b6363c3dee454c819593fddc1979bb30ef72a2b4a22b7db1360c8be0c.jpg",
+          "name": "08_技术排查_原因与正确做法.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "7e15cfa6-4fd6-41be-8dcd-4ae0897ad150",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "【AI技术排查过程】",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "cd4dcb1a-1e0b-4c23-9cf8-f0816e9cf32a",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "a8f28e4d-c928-4be2-aa91-5d6598689d5b",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "第二个问题更有意思：VideoLook 自己的导出功能出现了故障。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "6f0921fb-3bc5-414d-ac17-deba2a5100a6",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "当时导出 H.264 视频时，软件直接报错，预览虽然正常播放，却始终无法正常导出成片。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "bd9df12e-5daa-4216-85de-c3dd57896bd7",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "我把报错和问题交给 AI，让它帮忙排查和修复。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "d56e3d25-dac1-4407-83cb-15d878ba6927",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这一次，AI 没有只停留在分析原因，而是进一步检查了 VideoLook 的相关代码，找到了问题所在，修改了几个相关调用位置，并进行了实际测试。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "a4c4adbd-4616-45dd-afdc-aa39c26ab99e",
+        "type": "image",
+        "props": {
+          "url": "pictures/25fed7e1d95edf984f43f9196fdf5740700bfa04575f7effff96065fa79f6e34.jpg",
+          "name": "导出排查_提问.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "e62f4bed-e16b-4185-a360-1a201cba9d5b",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "【导出失败报错】",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "f8c309bf-f13c-4971-b3ac-a91b43a2dc70",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "5956b575-ea61-4639-9d96-386ddc6995b3",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "修复后，命令行和软件界面里的导出功能都成功生成了视频，文件也通过了检查。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "a907de18-77bf-4e7b-b613-70084c955e92",
+        "type": "image",
+        "props": {
+          "url": "pictures/5795eeb7bfb44aabd5298821216a7f0013c8b13900b7678043931a3f12022c74.jpg",
+          "name": "导出修复_AI说明.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "5367c2b3-547d-4c83-807d-87871f461f97",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "【AI 修复过程及导出成功】",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "184efebf-38ca-4182-b2af-5b61017c299c",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "55bf20b8-ac9d-47c6-b81e-91c11a6f5f60",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "目前，官方已经发布补丁修复了这个问题。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "a959ec40-91eb-455e-9b99-70527e1742f6",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这两个案例让我感受到，AI 助手的价值不只是回答问题。遇到普通的使用问题，它可以帮你分析原因、给出解决办法；遇到软件本身的 Bug，它甚至可以检查代码、尝试修复，再通过实际运行验证结果。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "52a1b862-18e6-40d0-85c0-b84807c7d9fb",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "当然，AI 给出的建议和修改结果仍然需要检查。不要只听它说「已经解决」，最终还是要看实际运行效果。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "cd51bb69-39ca-4309-93fd-b1e11b3f2895",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "05 导出视频，完成第一次创作",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "f2395bc2-717f-41f2-8bd2-ddca2e7e01d5",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "预览效果满意之后，就可以试着把视频导出来了。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "059e43f7-63bd-4fc2-b05b-fa57463a7f31",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "点击编辑器右上角的「导出」，就能看到导出设置面板，可以选择视频类型、编码、画幅和分辨率等参数。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "c889bcb0-7425-495e-9fb0-c759e92d0608",
+        "type": "image",
+        "props": {
+          "url": "pictures/1c1ed9e0b974591a9cca3c229cb6705a75cf671d3781794b39798a16b0d291b6.jpg",
+          "name": "13b_导出面板_局部.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "48ce31bf-c4da-4e27-a4f2-4218f96363b7",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "【导出设置面板】",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "284ab0ee-7d7b-4a77-884d-e4c9b46ef02b",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "8d103880-2ef8-4667-8223-67a9d296067d",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这次制作的标题短片，命令行和软件界面两种方式都成功导出了视频。导出后还检查了文件的分辨率、帧率和时长，结果与预期一致。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "e710aa2d-c1d4-4afd-86d1-ceff857a2391",
+        "type": "image",
+        "props": {
+          "url": "pictures/9c808f89c2fee0a487ce372dd8f2fef0c4d6bf8b5b0de674f87c014b44d57e26.jpg",
+          "name": "15_导出完成.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "806cdf35-f802-4034-8f96-e73c2bc62ace",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "【配图：导出完成】",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "1d9edecf-2db8-4f7b-8231-2b27f289fe5c",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "17c489e7-29b7-40a4-9473-ced17479c749",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "至此，从提出需求、AI 制作、预览检查到导出成片，第一次完整的创作流程就走通了。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "d851a5f6-e1f5-45a9-bd64-8ce553b347df",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "写在最后",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "9f4eaa6b-19b8-49cc-849d-55097e4b5e7f",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "如果你也是第一次接触 VideoLook，我想说的是：真的不用因为不懂剪辑、不懂代码，就觉得自己用不了它。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "7b381d91-6b74-4132-8cf2-88e925bb3dc2",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "先熟悉界面，试着和 AI 说说你想做什么。遇到不懂的问题，就把问题交给它分析；遇到软件 Bug，也可以让它尝试排查和修复。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "14eae060-3328-4863-8faa-12af3f8fa89a",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "不必一开始就研究所有功能，更不需要什么都会了才开始创作。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "fcd3b668-1a4e-4767-ad84-73057eb53eb8",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "先动手做起来，才是最好的开始。",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "cdc97afe-dbd2-439f-9fd6-fd243b6ba85b",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      }
+    ]
+  },
+  "type": "lessons",
+  "languages": [
+    "zh-CN"
+  ],
+  "cover": "./cover.jpg",
+  "pictures": [
+    {
+      "path": "pictures/b6a4011a85d944032ed17c8915272f9ff33ff4ec4d9cb757843a238c1524ba5f.jpg",
+      "url": "./b6a4011a85d944032ed17c8915272f9ff33ff4ec4d9cb757843a238c1524ba5f.jpg"
+    },
+    {
+      "path": "pictures/13c4d45322d0817e1230fae763b9cbd3d243bb5eb875465d2707f0911e8d028f.jpg",
+      "url": "./13c4d45322d0817e1230fae763b9cbd3d243bb5eb875465d2707f0911e8d028f.jpg"
+    },
+    {
+      "path": "pictures/189d0b15321ffb45a61baeef1f05777e16d832b656a067feb7e5ab25134a0f0d.jpg",
+      "url": "./189d0b15321ffb45a61baeef1f05777e16d832b656a067feb7e5ab25134a0f0d.jpg"
+    },
+    {
+      "path": "pictures/8610bc8706dcf9e602649eba5ee8f5a4536c9e552d30bbfd2fe0b2220e614e14.jpg",
+      "url": "./8610bc8706dcf9e602649eba5ee8f5a4536c9e552d30bbfd2fe0b2220e614e14.jpg"
+    },
+    {
+      "path": "pictures/a02099d0208a309af2ee4461f7767bee2f696dd866e77f4e0efb07060a09f6a1.jpg",
+      "url": "./a02099d0208a309af2ee4461f7767bee2f696dd866e77f4e0efb07060a09f6a1.jpg"
+    },
+    {
+      "path": "pictures/de199a005eb294e90f6a1c4f9d17f2314bbe79c1d3e2cf822e59fce0f046efa3.jpg",
+      "url": "./de199a005eb294e90f6a1c4f9d17f2314bbe79c1d3e2cf822e59fce0f046efa3.jpg"
+    },
+    {
+      "path": "pictures/9d8a922ae3684aa850d3aa30f5294ea8d19cfdc13d70f6bd0be91dc52800527e.jpg",
+      "url": "./9d8a922ae3684aa850d3aa30f5294ea8d19cfdc13d70f6bd0be91dc52800527e.jpg"
+    },
+    {
+      "path": "pictures/a8510641a810b62fcb0071a07f72de7d59e3054dde30c9e09e90e7582aa7a425.jpg",
+      "url": "./a8510641a810b62fcb0071a07f72de7d59e3054dde30c9e09e90e7582aa7a425.jpg"
+    },
+    {
+      "path": "pictures/90e0763b6363c3dee454c819593fddc1979bb30ef72a2b4a22b7db1360c8be0c.jpg",
+      "url": "./90e0763b6363c3dee454c819593fddc1979bb30ef72a2b4a22b7db1360c8be0c.jpg"
+    },
+    {
+      "path": "pictures/25fed7e1d95edf984f43f9196fdf5740700bfa04575f7effff96065fa79f6e34.jpg",
+      "url": "./25fed7e1d95edf984f43f9196fdf5740700bfa04575f7effff96065fa79f6e34.jpg"
+    },
+    {
+      "path": "pictures/5795eeb7bfb44aabd5298821216a7f0013c8b13900b7678043931a3f12022c74.jpg",
+      "url": "./5795eeb7bfb44aabd5298821216a7f0013c8b13900b7678043931a3f12022c74.jpg"
+    },
+    {
+      "path": "pictures/1c1ed9e0b974591a9cca3c229cb6705a75cf671d3781794b39798a16b0d291b6.jpg",
+      "url": "./1c1ed9e0b974591a9cca3c229cb6705a75cf671d3781794b39798a16b0d291b6.jpg"
+    },
+    {
+      "path": "pictures/9c808f89c2fee0a487ce372dd8f2fef0c4d6bf8b5b0de674f87c014b44d57e26.jpg",
+      "url": "./9c808f89c2fee0a487ce372dd8f2fef0c4d6bf8b5b0de674f87c014b44d57e26.jpg"
+    }
+  ],
+  "at": "2026-12-03T09:17:21.771Z"
+}

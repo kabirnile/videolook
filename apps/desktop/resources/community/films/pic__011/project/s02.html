@@ -1,0 +1,253 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<link rel="stylesheet" href="lib/base.css">
+<style>
+  .bloom { position:absolute; inset:0; background:radial-gradient(circle at 50% 46%, #F7F0E2 0%, #F2EDE3 60%, #E9E2D4 100%); opacity:0; }
+  .edge { position:absolute; inset:0; box-shadow: inset 0 0 240px 50px rgba(2,5,9,.85); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas class="bg" id="c" width="1920" height="1080"></canvas>
+  <div class="edge"></div>
+  <div class="hdr on-dark" id="hdr" style="opacity:0">
+    <div class="kicker">实验 01 · 换队</div>
+  </div>
+  <div class="hdr-rule on-dark" id="hrule" style="opacity:0"></div>
+  <div class="bloom" id="bloom"></div>
+</div>
+<script type="module">
+import { Cam, drawFloor, drawWall, drawWindow, drawReflections, drawPerson, drawHaze, vignette, drawGrain, W, H } from "./lib/hall.js";
+import { drawLine, stepGlow } from "./lib/queue.js";
+import { fontsReady, S, io, lerp, easeOut, clamp01, rise, yIn } from "./lib/util.js";
+
+const cv = document.getElementById("c");
+const ctx = cv.getContext("2d");
+const bloom = document.getElementById("bloom");
+
+const T0 = 4.3;          // film time where this shot starts
+const LX = [-2.6, 0, 2.6];
+
+const EV = [
+  [{ t0: 7.30, dur: 0.62 }, { t0: 9.60, dur: 0.62 }],
+  [{ t0: 4.72, dur: 0.62 }, { t0: 6.20, dur: 0.62 }, { t0: 8.60, dur: 0.62 }],
+  [{ t0: 5.60, dur: 0.62 }, { t0: 8.20, dur: 0.62 }],
+];
+
+const people = LANES();
+function LANES() {
+  const out = [];
+  for (let li = 0; li < 3; li++) {
+    const arr = [];
+    for (let k = 0; k < 12; k++) {
+      arr.push({
+        x: LX[li] + (k % 2 ? 0.11 : -0.06) + Math.sin(k * 2.7 + li) * 0.05,
+        h: 1.58 + ((k * 7 + li * 3) % 6) * 0.045,
+        seed: 1.3 + li * 1.7 + k * 0.41,
+        sw: 0.94 + ((k * 5 + li) % 4) * 0.035,
+      });
+    }
+    out.push(arr);
+  }
+  return out;
+}
+
+function camera(t) {
+  const T = t + T0;
+  // drift toward the middle lane, then settle
+  const a = io(S(t, 0, 2.6));
+  const b = io(S(t, 2.6, 5.4));
+  const c = io(S(t, 5.4, 7.3));
+  let x = lerp(0.04, 0.62, a);
+  x = lerp(x, 1.02, b);
+  x = lerp(x, 0.96, c);
+  const z = lerp(1.18, 1.42, a) + 0.28 * b - 0.16 * c;
+  return new Cam({ x, y: 2.08, z, yaw: 0.012 - 0.006 * a, pitch: 0.052, f: 1060 });
+}
+
+// the viewer's place on the floor
+function marker(t) {
+  const u = S(t, 1.75, 2.75);          // the switch
+  const e = io(u);
+  const ax = -2.6, bx = 0.0;
+  const x = lerp(ax, bx, e);
+  const z = 6.92 - Math.sin(e * Math.PI) * 0.38 - u * 0.0;
+  return { x, z, u, e };
+}
+
+function floorRing(cam, x, z, r, color, alpha) {
+  const p = cam.project(x, 0.012, z);
+  if (!p.ok) return;
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  ctx.scale(1, 0.34);
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.arc(0, 0, r * p.s, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+}
+
+function frame(t) {
+  const T = t + T0;
+  ctx.clearRect(0, 0, W, H);
+  const cam = camera(t);
+
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#03070C");
+  bg.addColorStop(0.5, "#06101C");
+  bg.addColorStop(1, "#040A12");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+  drawWall(ctx, cam);
+  drawFloor(ctx, cam);
+  drawReflections(ctx, cam, LX.map(x => ({ x, z: 9.4, w: 1.55 })));
+
+  // side shelving
+  for (const sx of [-1, 1]) {
+    const a = cam.project(sx * 5.15, 0, 13.0), b = cam.project(sx * 5.15, 0, 5.6);
+    const c = cam.project(sx * 5.15, 2.35, 5.6), d = cam.project(sx * 5.15, 2.35, 13.0);
+    ctx.fillStyle = "rgba(3,6,10,0.92)";
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.closePath(); ctx.fill();
+    for (let k = 1; k <= 4; k++) {
+      const yy = 0.42 * k;
+      const p1 = cam.project(sx * 5.14, yy, 5.6), p2 = cam.project(sx * 5.14, yy, 12.9);
+      ctx.strokeStyle = "rgba(150,175,205,0.05)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+    }
+  }
+
+  // ceiling lamps
+  for (const lx of [-2.6, 0, 2.6]) {
+    const p = cam.project(lx, 2.98, 7.7);
+    if (!p.ok) continue;
+    const r = Math.max(60, 0.55 * p.s);
+    const lg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+    lg.addColorStop(0, "rgba(255,236,200,0.5)");
+    lg.addColorStop(0.35, "rgba(250,210,160,0.07)");
+    lg.addColorStop(1, "rgba(250,210,160,0)");
+    ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fill();
+    ctx.fillStyle = "rgba(255,242,214,0.78)";
+    ctx.beginPath(); ctx.ellipse(p.x, p.y, Math.max(3, p.s * 0.06), Math.max(1.2, p.s * 0.018), 0, 0, 7); ctx.fill();
+  }
+
+  drawHaze(ctx, cam, [
+    { x: LX[0], y: 1.95, z: 9.0, r: 2.8, a: 0.05 },
+    { x: LX[1], y: 1.95, z: 9.0, r: 2.8, a: 0.05 },
+    { x: LX[2], y: 1.95, z: 9.0, r: 2.8, a: 0.05 },
+  ]);
+
+  // checkout island
+  const z = 9.4;
+  const panel = [cam.project(-3.66, 0.1, z + 0.02), cam.project(3.66, 0.1, z + 0.02), cam.project(3.66, 2.98, z + 0.02), cam.project(-3.66, 2.98, z + 0.02)];
+  const pg = ctx.createLinearGradient(0, panel[3].y, 0, panel[0].y);
+  pg.addColorStop(0, "#0A0E14"); pg.addColorStop(1, "#10151C");
+  ctx.fillStyle = pg;
+  ctx.beginPath(); panel.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath(); ctx.fill();
+  const hb = [cam.project(-3.66, 2.62, z), cam.project(3.66, 2.62, z), cam.project(3.66, 2.98, z), cam.project(-3.66, 2.98, z)];
+  ctx.fillStyle = "rgba(5,8,11,0.92)";
+  ctx.beginPath(); hb.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath(); ctx.fill();
+  for (const dx of [-1.32, 1.32]) {
+    const p1 = cam.project(dx, 0.1, z - 0.01), p2 = cam.project(dx, 2.98, z - 0.01);
+    ctx.strokeStyle = "rgba(0,0,0,0.55)"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+  }
+
+  LX.forEach((x, i) => {
+    const glow = 1 + 0.25 * stepGlow(T, EV[i], 0.9);
+    drawWindow(ctx, cam, { x, z: 9.4, glow, w: 1.5, dx: 0.05 * Math.sin(i * 2.1 + 1) });
+    const p = cam.project(x, 2.80, 9.4);
+    ctx.save();
+    ctx.font = `500 ${Math.max(12, 0.16 * p.s)}px Geist`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = "rgba(232,220,198,0.55)";
+    ctx.fillText("0" + (i + 1), p.x, p.y);
+    ctx.restore();
+  });
+
+  // base counter
+  {
+    const zc = 8.62, top = 0.95, x0 = -3.8, x1 = 3.8;
+    const f = [cam.project(x0, 0, zc), cam.project(x1, 0, zc), cam.project(x1, top, zc), cam.project(x0, top, zc)];
+    const fg = ctx.createLinearGradient(0, f[3].y, 0, f[0].y);
+    fg.addColorStop(0, "#12151A"); fg.addColorStop(0.55, "#0A0C10"); fg.addColorStop(1, "#05070A");
+    ctx.beginPath(); f.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath();
+    ctx.fillStyle = fg; ctx.fill();
+    const t2 = [cam.project(x0, top, zc), cam.project(x1, top, zc), cam.project(x1, top, 9.36), cam.project(x0, top, 9.36)];
+    const tg = ctx.createLinearGradient(0, t2[2].y, 0, t2[0].y);
+    tg.addColorStop(0, "rgba(40,35,30,0.98)"); tg.addColorStop(1, "rgba(18,18,17,0.98)");
+    ctx.beginPath(); t2.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath();
+    ctx.fillStyle = tg; ctx.fill();
+    ctx.strokeStyle = "rgba(255,222,176,0.26)"; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(t2[2].x, t2[2].y); ctx.lineTo(t2[3].x, t2[3].y); ctx.stroke();
+  }
+
+  // the three lines
+  for (let li = 0; li < 3; li++) {
+    drawLine(ctx, cam, {
+      t: T, events: EV[li], n: 12, people: people[li],
+      zFront: 8.45, spacing: 0.98, visibleMax: 3.15, rim: 0.85,
+    });
+  }
+
+  // the viewer's place
+  const m = marker(t);
+  const mp = cam.project(m.x, 0, m.z);
+  if (mp.ok) {
+    const pulse = 0.55 + 0.45 * Math.sin(t * 2.2);
+    const rg = ctx.createRadialGradient(mp.x, mp.y, 0, mp.x, mp.y, 0.62 * mp.s);
+    rg.addColorStop(0, `rgba(158,202,236,${0.22 + 0.06 * pulse})`);
+    rg.addColorStop(1, "rgba(158,202,236,0)");
+    ctx.save(); ctx.translate(mp.x, mp.y); ctx.scale(1, 0.34); ctx.translate(-mp.x, -mp.y);
+    ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(mp.x, mp.y, 0.62 * mp.s, 0, 7); ctx.fill();
+    ctx.restore();
+    floorRing(cam, m.x, m.z, 0.46 + 0.04 * pulse, "rgba(178,214,244,0.80)", 0.95);
+    floorRing(cam, m.x, m.z, 0.31, "rgba(214,236,252,0.5)", 0.85);
+    // a soft column of light marking where you stand
+    const colTop = cam.project(m.x, 0.62, m.z);
+    const cg2 = ctx.createLinearGradient(0, colTop.y, 0, mp.y);
+    cg2.addColorStop(0, "rgba(170,210,240,0)");
+    cg2.addColorStop(0.75, "rgba(170,210,240,0.07)");
+    cg2.addColorStop(1, "rgba(190,220,245,0.14)");
+    ctx.fillStyle = cg2;
+    ctx.beginPath();
+    ctx.moveTo(mp.x - 0.10 * mp.s, mp.y);
+    ctx.lineTo(mp.x + 0.10 * mp.s, mp.y);
+    ctx.lineTo(colTop.x + 0.22 * colTop.s, colTop.y);
+    ctx.lineTo(colTop.x - 0.22 * colTop.s, colTop.y);
+    ctx.closePath(); ctx.fill();
+  }
+
+  // trail of the move
+  if (m.u > 0.02 && m.u < 0.96) {
+    for (let i = 0; i < 14; i++) {
+      const uu = Math.max(0, m.u - i * 0.052);
+      const e2 = io(uu);
+      const x2 = lerp(-2.6, 0, e2), z2 = 6.92 - Math.sin(e2 * Math.PI) * 0.38;
+      floorRing(cam, x2, z2, 0.30, "rgba(160,204,238,0.55)", (1 - i / 14) * 0.7 * (m.u < 0.96 ? 1 : 0));
+    }
+  }
+
+  vignette(ctx, 0.9);
+  drawGrain(ctx, 0.04, T);
+
+  // the label, in the same place on every dark shot
+  const hu = rise(t, 0.30, 0);
+  const hdr = document.getElementById("hdr");
+  hdr.style.opacity = hu;
+  hdr.style.transform = yIn(hu, 10);
+  document.getElementById("hrule").style.opacity = easeOut(S(t, 0.30, 0.9)) * 0.85;
+
+  // the room lifts into paper
+  const bl = Math.pow(S(t, 6.62, 7.3), 2.2);
+  bloom.style.opacity = (bl * 0.98).toFixed(4);
+}
+
+window.film = { frame, duration: 7.3, ready: fontsReady() };
+</script>
+</body>
+</html>

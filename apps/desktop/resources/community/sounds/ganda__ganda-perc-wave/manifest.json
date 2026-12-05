@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-perc-wave",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-perc-wave",
+  "name": {
+    "en": "perc   wave",
+    "zh-CN": "perc   wave",
+    "ja": "perc   wave",
+    "ko": "perc   wave",
+    "es": "perc   wave"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 2014,
+  "files": [
+    "community-sound-ganda-perc-wave.m4a",
+    "waves/community-sound-ganda-perc-wave.png"
+  ]
+}

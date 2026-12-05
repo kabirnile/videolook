@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/coffee-shop",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/coffee-shop",
+  "name": {
+    "en": "Coffee Shop",
+    "es": "Cafetería",
+    "ja": "カフェ",
+    "ko": "카페",
+    "zh-CN": "咖啡馆"
+  },
+  "about": "A busy coffee shop: voices, cups and a machine, as a bed under a scene.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "ambience",
+    "cafe",
+    "indoor"
+  ],
+  "durationMs": 150000,
+  "files": [
+    "community-sound-coffee-shop.m4a",
+    "waves/community-sound-coffee-shop.png"
+  ]
+}

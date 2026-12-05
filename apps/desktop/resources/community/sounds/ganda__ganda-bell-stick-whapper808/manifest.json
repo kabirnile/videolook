@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-bell-stick-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-bell-stick-whapper808",
+  "name": {
+    "en": "Bell ( stick ) @whapper808",
+    "zh-CN": "Bell ( stick ) @whapper808",
+    "ja": "Bell ( stick ) @whapper808",
+    "ko": "Bell ( stick ) @whapper808",
+    "es": "Bell ( stick ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 1710,
+  "files": [
+    "community-sound-ganda-bell-stick-whapper808.m4a",
+    "waves/community-sound-ganda-bell-stick-whapper808.png"
+  ]
+}

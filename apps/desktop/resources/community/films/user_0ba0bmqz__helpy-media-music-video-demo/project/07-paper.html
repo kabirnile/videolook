@@ -1,0 +1,284 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html, body { margin: 0; background: #000; overflow: hidden }</style></head>
+<body>
+<script type="module">
+// World 6, the paper world: scissors cut the game's screen in two, and behind it a pop-up scene builds itself
+// in stop-motion. Everything that moves here moves 8 times a second.
+import { L, W, H, ramp, ease, lerp, rnd, sheet, type, lens } from "./kit.js";
+import { game } from "./pixel.js";
+
+const { floor, sin, cos, abs, sqrt, PI } = Math;
+const START = 55.8, CUT = 56, FLOOR = 884;
+const [PAPER, AND, GLUE, FOLDED, WITH, CARE] = L[10], [A, HANDMADE, WORLD, AND2, YOU, BELONG, THERE] = L[11];
+const INK = "#5a3a1a", CREAM = "#fff4dc", BRICK = "#c9553f", CLAY = "#e8805a", TEAL = "#2f7f78", DEEP = "#1c5458", SUN = "#f6a13a";
+const TINTS = [[CREAM, INK], [CLAY, CREAM], [TEAL, CREAM], ["#f6c453", INK], [CREAM, BRICK]];   // card and its lettering
+const FLAGS = [BRICK, TEAL, SUN, DEEP];
+const SERIF = 'italic 84px "Libre Baskerville"';
+const SX0 = 110, SX1 = 1210, SY = 486;                                  // the bunting's string
+const FX = 1090, FY = 250, FW = 740, FH = 170;                          // the flap that folds
+const HILLS = [[340, 560, 228, BRICK, 59.875], [840, 640, 180, CLAY, 60.125], [1760, 520, 204, TEAL, 60.375]];   // centre, width, height, card, when it pops
+const BUNTING = [A, HANDMADE, WORLD].flatMap(([word, at], n) =>         // a letter a flag, and a little pennant between the words
+  [...word.replace(",", "").toUpperCase()].map((ch, i) => [ch, at + i * .04]).concat(n < 2 ? [[]] : []));
+
+const film = lens({ glow: 0, bloom: .35, halo: .2, grain: .04, vig: .4, rain: 0, wet: 0 });
+const S = sheet();
+let BG, GROUND, GRAIN, FROZEN, CUTS, SIGN, BOARD, FOLD;
+
+/** The shadow a piece of card throws on what lies behind it: 1 down the page, -1 up it, 0 none. */
+const shadow = (c, way = 1) => { c.shadowColor = way ? "rgba(70,35,15,.38)" : "transparent"; c.shadowBlur = 16; c.shadowOffsetX = 3 * way; c.shadowOffsetY = 8 * way; };
+/** A pop-up springing open at the second `at`, on the stop-motion clock: nothing, most of it, past it, then at rest. */
+const up = (q, at) => { const u = ramp(q, at - .125, at + .25); return u * (1 + 2.2 * (1 - u)); };
+const ridge = (c, colour, y) => { c.fillStyle = colour; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W; x += 8) c.lineTo(x, y(x)); c.lineTo(W, H); c.fill(); };
+const star = (c, R, r, n, turn = 0) => { c.beginPath(); for (let i = 0; i < 2 * n; i++) { const a = turn + i * PI / n, d = i % 2 ? r : R; c.lineTo(cos(a) * d, sin(a) * d); } c.fill(); };
+const heart = (c, x, y, s) => { c.beginPath(); c.moveTo(x, y + s); c.bezierCurveTo(x - 1.6 * s, y - .2 * s, x - .7 * s, y - 1.3 * s, x, y - .45 * s); c.bezierCurveTo(x + .7 * s, y - 1.3 * s, x + 1.6 * s, y - .2 * s, x, y + s); c.fill(); };
+
+/** A triangle of folded card standing on (x, y). */
+function peak(c, x, y, w, h, colour) {
+  shadow(c); c.fillStyle = colour; c.beginPath(); c.moveTo(x, y - h); c.lineTo(x + w / 2, y); c.lineTo(x - w / 2, y); c.fill();
+  shadow(c, 0); c.fillStyle = "rgba(60,30,15,.15)"; c.beginPath(); c.moveTo(x, y - h); c.lineTo(x + w / 2, y); c.lineTo(x + w * .08, y); c.fill();
+}
+
+/** Where each piece of lettered card goes: the words side by side from x, or their letters one by one. */
+function lay(words, x, size, letters) {
+  S.font = `${size}px Teko`;
+  return words.flatMap(([word, at]) => {
+    const bits = (letters ? [...word] : [word]).map((text, i) => { const w = S.measureText(text).width + size * .24, bit = [text, x, w, at + i * .04]; x += w + 4; return bit; });
+    x += size * .26;
+    return bits;
+  });
+}
+/** One piece of lettered card, its lettering on the line y; a fresh one is still being pressed down. */
+function card(c, [text, x, w], y, size, [paper, ink], tilt, fresh) {
+  const grow = fresh ? 1.18 : 1;
+  c.save(); c.translate(x + w / 2, y - size * .26); c.rotate(tilt + (fresh ? .1 : 0)); c.scale(grow, grow);
+  shadow(c); c.fillStyle = paper; c.fillRect(-w / 2, -size * .54, w, size * 1.08);
+  shadow(c, 0); c.fillStyle = ink; c.font = `${size}px Teko`; c.textAlign = "center"; c.fillText(text, 0, size * .26);
+  c.restore();
+}
+
+function build() {
+  BG = sheet();
+  const sky = BG.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, "#f4e6c8"); sky.addColorStop(1, "#ecc998");
+  BG.fillStyle = sky; BG.fillRect(0, 0, W, H);
+  shadow(BG, -1);
+  ridge(BG, "#f1c78c", x => 790 - 36 * sin(x * .0031 + 1) - 12 * sin(x * .011));
+  ridge(BG, "#edb46c", x => 842 - 24 * sin(x * .0052 + 4) - 8 * sin(x * .017));
+
+  GROUND = sheet();
+  shadow(GROUND, -1);
+  ridge(GROUND, DEEP, x => 880 + 4 * sin(x * .012));
+  shadow(GROUND, 0);
+  GROUND.fillStyle = "#256a69";
+  for (let i = 0; i < 70; i++) { const x = rnd(i + 900, 0, W), y = rnd(i + 960, 912, 1076); GROUND.beginPath(); GROUND.moveTo(x, y - 14); GROUND.lineTo(x + 9, y); GROUND.lineTo(x - 9, y); GROUND.fill(); }
+  for (const [x, h, colour] of [[52, 124, TEAL], [985, 96, TEAL], [1858, 132, CLAY]]) peak(GROUND, x, FLOOR, h * .52, h, colour);
+
+  GRAIN = sheet();                                                       // the tooth of the paper
+  for (let i = 0; i < 7000; i++) { const s = rnd(i + 4e4, 1.4, 3); GRAIN.fillStyle = `rgba(80,50,30,${rnd(i + 3e4, .02, .07)})`; GRAIN.fillRect(rnd(i + 1e4, 0, W), rnd(i + 2e4, 0, H), s, s); }
+
+  FROZEN = sheet();                                                      // the game as it was when the scissors closed
+  FROZEN.imageSmoothingEnabled = false;
+  FROZEN.drawImage(game(CUT).canvas, 0, 0, W, H);
+
+  CUTS = lay([PAPER, AND, GLUE], 110, 96, true);
+  SIGN = lay([AND2, YOU, BELONG, THERE], 958, 64, false);
+  BOARD = [930, SIGN[3][1] + SIGN[3][2] + 28 - 930];
+  S.font = SERIF;
+  const words = [FOLDED, WITH, CARE], left = FX + (FW - S.measureText(words.map(w => w[0]).join(" ")).width) / 2;
+  FOLD = words.map(([word, at], i) => [word, left + S.measureText(words.slice(0, i).map(w => w[0] + " ").join("")).width, at]);
+}
+
+function scissors(c, y, open) {
+  c.save(); c.translate(960, y - 170);
+  for (const side of [-1, 1]) {
+    c.save(); c.rotate(side * open);
+    shadow(c); c.fillStyle = side < 0 ? "#c9ced6" : "#e6e9ee";
+    c.beginPath(); c.moveTo(0, 170); c.lineTo(side * 18, -10); c.lineTo(-side * 22, -74); c.lineTo(-side * 38, -62); c.fill();
+    c.strokeStyle = BRICK; c.lineWidth = 18; c.beginPath(); c.ellipse(-side * 46, -120, 34, 52, side * .3, 0, 7); c.stroke();
+    c.restore();
+  }
+  c.fillStyle = INK; c.beginPath(); c.arc(0, 0, 7, 0, 7); c.fill();
+  c.restore();
+}
+const slit = (c, to) => { c.fillStyle = "#f4e6c8"; c.fillRect(957, 0, 6, to); c.fillStyle = "rgba(40,20,10,.5)"; c.fillRect(963, 0, 3, to); };
+
+function hill(c, [x, w, h, colour, at], q, n) {
+  const k = up(q, at);
+  if (!k) return;
+  c.save(); c.translate(x, FLOOR); c.scale(1, k);
+  shadow(c); c.fillStyle = colour; c.beginPath(); c.ellipse(0, 0, w / 2, h, 0, PI, 2 * PI); c.fill();
+  shadow(c, 0); c.strokeStyle = "rgba(255,244,220,.6)"; c.lineWidth = 3; c.setLineDash([14, 12]);   // a line of stitches
+  c.beginPath(); c.ellipse(0, 0, w / 2 - 20, h - 20, 0, PI, 2 * PI); c.stroke(); c.setLineDash([]);
+  for (let i = 0; i < 3; i++) {
+    const tx = (i - 1) * w * .26 + rnd(n * 9 + i, -20, 20);
+    peak(c, tx, 8 - h * sqrt(1 - (2 * tx / w) ** 2), 44, 84, (n === 2 ? [CLAY, CREAM, SUN] : [TEAL, CREAM, DEEP])[i]);
+  }
+  c.restore();
+}
+
+function bunting(c, T, q, step) {
+  const rise = up(q, 58.625), strung = ramp(q, 58.875, 59.25);
+  if (!rise) return;
+  for (const x of [SX0, SX1]) {                                          // two striped poles
+    c.save(); c.translate(x, FLOOR); c.scale(1, rise);
+    shadow(c); c.fillStyle = CREAM; c.fillRect(-8, SY - FLOOR - 26, 16, FLOOR - SY + 26);
+    shadow(c, 0); c.fillStyle = BRICK;
+    for (let y = 30; y < FLOOR - SY; y += 60) c.fillRect(-8, -y - 22, 16, 22);
+    c.beginPath(); c.arc(0, SY - FLOOR - 30, 14, 0, 7); c.fill();
+    c.restore();
+  }
+  if (!strung) return;
+  const sag = u => SY + 44 * sin(PI * u);
+  c.strokeStyle = INK; c.lineWidth = 4; c.beginPath();
+  for (let u = 0; u <= strung + .001; u += .02) c.lineTo(lerp(SX0, SX1, u), sag(u));
+  c.stroke();
+  BUNTING.forEach(([ch, at], i) => {
+    const u = (i + .5) / BUNTING.length;
+    if (u > strung || ch && T < at) return;
+    c.save(); c.translate(lerp(SX0, SX1, u), sag(u)); c.rotate(.12 * cos(PI * u) + .06 * sin(step * .9 + i * 1.7));
+    shadow(c);
+    if (!ch) { c.fillStyle = "#f6c453"; c.beginPath(); c.moveTo(-17, 0); c.lineTo(17, 0); c.lineTo(0, 44); c.fill(); }
+    else {
+      if (T < at + .125) c.scale(1, .35);                                // it drops open
+      c.fillStyle = FLAGS[i % 4]; c.beginPath(); c.moveTo(-31, 0); c.lineTo(31, 0); c.lineTo(31, 62); c.lineTo(0, 96); c.lineTo(-31, 62); c.fill();
+      shadow(c, 0); c.fillStyle = CREAM; c.font = "72px Teko"; c.textAlign = "center"; c.fillText(ch, 0, 60);
+    }
+    c.restore();
+  });
+}
+
+function house(c, q) {
+  const k = up(q, 61), open = ramp(q, THERE[1], 62.9), lit = q >= 63.25;
+  if (!k) return;
+  c.save(); c.translate(1500, FLOOR); c.scale(1, k);
+  shadow(c); c.fillStyle = BRICK; c.fillRect(70, -300, 40, 90);          // the chimney
+  c.fillStyle = CREAM; c.fillRect(-170, -194, 340, 194);
+  c.fillStyle = "#8a2f24"; c.beginPath(); c.moveTo(0, -324); c.lineTo(205, -184); c.lineTo(-205, -184); c.fill();
+  shadow(c, 0);
+  c.strokeStyle = "rgba(255,244,220,.5)"; c.lineWidth = 3; c.setLineDash([14, 12]);
+  c.beginPath(); c.moveTo(-170, -198); c.lineTo(0, -300); c.lineTo(170, -198); c.stroke(); c.setLineDash([]);
+  for (const x of [-140, 80]) {                                          // the windows light once it is home
+    c.fillStyle = lit ? "#ffd84a" : TEAL; c.fillRect(x, -150, 60, 60);
+    c.fillStyle = CREAM; c.fillRect(x + 27, -150, 6, 60); c.fillRect(x, -123, 60, 6);
+  }
+  c.fillStyle = "#ffd84a"; c.fillRect(-40, -130, 80, 130);               // the light inside, and the door swinging on its left edge
+  c.fillStyle = "#b9683e"; c.fillRect(-40, -130, 80 * (1 - .8 * open), 130);
+  c.fillStyle = "#f6c453"; c.beginPath(); c.arc(-40 + 64 * (1 - .8 * open), -62, 5, 0, 7); c.fill();
+  c.restore();
+}
+
+function flap(c, T, q) {
+  c.fillStyle = "#fbeed2"; c.fillRect(FX, FY, FW, FH);                    // what the flap was covering
+  const dark = c.createLinearGradient(0, FY, 0, FY + 26);
+  dark.addColorStop(0, "rgba(70,35,15,.3)"); dark.addColorStop(1, "rgba(70,35,15,0)");
+  c.fillStyle = dark; c.fillRect(FX, FY, FW, 26);
+  c.font = SERIF; c.textAlign = "left";
+  for (const [word, x, at] of FOLD) if (T >= at) {                       // pressed into the paper
+    c.globalAlpha = ramp(T, at, at + .08);
+    c.fillStyle = "#fff"; c.fillText(word, x + 1.5, FY + 114); c.fillStyle = INK; c.fillText(word, x, FY + 112);
+  }
+  c.globalAlpha = 1;
+  const s = cos(PI * ramp(q, 57.625, 58));                               // it swings up on its top edge and lies on its back
+  c.save(); c.translate(FX, FY); c.scale(1, s);
+  shadow(c); c.fillStyle = s > 0 ? TEAL : "#74aba1"; c.fillRect(0, 0, FW, FH);
+  shadow(c, 0);
+  if (s > 0) {
+    c.strokeStyle = CREAM; c.lineWidth = 3; c.setLineDash([14, 10]); c.strokeRect(14, 14, FW - 28, FH - 28); c.setLineDash([]);
+    c.fillStyle = CLAY; heart(c, FW / 2, FH / 2 - 4, 34);
+  } else { c.fillStyle = "rgba(255,255,255,.18)"; c.fillRect(0, 0, FW, FH / 2); }
+  c.restore();
+}
+
+/** The spark as a folded paper figure with a cut-out star for a head. */
+function me(c, q, step) {
+  if (q >= 63.25) return;                                                // it has gone in
+  const enter = ramp(q, 62.875, 63.125), hop = q < 62.625 ? 34 * abs(sin((q - 57) * 2 * PI)) : 0, size = 1.5 - .6 * enter;
+  c.save(); c.translate(lerp(lerp(576, 1475, ramp(q, 56.75, 62.6)), 1500, enter), FLOOR - 2 - hop); c.scale(size, size);
+  if (hop) c.rotate(step % 2 ? .06 : -.06);
+  peak(c, 0, 0, 72, 92, "#fff");
+  c.translate(0, -112);
+  const glow = c.createRadialGradient(0, 0, 0, 0, 0, 84);
+  glow.addColorStop(0, "rgba(255,214,90,.7)"); glow.addColorStop(1, "rgba(255,214,90,0)");
+  c.fillStyle = glow; c.fillRect(-84, -84, 168, 168);
+  shadow(c); c.fillStyle = "#ff8a1e"; star(c, 32, 16, 8, step * .2);
+  shadow(c, 0); c.fillStyle = "#ffd84a"; star(c, 23, 11, 8, step * .2 + PI / 8);
+  c.fillStyle = "#fffbe8"; c.beginPath(); c.arc(0, 0, 8, 0, 7); c.fill();
+  c.restore();
+}
+
+function scene(c, T, q, step) {
+  const z = 1 + .14 * ease(ramp(T, 62.9, 63.84));                        // the camera leans in on the open door
+  c.setTransform(z, 0, 0, z, 1500 * (1 - z), 780 * (1 - z));
+  c.drawImage(BG.canvas, 0, 0);
+
+  c.save(); c.translate(1348, 640);                                       // the sun turns a notch at a time
+  const shade = c.createRadialGradient(3, 8, 90, 3, 8, 134);              // its shadow is painted: the sheet's own shadow of this star leaves a hairline up the sky
+  shade.addColorStop(0, "rgba(70,35,15,.32)"); shade.addColorStop(1, "rgba(70,35,15,0)");
+  c.fillStyle = shade; c.fillRect(-140, -140, 280, 280);
+  c.fillStyle = "#f8c15a"; star(c, 120, 92, 12, floor(step / 2) * .13);
+  shadow(c);
+  c.fillStyle = SUN; c.beginPath(); c.arc(0, 0, 84, 0, 7); c.fill();
+  c.restore();
+
+  [[250, 380, 1], [740, 344, .8], [1750, 488, .7]].forEach(([x, y0, s], i) => {   // clouds on threads
+    const y = y0 + Math.round(5 * sin(q * 1.7 + i * 2));
+    c.strokeStyle = "rgba(90,58,26,.5)"; c.lineWidth = 2; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, y - 40 * s); c.stroke();
+    shadow(c); c.fillStyle = "#fffaf0"; c.beginPath(); c.roundRect(x - 90 * s, y - 20 * s, 180 * s, 44 * s, 22 * s);
+    c.moveTo(x + 4 * s, y - 22 * s); c.arc(x - 30 * s, y - 22 * s, 34 * s, 0, 7); c.moveTo(x + 60 * s, y - 16 * s); c.arc(x + 34 * s, y - 16 * s, 26 * s, 0, 7); c.fill();
+    shadow(c, 0);
+  });
+
+  HILLS.forEach((h, n) => hill(c, h, q, n));
+  bunting(c, T, q, step);
+  house(c, q);
+  flap(c, T, q);
+  c.drawImage(GROUND.canvas, 0, 0);
+
+  const rise = up(q, 61);                                                // the sign by the house
+  if (rise) {
+    c.save(); c.translate(0, H); c.scale(1, rise);
+    shadow(c); c.fillStyle = "#8a2f24"; c.fillRect(BOARD[0] + 50, -140, 18, 140); c.fillRect(BOARD[0] + BOARD[1] - 68, -140, 18, 140);
+    c.fillStyle = "#b9683e"; c.fillRect(BOARD[0], -154, BOARD[1], 90);
+    SIGN.forEach((bit, i) => { if (T >= bit[3]) card(c, bit, -92, 64, TINTS[0], i % 2 ? .03 : -.03, T < bit[3] + .1); });
+    c.restore();
+  }
+
+  me(c, q, step);
+  const u = ramp(q, 63.25, 63.75);                                       // confetti out of the chimney
+  if (u) for (let i = 0; i < 16; i++) {
+    const a = rnd(i + 500, -2.5, -.6), d = rnd(i + 520, 80, 260) * u;
+    c.save(); c.translate(1590 + cos(a) * d, 590 + sin(a) * d + 90 * u * u); c.rotate(rnd(i + 540, 0, 6) + step);
+    c.fillStyle = FLAGS[i % 4]; c.fillRect(-7, -7, 14, 14); c.restore();
+  }
+  c.drawImage(GRAIN.canvas, 0, 0);
+  c.setTransform(1, 0, 0, 1, 0, 0);
+}
+
+function draw(T) {
+  const c = S, q = floor(T * 8) / 8, step = floor(T * 8);
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; shadow(c, 0); c.setLineDash([]); c.textAlign = "left"; c.textBaseline = "alphabetic";
+  if (T < CUT) {                                                         // the game is still running while the scissors come down
+    const y = lerp(-60, 1140, ramp(T, START, CUT));
+    c.imageSmoothingEnabled = false; c.drawImage(game(T).canvas, 0, 0, W, H); c.imageSmoothingEnabled = true;
+    slit(c, y); scissors(c, y, floor(T * 16) % 2 ? .22 : .05);
+  } else {
+    scene(c, T, q, step);
+    const fall = ramp(q, CUT, 56.75) ** 2;                               // the two halves drop away
+    if (fall < 1) for (const side of [-1, 1]) {
+      c.save(); c.translate(960 + side * (480 + 300 * fall), 540 + 1150 * fall); c.rotate(side * .245 * fall);
+      shadow(c); c.drawImage(FROZEN.canvas, side < 0 ? 0 : 960, 0, 960, H, -480, -540, 960, H);
+      c.restore();
+    }
+    if (!fall) slit(c, H);
+  }
+  CUTS.forEach((bit, i) => {                                             // "Paper and glue," a letter at a time
+    if (T >= bit[3]) card(c, bit, 236 + rnd(i + 40, -7, 7), 96, TINTS[i % 5], rnd(i + 80, -.08, .08) + rnd(i + step * 13, -.012, .012), T < bit[3] + .1);
+  });
+  film(T, S, null, { expo: T < CUT ? 1.05 : 1.16 + .35 * (1 - ramp(T, CUT, CUT + .3)) });
+}
+
+const teko = new FontFace("Teko", "url(assets/fonts/Teko-Bold.ttf)").load().then(f => document.fonts.add(f));
+window.film = { duration: 8.04, ready: Promise.all([type(), teko]).then(() => { build(); draw(START); }), frame: t => draw(START + t) };
+</script>
+</body></html>

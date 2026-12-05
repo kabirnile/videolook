@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/camera-shutter",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/camera-shutter",
+  "name": {
+    "en": "Camera Shutter",
+    "es": "Obturador",
+    "ja": "カメラのシャッター",
+    "ko": "카메라 셔터",
+    "zh-CN": "相机快门"
+  },
+  "about": "A camera shutter for a photo, a freeze frame or a snapshot.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "camera",
+    "shutter",
+    "photo"
+  ],
+  "durationMs": 355,
+  "files": [
+    "community-sound-camera-shutter.m4a",
+    "waves/community-sound-camera-shutter.png"
+  ]
+}

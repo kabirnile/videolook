@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>几何花园</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+  svg { display: block; width: 100%; height: 100%; }
+  .label { font: 600 16px Consolas, monospace; letter-spacing: 4px; }
+  .title { font: 800 126px "Microsoft YaHei", sans-serif; letter-spacing: 9px; }
+  .subtitle { font: italic 24px Georgia, serif; }
+</style>
+<svg id="stage" viewBox="0 0 1920 1080">
+  <defs id="defs">
+    <pattern id="paper" width="183" height="167" patternUnits="userSpaceOnUse"/>
+    <clipPath id="daylight"><circle id="iris" cx="1200" cy="530" r="0"/></clipPath>
+    <clipPath id="typeA"><rect x="126" y="235" width="372" height="155"/></clipPath>
+    <clipPath id="typeB"><rect x="126" y="390" width="372" height="152"/></clipPath>
+    <path id="glint" d="M0-21C2-5 5-2 21 0 5 2 2 5 0 21-2 5-5 2-21 0-5-2-2-5 0-21Z"/>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#night)"/>
+  <use href="#layout" color="#f8eafe"/>
+  <g clip-path="url(#daylight)">
+    <rect width="1920" height="1080" fill="url(#day)"/>
+    <use href="#layout" color="#463054"/>
+  </g>
+  <g id="wash" transform="translate(1200 530)" fill="none">
+    <circle id="washEdge" r="0" stroke="#fda88c" stroke-width="3"/>
+    <circle id="washEcho" r="0" stroke="#f6c6df" stroke-width="1.3"/>
+  </g>
+  <g id="art" transform="translate(1200 530)"/>
+  <rect width="1920" height="1080" fill="url(#paper)" opacity=".55" pointer-events="none"/>
+</svg>
+<script type="module" src="bloom.js"></script>
+</html>

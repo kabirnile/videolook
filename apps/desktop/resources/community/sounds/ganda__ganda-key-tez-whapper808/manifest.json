@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-key-tez-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-key-tez-whapper808",
+  "name": {
+    "en": "Key ( tez' ) @whapper808",
+    "zh-CN": "Key ( tez' ) @whapper808",
+    "ja": "Key ( tez' ) @whapper808",
+    "ko": "Key ( tez' ) @whapper808",
+    "es": "Key ( tez' ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 9899,
+  "files": [
+    "community-sound-ganda-key-tez-whapper808.m4a",
+    "waves/community-sound-ganda-key-tez-whapper808.png"
+  ]
+}

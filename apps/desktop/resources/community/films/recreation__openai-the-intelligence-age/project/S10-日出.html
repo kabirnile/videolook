@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S10 日出</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S10 日出（原片 480–525 帧，1.9 秒）：日出。S09 的田垄还在继续缩小的屏后面，太阳从地平线后面升起，边升边缩。
+// 技法：
+//   素材过网 cells('data/S10-field.png') + halftoneCurve()：田是渲染出来再过网的画面，按屏的分辨率存，每个点一个明暗；
+//            点的大小跟着田的明暗，越远越小，暗处连成实心
+//   屏缩小   SHRINK：接着 S09 以画面左边为锚，17.339 → 16.604 → … → 9.912，489 帧起停在 9.648（素材布局里每帧存的屏）
+//   屏上滑   GLIDE：500 帧起整张屏往上滑，每帧 8.75、7.91、7.09 … px，每步约是上一步的 0.9，20 帧共 68.8 px（素材布局里
+//            每帧存的屏相位就是这样走的）
+//   太阳     SUNRISE（逐帧量的 [x, y, r]）：实心黑圆，圆心 y 780 → 93、半径 256 → 92，都是 ease-out；前 8 帧被一条斜约 1°
+//            的地平线截住
+//   软边     stage().soft(0.7)
+import { stage, dots, frameOf, clamp, INK, PAPER } from './lib/core.js';
+import { cells, halftoneCurve } from './lib/footage.js';
+import { SUNRISE } from './lib/presets.js';
+
+
+const toDot = halftoneCurve();
+const s = stage();
+let field;
+const ready = cells('data/S10-field.png').then((c) => { field = c; });
+
+window.film = {
+  duration: 46 / 24,
+  ready,
+  frame(t) {
+    const k = clamp(frameOf(t), 0, 45), ctx = s.begin(PAPER);
+    const [x, y, r, a, b] = SUNRISE[k];
+    ctx.save();
+    if (a !== undefined) {
+      // 地平线以上才看得见
+      ctx.beginPath();
+      ctx.moveTo(0, a); ctx.lineTo(1920, a + b * 1920); ctx.lineTo(1920, 0); ctx.lineTo(0, 0);
+      ctx.clip();
+    }
+    dots(ctx, [[x, y, r]], INK);
+    ctx.restore();
+    const f = field.frame(k), out = [];
+    for (const [cx, cy, v] of f.dots()) if (v >= 0.002) out.push([cx, cy, toDot(v) * f.s]);
+    s.soft(0.7);
+    dots(ctx, out, INK);
+    s.soft(0);
+  },
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "id": "riverisbuilding/film-scratches",
+  "category": "effects",
+  "pack": "riverisbuilding/effects",
+  "itemId": "effect/film-scratches",
+  "name": {
+    "en": "Film Scratches",
+    "es": "Rayas de película",
+    "ja": "フィルムの傷",
+    "ko": "필름 스크래치",
+    "zh-CN": "胶片划痕"
+  },
+  "about": "Thin light and dark vertical scratches flash and wander over light grain, with one long scratch drifting across. For old-film, archive and silent-movie looks.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "scratches",
+    "film",
+    "vintage",
+    "old",
+    "archive",
+    "loop",
+    "overlay"
+  ],
+  "durationMs": 4000,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "id": "recreation/openai-the-intelligence-age",
+  "category": "films",
+  "title": "复刻 OpenAI《The Intelligence Age》：点阵拉片",
+  "description": "原片《The Intelligence Age》是 OpenAI 的品牌片，2025 年 2 月 9 日播出。制作：Builders Club；音乐：Ratatat《Neckbrace》。  这部复刻只用来拉片学习，画面是在VideoLook拉片实现的；原片的声音、ChatGPT 字样和 OpenAI 标志都属于各自的作者， 不在这部作品的许可之内。",
+  "owner": "recreation",
+  "name": "openai-the-intelligence-age",
+  "duration": 60.1,
+  "categoryTag": null,
+  "manifest": "aa5c0d9fb7271a2d8a83ba03ce455fbd5177384f1a37db77e4a05c55c319ba8b",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 15932,
+      "sha256": "662dec0db6f5535623c2a895edfe19cbf8a14d78c790c57689a27ef2ad039e20"
+    },
+    {
+      "path": "S01-点.html",
+      "bytes": 1284,
+      "sha256": "0a36a7358da45fc7327080dbca70172c3caf25b9083e5a85cd139b48aefdcba5"
+    },
+    {
+      "path": "S02-分裂.html",
+      "bytes": 2014,
+      "sha256": "fa39faa323d83901933ca3bee06dc9ee42d00e8913a25b34e656dd6920c8bc42"
+    },
+    {
+      "path": "S03-猎人.html",
+      "bytes": 1755,
+      "sha256": "462ebcf5b6144b3a8a609c59e037e689a5885abcd45e58e5f40e7704ba3f1f47"
+    },
+    {
+      "path": "S04-夜.html",
+      "bytes": 3148,
+      "sha256": "b443476f17c53fc597b17abf4b169334bf10849cba774b3b1dbbf9286557ca63"
+    },
+    {
+      "path": "S05-火.html",
+      "bytes": 3138,
+      "sha256": "6b9ccff59aa04a35633ba1287c8298ef0f62a928eaad47766cf626aee7d63b72"
+    },
+    {
+      "path": "S06-轮.html",
+      "bytes": 2307,
+      "sha256": "1a5089c24b0767f29981e85a83fd201763ec2192755b2d2e855cafe294bb08a5"
+    },
+    {
+      "path": "S07-收.html",
+      "bytes": 1895,
+      "sha256": "3da4fd4dc4ec440948949ed1101093f42b6701c89e54fa8e92bf1eff152c657b"
+    },
+    {
+      "path": "S08-马.html",
+      "bytes": 1661,
+      "sha256": "0753b4c8c49ba68c56e03ab7697bfda2591123bce5326f0594e81042c41cdf27"
+    },
+    {
+      "path": "S09-玉米.html",
+      "bytes": 1645,
+      "sha256": "576e3ba6831f54961d7fca79d487f55606a5ec5ad64ea65e66d35ffcb46621f8"
+    },
+    {
+      "path": "S10-日出.html",
+      "bytes": 2148,
+      "sha256": "a0b88424966fa15a011915667361c766ea6bf76fc100362d0eb9b2c269b29a59"
+    },
+    {
+      "path": "S11-月落.html",
+      "bytes": 1920,
+      "sha256": "d6d7611472cbf4e022caf9c02c8d8046aff3cb569efc1390c1ffdda7a3203c51"
+    },
+    {
+      "path": "S12-浪与船.html",
+      "bytes": 2166,
+      "sha256": "eb23873aa0b7811ebc24d6a881f7cd5fe14e8a28e36e6535f0b4ae85a6508a16"
+    },
+    {
+      "path": "S13-吞没.html",
+      "bytes": 3920,
+      "sha256": "19a36632a14ae9b36c5066ffc034f16016a3c4837572b6edf0b06fe6d78a4a13"
+    },
+    {
+      "path": "S14-落点.html",
+      "bytes": 3318,
+      "sha256": "fad315e1c7718fd0223fd772180a0eb5d05307e782f314ff4abfad2f0d3b3470"
+    },
+    {
+      "path": "S15-火车.html",
+      "bytes": 2371,
+      "sha256": "5a223c29c35298e29bddb784f1a08e9b72bfd3da8b61c7f751c7352c164c63c8"
+    },
+    {
+      "path": "S16-烟与火花.html",
+      "bytes": 2014,
+      "sha256": "0ddfede46f91ebdb66179cf752402b3101cb3f66835a8de665e44a254fb8f071"
+    },
+    {
+      "path": "S17-电灯.html",
+      "bytes": 2627,
+      "sha256": "c97b6f71fc4c5be7de69b3b3e287c40b265cfe2bce2820fe0a5f89501a7029c3"
+    },
+    {
+      "path": "S18-X光.html",
+      "bytes": 1756,
+      "sha256": "65c9e3c5b99d5a2ffb78c3da6bb4aabc3dad992f051d0f00b42246085f086453"
+    },
+    {
+      "path": "S19-穿过点.html",
+      "bytes": 3118,
+      "sha256": "d37cfd0750398cda943a14c4b40fff82ba785fc276bdd3c249ebe9862282f371"
+    },
+    {
+      "path": "S20-飞机.html",
+      "bytes": 2018,
+      "sha256": "ef6c4f66499507ff8a97fac3383139655e05c71dd7d3bf8affa5d0bf3f53d977"
+    },
+    {
+      "path": "S21-DNA.html",
+      "bytes": 2478,
+      "sha256": "1fdfe3fd4794ce4bc24fee196d089fe3762b754f3746e95a55c85127c5093c82"
+    },
+    {
+      "path": "S22-电视.html",
+      "bytes": 2341,
+      "sha256": "2199dc71b9c7745eb0234292288c64dff2efa04e3a2710d33c8a9ccf7a5631fa"
+    },
+    {
+      "path": "S23-登月.html",
+      "bytes": 1735,
+      "sha256": "c07e1d25f052fd53bc12c4f04107909071d32f4020acca9bb3adbab88779a302"
+    },
+    {
+      "path": "S24-联网.html",
+      "bytes": 2630,
+      "sha256": "ba12f81ffe27f1c82f8aa401347744f67d24a5086da5355d6bb8bcb65b87e1d7"
+    },
+    {
+      "path": "S25-芯片.html",
+      "bytes": 1597,
+      "sha256": "ab394d6c5bcc8f615e84ef031a924e032450f96e35ea99bcaa71c13cbf41fbee"
+    },
+    {
+      "path": "S26-四个点.html",
+      "bytes": 4113,
+      "sha256": "1122e695be09c8dbb52be6e1066ddec652b418e3d5839a17b028da786c6494fa"
+    },
+    {
+      "path": "S27-星爆.html",
+      "bytes": 1972,
+      "sha256": "92f5daf37f7533f30bc2285ed1acfab65ef61a671b10827c22c8726ea0949ed3"
+    },
+    {
+      "path": "S28-聚.html",
+      "bytes": 2323,
+      "sha256": "c02d50b6fd3c66211d16d747bfc9ca92f591e6eec3abf56881f8c256b9bb2549"
+    },
+    {
+      "path": "S29-光球.html",
+      "bytes": 1061,
+      "sha256": "b642b9587694399c9bc2cdee8cd076cf2e808e60b598e54edec7fee898648af7"
+    },
+    {
+      "path": "S30-ChatGPT.html",
+      "bytes": 2269,
+      "sha256": "aa94aec33973762a3a57ce57c0adcaa583d373aba10b813c9fc4e57e87fde940"
+    },
+    {
+      "path": "S31-标志.html",
+      "bytes": 1192,
+      "sha256": "ae7ed0f8776efa6a16fa9f2e4b5585682bc9e34ef1e788f11d38b390825a578c"
+    },
+    {
+      "path": "assets/audio/original.m4a",
+      "bytes": 973749,
+      "sha256": "09070a906d3578c91dc1930f5348c77933e7f8c6391130e1466e881962c76a5f"
+    },
+    {
+      "path": "data/S02-goo.json",
+      "bytes": 27212,
+      "sha256": "1ed9037afa253decfccb038dbe2503ca76a508d30f42e6a9d9f35c48a29c1c28"
+    },
+    {
+      "path": "data/S03-hunters.json",
+      "bytes": 10452,
+      "sha256": "3987431b451065d41da332112bceebe7e9eb7f61629751d35492024771336ad1"
+    },
+    {
+      "path": "data/S03-hunters.png",
+      "bytes": 5748,
+      "sha256": "b2aafd5cdf2984ad333f639d550b09fa15454c10aa8b1461e7e2bd118ad9656b"
+    },
+    {
+      "path": "data/S05-fire.json",
+      "bytes": 3224,
+      "sha256": "aea2e4a9bdfcf270cffccc43f7a94f6ae1151a137b9d7e9205aa99df4cedd291"
+    },
+    {
+      "path": "data/S05-fire.png",
+      "bytes": 2018,
+      "sha256": "be1efdb477aeebeb95b5b19f70d0ebf18a22562d4cd6768e604e8f908252f5d5"
+    },
+    {
+      "path": "data/S06-grid.png",
+      "bytes": 1294,
+      "sha256": "c8581096aae2d9729370f6458f130a69ca49b721d1eb03c36a430f050ce8614a"
+    },
+    {
+      "path": "data/S06-wheel.json",
+      "bytes": 40203,
+      "sha256": "30f7d13587be1104f62f5d81bcb5b9bc76f734ff560f0d9902861f9908ed6119"
+    },
+    {
+      "path": "data/S08-horses.json",
+      "bytes": 8035,
+      "sha256": "703335e3cdc60466ae39c419496ab4235a71555263d33f36bd81ec3f553ebb4f"
+    },
+    {
+      "path": "data/S08-horses.png",
+      "bytes": 11098,
+      "sha256": "cc3c98374df246100af7927300fd6527aceb27b9a023914308016ca8b617e45e"
+    },
+    {
+      "path": "data/S09-corn.json",
+      "bytes": 4811,
+      "sha256": "25270d5f17a2da57d7e7f44446a38b277137b2582b3971485335690c69b15267"
+    },
+    {
+      "path": "data/S09-corn.png",
+      "bytes": 19686,
+      "sha256": "ac31468fdc0b20219d90d47ea8fd181a74a324e7fd214b17ea6b2bf5b64c880c"
+    },
+    {
+      "path": "data/S10-field.json",
+      "bytes": 5197,
+      "sha256": "e0a92d79ca812b1d04be49f42a9a28a5884011cdbc8018ccf5091533bc4d8c33"
+    },
+    {
+      "path": "data/S10-field.png",
+      "bytes": 226352,
+      "sha256": "6ae6c1474c4a14fce7b9dd046fe07b233d943fabf7c1f11a5db6c44f28b51123"
+    },
+    {
+      "path": "data/S11-sea.json",
+      "bytes": 1630,
+      "sha256": "c9998a4eebbb58f02f56b2036f278fe5ba8473bbc349787287cffe079a934362"
+    },
+    {
+      "path": "data/S11-sea.png",
+      "bytes": 1952,
+      "sha256": "d5ef85eeb94750dca03066cfc01960b575073e73f477ccf13bbdb07d64b32fc5"
+    },
+    {
+      "path": "data/S12-sea.json",
+      "bytes": 16743,
+      "sha256": "17bfea1af6fc6970da31d0e1bb39e3f8b1c47bf4501436942f0db0e0d78f7856"
+    },
+    {
+      "path": "data/S12-sea.png",
+      "bytes": 282231,
+      "sha256": "ab9ccb952ef93e36960767e9fb680d0461a8cffddd14c01e061d542d654e3525"
+    },
+    {
+      "path": "data/S13-swallow.json",
+      "bytes": 1129,
+      "sha256": "53030892a3d2680ecc51c0242fdd6d2ec10ba1bdb1416ad1ead4c56462af0e28"
+    },
+    {
+      "path": "data/S13-swallow.png",
+      "bytes": 22645,
+      "sha256": "457a5961427847c5d10f0402ec98f8a2552ba6dbc2ea2c90ef51d68b0be29e34"
+    },
+    {
+      "path": "data/S14-swirl.json",
+      "bytes": 189244,
+      "sha256": "c7aaec73b452810ced42e3b41d9ec3c1afee582ecc3bb7ade442ea8f55686e9c"
+    },
+    {
+      "path": "data/S14-swirl.png",
+      "bytes": 9239,
+      "sha256": "95abc5e6c4c6ba0c1c6c39e16a50d0ff857cf87d281c3631df410a7b2b2b36c1"
+    },
+    {
+      "path": "data/S15-train.json",
+      "bytes": 3325,
+      "sha256": "ac01e69caede550c7829ee3588fef7e727463f15a19b268971eeb40a70f04e68"
+    },
+    {
+      "path": "data/S15-train.png",
+      "bytes": 38588,
+      "sha256": "bcc45448c62e23d5f0f882dfdb084e3ae0920e2b1728e5cda6e78e4b65052bab"
+    },
+    {
+      "path": "data/S16-steam.json",
+      "bytes": 3091,
+      "sha256": "9b5f23fde19d26b0bd4becc1ea723053ce0731122a9b3e3a3e2c2413f1b143fa"
+    },
+    {
+      "path": "data/S16-steam.png",
+      "bytes": 16507,
+      "sha256": "d596b19f76ca7479b06f8a701427093b578bd0323069bac96e6f32083a2ff797"
+    },
+    {
+      "path": "data/S17-bulb.json",
+      "bytes": 3640,
+      "sha256": "eb38d30c01ea6cb656e9fe1c3108b0ffe5e7590c948588ef7bb2f866dc0a8f00"
+    },
+    {
+      "path": "data/S17-bulb.png",
+      "bytes": 38017,
+      "sha256": "8fe1f7fcc6acb90327460a079dccceef8699b9693ecfce56719657640f3ff7f0"
+    },
+    {
+      "path": "data/S18-xray.json",
+      "bytes": 3255,
+      "sha256": "911e5bbb52888d3a3acffdc8a9f808182a3d50b2d7ecdf04e76679c889a1cbb3"
+    },
+    {
+      "path": "data/S18-xray.png",
+      "bytes": 112687,
+      "sha256": "d34a2ad003fb40e002f177ab9e167349d9f6710cb49666bcba3e74b4ce15477e"
+    },
+    {
+      "path": "data/S19-dive.json",
+      "bytes": 859,
+      "sha256": "a535e8e92d6e086aebff2cc78c1aad8476e49c514a659189ce98f21bc3e65e8a"
+    },
+    {
+      "path": "data/S19-dive.png",
+      "bytes": 495,
+      "sha256": "4c6a350671e5aff004aaaaafa1831a4c617153bbd2a223ead471aa01d7aabb50"
+    },
+    {
+      "path": "data/S20-plane.json",
+      "bytes": 329640,
+      "sha256": "e1d4e1fe022042b611d692964bcdf7e6dc1bbe22fb3125929add4be1d72e11f5"
+    },
+    {
+      "path": "data/S21-dive.json",
+      "bytes": 15267,
+      "sha256": "40fc8a8d459dd757742e351d661eaddb9e331b39e3090030560ab29123169a2b"
+    },
+    {
+      "path": "data/S22-tv.json",
+      "bytes": 487,
+      "sha256": "74fc56ba06315987e07ef50ae1fa26a62cf638cbf38e3583eddd5f016314473f"
+    },
+    {
+      "path": "data/S22-tv.png",
+      "bytes": 41389,
+      "sha256": "cb7fe6e4cd81a2f828befab7449c796fe213dd2ed433662cb421f2bf6806b39f"
+    },
+    {
+      "path": "data/S23-moon.json",
+      "bytes": 648,
+      "sha256": "ffb291e1dc9efc7bdcb2dd6364fc0e89cf63f06b454b11ebe3d2481fd917b354"
+    },
+    {
+      "path": "data/S23-moon.png",
+      "bytes": 114274,
+      "sha256": "83971130d8891505f0883dc91dd61aaf05a59c2a54c71de93eaa8bb64b6fd5d7"
+    },
+    {
+      "path": "data/S24-net.json",
+      "bytes": 626,
+      "sha256": "acd04f1454c778817e99af186603e66c08b996548ed064c532d08aa78a1897c6"
+    },
+    {
+      "path": "data/S24-net.png",
+      "bytes": 8434,
+      "sha256": "c7870a6e03685c48be0506847838ce58517059b0d07923e08cce2cc94802801f"
+    },
+    {
+      "path": "data/S25-chip.json",
+      "bytes": 156663,
+      "sha256": "b10f0a4bd85a732919eab7c5d986bf72cd5990b08bf87cae58c832a0d81a179f"
+    },
+    {
+      "path": "data/S31-logo.json",
+      "bytes": 4976,
+      "sha256": "2f8c70afc68d2104625644b0bbab186ccc6e74f36edeeee70b27f7c8fea3051f"
+    },
+    {
+      "path": "film.html",
+      "bytes": 2941,
+      "sha256": "fd08a0f62f8b4d267486f036c0cde149a14fea7be53d40a412a4020d88004828"
+    },
+    {
+      "path": "lib/core.js",
+      "bytes": 5780,
+      "sha256": "7cf20544af0a7d20684c100a2e5ed3ea5cc80a59d3f1e58415dd15b5a7557c73"
+    },
+    {
+      "path": "lib/flight.js",
+      "bytes": 4279,
+      "sha256": "339cc7cdf546b156727cc819680dc741b4f4be8719caaf82d7a8ebd80dc7c079"
+    },
+    {
+      "path": "lib/footage.js",
+      "bytes": 5476,
+      "sha256": "e537bb33b28ad5c9fb1af9aed4ef28bcc7fbf4bcffbd320933da4d811542ad71"
+    },
+    {
+      "path": "lib/goo.js",
+      "bytes": 9424,
+      "sha256": "922e0c30e4dcaeb439dbe00dc8cb7d226a1619a65604da2710e53222d4c25b76"
+    },
+    {
+      "path": "lib/orb.js",
+      "bytes": 4803,
+      "sha256": "ba77db02931a1439f2703fa2d29a74a02b65939c647d0e6d3ecffcecf5355279"
+    },
+    {
+      "path": "lib/page.css",
+      "bytes": 132,
+      "sha256": "024d7233576d2e9e61e8ac109bd9dcbd651ac0cf86c55f233c2b08f4f3a897de"
+    },
+    {
+      "path": "lib/presets.js",
+      "bytes": 8273,
+      "sha256": "286527f77e337edb1383163bc8053c33d2ba2b2dfb5a31642720894e71c798f6"
+    },
+    {
+      "path": "lib/screen.js",
+      "bytes": 8352,
+      "sha256": "22fd50787e325c0ed7abd88e7d24d5ebc4eb339248b9020e6aa97cd3fd8ee680"
+    },
+    {
+      "path": "lib/shape.js",
+      "bytes": 1175,
+      "sha256": "8cd6dd7900a1c5f7b27815e4679c664abf3b2e0008ae0ade459f1feac2849ec5"
+    },
+    {
+      "path": "lib/space.js",
+      "bytes": 8578,
+      "sha256": "1534bffc0e4657c9d8143af374c1db312ad925ba5ee4f3decf6bd77b9949ba60"
+    },
+    {
+      "path": "lib/spark.js",
+      "bytes": 1339,
+      "sha256": "bef1d09d8d93eb0914e9c127c35433409239a539bfaa3f8790f42fd2eb45d81d"
+    },
+    {
+      "path": "lib/sprite.js",
+      "bytes": 2718,
+      "sha256": "09bae15f87318332c175670aecf09e4313f07da0f4ba6742e80fbd498af1f5c3"
+    },
+    {
+      "path": "lib/trace.js",
+      "bytes": 2727,
+      "sha256": "7c6ccc87d287fa7c0414e20d86fae3441ff3ac21b570ff6c8a43ac4af19abd69"
+    },
+    {
+      "path": "lib/tv.js",
+      "bytes": 2610,
+      "sha256": "a8388551a282cb218861d44152582acc950613069683cfdf2fe4fb9e36f67b68"
+    },
+    {
+      "path": "lib/type.js",
+      "bytes": 1371,
+      "sha256": "80adbfe4227a7d513a8f7457a25944dfc18d15190c6f5b2164450d8149ad6b13"
+    },
+    {
+      "path": "lib/voice.js",
+      "bytes": 3930,
+      "sha256": "3ce8a9e70c1e604c3a1eea2ec74ad3b6c9062f5d327cdce546ad32beb3c1c43e"
+    }
+  ],
+  "poster": "poster.jpg",
+  "preview": "preview.mp4"
+}

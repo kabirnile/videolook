@@ -1,0 +1,27 @@
+{
+  "id": "riverisbuilding/heart-doodle",
+  "category": "stickers",
+  "pack": "riverisbuilding/stickers",
+  "itemId": "sticker/heart-doodle",
+  "name": {
+    "en": "Heart Doodle",
+    "es": "Corazón dibujado",
+    "ja": "ハートの落書き",
+    "ko": "하트 낙서",
+    "zh-CN": "手绘爱心"
+  },
+  "about": "A pink hand-drawn heart outline. For love and favourite moments.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "heart",
+    "doodle",
+    "handdrawn"
+  ],
+  "durationMs": 3000,
+  "files": [
+    "files/sticker.html",
+    "files/sticker.png",
+    "saved.json"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-vox-hood-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-vox-hood-whapper808",
+  "name": {
+    "en": "Vox ( hood ) @whapper808",
+    "zh-CN": "Vox ( hood ) @whapper808",
+    "ja": "Vox ( hood ) @whapper808",
+    "ko": "Vox ( hood ) @whapper808",
+    "es": "Vox ( hood ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 3077,
+  "files": [
+    "community-sound-ganda-vox-hood-whapper808.m4a",
+    "waves/community-sound-ganda-vox-hood-whapper808.png"
+  ]
+}

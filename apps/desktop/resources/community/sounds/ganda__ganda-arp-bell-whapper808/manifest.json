@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-arp-bell-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-arp-bell-whapper808",
+  "name": {
+    "en": "Arp ( Bell ) @whapper808",
+    "zh-CN": "Arp ( Bell ) @whapper808",
+    "ja": "Arp ( Bell ) @whapper808",
+    "ko": "Arp ( Bell ) @whapper808",
+    "es": "Arp ( Bell ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 6857,
+  "files": [
+    "community-sound-ganda-arp-bell-whapper808.m4a",
+    "waves/community-sound-ganda-arp-bell-whapper808.png"
+  ]
+}

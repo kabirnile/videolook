@@ -1,0 +1,27 @@
+{
+  "id": "riverisbuilding/focus-lines",
+  "category": "stickers",
+  "pack": "riverisbuilding/stickers",
+  "itemId": "sticker/focus-lines",
+  "name": {
+    "en": "Focus Lines",
+    "es": "Líneas de foco",
+    "ja": "集中線",
+    "ko": "집중선",
+    "zh-CN": "聚焦线"
+  },
+  "about": "Black burst lines that draw the eye to the centre. For reveals and look-here moments.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "focus",
+    "burst",
+    "handdrawn"
+  ],
+  "durationMs": 3000,
+  "files": [
+    "files/sticker.html",
+    "files/sticker.png",
+    "saved.json"
+  ]
+}

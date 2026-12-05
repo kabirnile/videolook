@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-pad-klicki-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-pad-klicki-whapper808",
+  "name": {
+    "en": "Pad ( klicki ) @whapper808",
+    "zh-CN": "Pad ( klicki ) @whapper808",
+    "ja": "Pad ( klicki ) @whapper808",
+    "ko": "Pad ( klicki ) @whapper808",
+    "es": "Pad ( klicki ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 3669,
+  "files": [
+    "community-sound-ganda-pad-klicki-whapper808.m4a",
+    "waves/community-sound-ganda-pad-klicki-whapper808.png"
+  ]
+}

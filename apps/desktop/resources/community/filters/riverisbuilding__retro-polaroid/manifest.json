@@ -1,0 +1,25 @@
+{
+  "id": "riverisbuilding/retro-polaroid",
+  "category": "filters",
+  "pack": "riverisbuilding/filters",
+  "itemId": "filter/retro-polaroid",
+  "name": {
+    "en": "Retro Instant",
+    "es": "Instantánea retro",
+    "ja": "レトロインスタント",
+    "ko": "레트로 즉석사진",
+    "zh-CN": "复古拍立得"
+  },
+  "about": "Faded, warm and slightly green in the shadows, like an instant photo. For memories and throwbacks.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "retro",
+    "instant",
+    "faded"
+  ],
+  "durationMs": 0,
+  "files": [
+    "sample.jpg"
+  ]
+}

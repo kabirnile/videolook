@@ -1,0 +1,32 @@
+{
+  "id": "riverisbuilding/confetti",
+  "category": "effects",
+  "pack": "riverisbuilding/effects",
+  "itemId": "effect/confetti",
+  "name": {
+    "en": "Confetti",
+    "es": "Confeti",
+    "ja": "紙吹雪",
+    "ko": "색종이",
+    "zh-CN": "彩纸飘落"
+  },
+  "about": "Colorful confetti squares, strips and dots flutter down in several depths. For celebrations, birthdays, wins and announcements.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "confetti",
+    "party",
+    "celebration",
+    "birthday",
+    "colorful",
+    "loop",
+    "overlay"
+  ],
+  "durationMs": 5000,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

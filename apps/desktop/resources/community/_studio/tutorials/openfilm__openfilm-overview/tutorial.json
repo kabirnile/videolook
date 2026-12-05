@@ -1,0 +1,1628 @@
+{
+  "owner": "openfilm",
+  "name": "openfilm-overview",
+  "version": 1,
+  "title": "全面认识 VideoLook",
+  "about": "VideoLook 是什么，窗口里每一块做什么，一部片子怎样从一句话做到导出和分享。",
+  "language": "zh-CN",
+  "tags": [
+    "入门",
+    "桌面版",
+    "新手"
+  ],
+  "license": "CC-BY-4.0",
+  "body": "VideoLook 是一个做影片的桌面应用。你在对话里说想要什么，智能体就在你电脑上的项目文件夹里把片子做出来；做好的片子可以在画面里点着改、在时间线上剪，导出成视频，也能分享到社区，让别人一键「做同款」。它免费、开源，项目都留在你自己的电脑上。\n\n这篇带你把 VideoLook 完整认识一遍：窗口里每一块是做什么的，一部片子怎样开始、怎样修改，最后怎样导出和分享。先花一分半钟，看看用 VideoLook 做的介绍片：\n\n[VideoLook intro](https://deducia.com)\n\n### 窗口里有什么\n\n![打开一个项目时的窗口（项目：One Prompt）](pictures/c08a4bb850c5e74bb86f62705c19edb389d9a18978a1041d8c61ec5dda97ae3a.jpg)\n\n1. **侧栏**：上面是「项目」「社区」「资源库」，下面「我的项目」列出你的每个项目和项目里的对话。按 ⌘K 可以搜索，也可以开新对话。\n\n2. **对话栏**：和智能体说话的地方。你说想要什么，它就在这个项目里动手。\n\n3. **编辑器标签**：现在开着「剪辑」，点「+」还能打开画布、浏览器等编辑器。\n\n4. **预览**：片子在这里播放。点画面里的文字、图片，就能直接改。\n\n5. **时间线**：画面和声音按时间排开，可以拖动、剪开、加字幕、做封面。\n\n6. **版本历史、导出和设置**：在窗口右上角。\n\n7. **账号和通知**：登录 VideoLook，看社区里的回复和新关注。\n\n### 开始一部片子\n\n有三种开始方式，选一种就行：\n\n1. **直接说**：还没打开项目时，按 ⌘K 选「新对话」，在「想做点什么？」下面说出你要的片子，按回车。VideoLook 会用这句话给项目起名、建好文件夹，智能体随即开始做。\n\n2. **新建项目**：点侧栏的「项目」，再点右上角「新建项目」，得到一个空项目；它旁边的箭头里还有「打开文件夹」「从 GitHub 获取」「从示例开始」。\n\n3. **做同款**：在社区看到喜欢的影片，点「做同款」，整部片子（画面、声音、代码）会复制成你自己的一个新项目，原片不受影响。\n\n![还没有项目时，「项目」页直接给出四种开始方式](pictures/6df051057151da65da76ab87fb1f84062ffaa1b233939a85e9e25c78d91b5450.jpg)\n\n![从示例开始 › 做同款：One Prompt 复制成一个新项目并打开（等待下载的部分加速了）](pictures/622003c2f49086542462808e4f739b5a10d17a6061b188f548e5ccf3f9f6efb1.mp4)\n\n> [!TIP]\n> 每个项目就是这台电脑上的一个文件夹，片子由网页、素材和声音文件组成。在侧栏的项目上右键 ›「打开文件夹」就能找到它，用别的智能体或编辑器也能打开。\n\n### 和智能体一起做\n\n下面是一个真实的例子：在一个空项目里说了一句话，不到两分钟，智能体做出了一支 10 秒的片头。\n\n![一句话做出 10 秒片头（智能体 Codex，模型 GPT-6.2 Sol，思考强度 Xhigh；等待的部分加速了）](pictures/5b4e88efc786e162f08bcbe6722fadc242d4bc4421edc7dbaf9dbd84da4822ba.mp4)\n\n用的就是下面这句话，你也可以复制去试试：\n\n```prompt\n做一支 10 秒的横版片头。全部用网页代码画，不用图片、视频和声音素材：深蓝到黑的渐变背景，细小的光点缓缓漂浮；正中间大字「全面认识 VideoLook」逐字浮现，接着下面一行小字「一个窗口，做完一部片子」淡入；最后一秒整体淡出。\n```\n\n![做完以后，对话里列出它每一步做了什么、改了哪些文件，片子已经放进时间线](pictures/769612f16971694c79f7b7ef4a581b8c51bf58ef97526a7e29ec87f4200d21fd.jpg)\n\n说得越具体，第一次就越接近你想要的。最好说清楚：\n\n- 时长，横版还是竖版；\n\n- 画面里有什么、文字写什么、节奏快还是慢；\n\n- 不想要什么，比如「不用视频素材」。\n\n输入框里还有两个快捷方式：输入「/」选技能；输入「@」引用项目里的文件、播放头所在的时刻，或者你在画面、时间线上选中的内容。\n\n![输入「@」：引用当前时刻、选中的内容或项目里的素材](pictures/8ffefae2c6db4e6778f5800a7abee1969c46d896952d0683b98fb4837e9b735f.jpg)\n\n输入框下面可以换智能体和模型：Codex、Claude Code，或者 VideoLook 自带的智能体，还能调思考强度。旁边显示「设置」的，是还没装好或还没登录的，点一下按提示完成。\n\n![选择智能体、模型和思考强度](pictures/59247681254e0a57b24defb369a3e5630a8d409be3073d836d684239872eb44a.jpg)\n\n> [!TIP]\n> 不满意就接着说「这里改成……」。想退回，可以点那一轮下面的「撤销」，把它改过的文件恢复原样；也可以在「版本历史」里回到之前的版本。\n\n### 在画面里直接改\n\n小改动不用找智能体。点预览里的文字、图片或形状，右边会出现它的设置：\n\n- **属性**：位置、大小、字体、字号、颜色；\n\n- **文本**：直接改文字；\n\n- **调节**和**效果**：调色，加投影、模糊、渐隐边缘等效果。\n\n![点中副标题，字号从 34 改成 56，再把文字改成「说一句话，做一部片子」](pictures/419903bd90a306c06b05c6142c4fff19339afb6be91122bc78c47a6309a5593a.mp4)\n\n选中以后，也可以在对话里输入「@」带上「当前选中」，再说「把它改大一点」，智能体就知道你说的是哪一个。\n\n### 编辑器：剪辑、画布、浏览器\n\n一个项目里可以同时开几个编辑器，像浏览器标签页一样切换。点标签栏的「+」，可以搜索编辑器、输入网址，或者去社区找更多编辑器。\n\n![新标签页：剪辑、画布、浏览器](pictures/71d9a8429ef786ee6dd565b9d62a0e2cb15678fdf44ce8bbaa99ab24fd454e37.jpg)\n\n- **剪辑**：时间线、片段、字幕、配乐、封面和导出，片子最后在这里完成。\n\n- **画布**：一块无限大的板子。双击添加文字、图片、视频、音频节点，或者上传、从素材库选取，把想法、参考和镜头摆在一起，再生成素材。\n\n- **浏览器**：在应用里查资料、找参考，不用离开项目。\n\n![在画布上双击，添加节点](pictures/732925a6e4405eb012db29b9c12c2b138355854dbebe721bfe98b59078b55bbf.jpg)\n\n### 版本历史和导出\n\n右上角的时钟是「版本历史」：随时保存一个版本，之后能回到任何一个，还能看到每个版本改了哪些文件。打开「自动保存版本」，就不用自己记着保存。\n\n![版本历史](pictures/34b2d838b5917aaebb6dd806ae47e724cba378c8d8cd50b40427ef86d07c6ae4.jpg)\n\n旁边的「导出」可以导出：\n\n- **视频文件**：H.264、HEVC、ProRes 等编码，也有社交平台的常用预设；\n\n- **剪辑工程**：剪映、Final Cut Pro、Premiere Pro、DaVinci Resolve 能直接打开；\n\n- 透明素材、GIF、音频、字幕、图片，以及整个项目。\n\n导出全部在这台电脑上完成，用硬件编码，不会上传任何内容。\n\n![导出](pictures/20752a211dc0b8a0fb2e5b83a33c1afc0265c64f297c0c4723761f6946ab769f.jpg)\n\n### 资源库\n\n侧栏的「资源库」放着所有影片都能用的东西：\n\n- **文件**：导入的文件，或者连接进来的文件夹，本机、外接盘、NAS 上的都行；\n\n- **素材**：素材包、配音（你的音色）、模板、音效、音乐、文本、贴纸、滤镜、特效、转场；\n\n- **插件和技能**：装好的编辑器、连接器和技能，在这里开关、更新、移除。\n\n![资源库](pictures/64e9086e3e50c53ed7e4e13cb437ac99a7fef4557a0ce7950cb3beed2bcd53aa.jpg)\n\n### 社区\n\n「社区」里是大家用 VideoLook 做的影片、写的文章，以及分享的插件、技能和素材。\n\n![社区首页](pictures/f518a4d243efec02506d32fa1be3686fb1503745e0345249327b8e339b3a0111.jpg)\n\n- **影片**：打开就能看。喜欢就点「做同款」；正在做片子的话，还可以用「让 AI 参考」把整部片子或正在播放的那一段带进对话。\n\n- **插件、技能、素材**：在社区里装上或保存，之后在资源库里管理。\n\n- **模型榜单**：剪辑、智能体、图片、视频、配音、音乐、语音识别，每一步该用哪个模型，有分数、价格和性价比推荐。\n\n![影片页：观看、做同款、让 AI 参考](pictures/4c34edc6b714e57c53cea1f5d601e9479d00e02038897e02f5d52969d5d1fa5c.jpg)\n\n![模型榜单](pictures/883e863fe107cd6c89de2484e7b202d87264d1d8b4039194212d4470cc8a4441.jpg)\n\n想分享自己的作品，点社区右上角的「发布」，可以发布文章、影片、插件、技能和素材。\n\n### 账号\n\n左下角是账号。不登录也能做片子、导出、逛社区；点赞、收藏、评论、关注和发布需要登录 VideoLook 账号，点到的时候会弹窗提示。\n\n![没登录时点「发布」](pictures/eb69cc1c36440f04302c33f99eafdb731158ffd36f5a95d5f62301f00afa0aea.jpg)\n\n登录以后，还能用 VideoLook 提供的模型：VideoLook 自带的智能体，以及配音、生成图片、视频和音乐，按用量扣积分；也可以用你自己的 API key。\n\n![账号菜单](pictures/1432ccacbcbf48e2941e960ca96c2307700ed21099e9bde6c7a66262807b8fb1.jpg)\n\n### 下一步\n\n- 去「社区 › 影片」挑一部，点「做同款」，把它改成你自己的；\n\n- 或者按 ⌘K 开一个新对话，说出你想做的第一部片子。\n\n做好了，记得发到社区给大家看看。\n\n截图摄于 2026 年 11 月，界面以后可能会有变化。",
+  "doc": {
+    "v": 1,
+    "blocks": [
+      {
+        "id": "of-1-kgqjyf",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "VideoLook 是一个做影片的桌面应用。你在对话里说想要什么，智能体就在你电脑上的项目文件夹里把片子做出来；做好的片子可以在画面里点着改、在时间线上剪，导出成视频，也能分享到社区，让别人一键「做同款」。它免费、开源，项目都留在你自己的电脑上。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-2-h558ic",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这篇带你把 VideoLook 完整认识一遍：窗口里每一块是做什么的，一部片子怎样开始、怎样修改，最后怎样导出和分享。先花一分半钟，看看用 VideoLook 做的介绍片：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-3-5eyzjt",
+        "type": "film",
+        "props": {
+          "film": "openfilm.openfilm-intro",
+          "title": "VideoLook intro"
+        },
+        "children": []
+      },
+      {
+        "id": "of-4-7e3cgm",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "窗口里有什么",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-5-yqmg3q",
+        "type": "image",
+        "props": {
+          "url": "pictures/c08a4bb850c5e74bb86f62705c19edb389d9a18978a1041d8c61ec5dda97ae3a.jpg",
+          "name": "",
+          "caption": "打开一个项目时的窗口（项目：One Prompt）",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "of-6-xr1i04",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "侧栏",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：上面是「项目」「社区」「资源库」，下面「我的项目」列出你的每个项目和项目里的对话。按 ⌘K 可以搜索，也可以开新对话。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-7-nm9xpl",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "对话栏",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：和智能体说话的地方。你说想要什么，它就在这个项目里动手。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-8-84308u",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "编辑器标签",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：现在开着「剪辑」，点「+」还能打开画布、浏览器等编辑器。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-9-f5en5j",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "预览",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：片子在这里播放。点画面里的文字、图片，就能直接改。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-a-swkryf",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "时间线",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：画面和声音按时间排开，可以拖动、剪开、加字幕、做封面。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-b-t7ezpx",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "版本历史、导出和设置",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：在窗口右上角。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-c-kqsm4h",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "账号和通知",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：登录 VideoLook，看社区里的回复和新关注。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-d-m610ir",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "开始一部片子",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-e-uy5k4g",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "有三种开始方式，选一种就行：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-f-cxph9m",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "直接说",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：还没打开项目时，按 ⌘K 选「新对话」，在「想做点什么？」下面说出你要的片子，按回车。VideoLook 会用这句话给项目起名、建好文件夹，智能体随即开始做。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-g-ojv74w",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "新建项目",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：点侧栏的「项目」，再点右上角「新建项目」，得到一个空项目；它旁边的箭头里还有「打开文件夹」「从 GitHub 获取」「从示例开始」。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-h-o013wd",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "做同款",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：在社区看到喜欢的影片，点「做同款」，整部片子（画面、声音、代码）会复制成你自己的一个新项目，原片不受影响。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-i-a0lvff",
+        "type": "image",
+        "props": {
+          "url": "pictures/6df051057151da65da76ab87fb1f84062ffaa1b233939a85e9e25c78d91b5450.jpg",
+          "name": "",
+          "caption": "还没有项目时，「项目」页直接给出四种开始方式",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "of-j-t3ehr5",
+        "type": "video",
+        "props": {
+          "url": "pictures/622003c2f49086542462808e4f739b5a10d17a6061b188f548e5ccf3f9f6efb1.mp4",
+          "name": "",
+          "caption": "从示例开始 › 做同款：One Prompt 复制成一个新项目并打开（等待下载的部分加速了）",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "of-k-bea3od",
+        "type": "callout",
+        "props": {
+          "tone": "tip"
+        },
+        "content": [
+          {
+            "text": "每个项目就是这台电脑上的一个文件夹，片子由网页、素材和声音文件组成。在侧栏的项目上右键 ›「打开文件夹」就能找到它，用别的智能体或编辑器也能打开。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-l-kdc823",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "和智能体一起做",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-m-80sc4v",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "下面是一个真实的例子：在一个空项目里说了一句话，不到两分钟，智能体做出了一支 10 秒的片头。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-n-wu3ydh",
+        "type": "video",
+        "props": {
+          "url": "pictures/5b4e88efc786e162f08bcbe6722fadc242d4bc4421edc7dbaf9dbd84da4822ba.mp4",
+          "name": "",
+          "caption": "一句话做出 10 秒片头（智能体 Codex，模型 GPT-6.2 Sol，思考强度 Xhigh；等待的部分加速了）",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "of-o-qz4vxt",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "用的就是下面这句话，你也可以复制去试试：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-p-xorpic",
+        "type": "prompt",
+        "props": {},
+        "content": [
+          {
+            "text": "做一支 10 秒的横版片头。全部用网页代码画，不用图片、视频和声音素材：深蓝到黑的渐变背景，细小的光点缓缓漂浮；正中间大字「全面认识 VideoLook」逐字浮现，接着下面一行小字「一个窗口，做完一部片子」淡入；最后一秒整体淡出。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-q-qujbix",
+        "type": "image",
+        "props": {
+          "url": "pictures/769612f16971694c79f7b7ef4a581b8c51bf58ef97526a7e29ec87f4200d21fd.jpg",
+          "name": "",
+          "caption": "做完以后，对话里列出它每一步做了什么、改了哪些文件，片子已经放进时间线",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "of-r-gyin62",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "说得越具体，第一次就越接近你想要的。最好说清楚：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-s-4di65h",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "时长，横版还是竖版；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-t-9eh7zq",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "画面里有什么、文字写什么、节奏快还是慢；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-u-yogxup",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "不想要什么，比如「不用视频素材」。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-v-e9x4vb",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "输入框里还有两个快捷方式：输入「/」选技能；输入「@」引用项目里的文件、播放头所在的时刻，或者你在画面、时间线上选中的内容。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-w-xlrmng",
+        "type": "image",
+        "props": {
+          "url": "pictures/8ffefae2c6db4e6778f5800a7abee1969c46d896952d0683b98fb4837e9b735f.jpg",
+          "name": "",
+          "caption": "输入「@」：引用当前时刻、选中的内容或项目里的素材",
+          "showPreview": true,
+          "previewWidth": 410,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "of-x-cxcs7j",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "输入框下面可以换智能体和模型：Codex、Claude Code，或者 VideoLook 自带的智能体，还能调思考强度。旁边显示「设置」的，是还没装好或还没登录的，点一下按提示完成。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-y-de4zbl",
+        "type": "image",
+        "props": {
+          "url": "pictures/59247681254e0a57b24defb369a3e5630a8d409be3073d836d684239872eb44a.jpg",
+          "name": "",
+          "caption": "选择智能体、模型和思考强度",
+          "showPreview": true,
+          "previewWidth": 410,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "of-z-0l57ia",
+        "type": "callout",
+        "props": {
+          "tone": "tip"
+        },
+        "content": [
+          {
+            "text": "不满意就接着说「这里改成……」。想退回，可以点那一轮下面的「撤销」，把它改过的文件恢复原样；也可以在「版本历史」里回到之前的版本。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-10-a60ja3",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "在画面里直接改",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-11-q31n7n",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "小改动不用找智能体。点预览里的文字、图片或形状，右边会出现它的设置：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-12-xj7ubb",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "属性",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：位置、大小、字体、字号、颜色；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-13-cyu90v",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "文本",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：直接改文字；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-14-b4xzg0",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "调节",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "和",
+            "type": "text",
+            "styles": {}
+          },
+          {
+            "text": "效果",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：调色，加投影、模糊、渐隐边缘等效果。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-15-6b21js",
+        "type": "video",
+        "props": {
+          "url": "pictures/419903bd90a306c06b05c6142c4fff19339afb6be91122bc78c47a6309a5593a.mp4",
+          "name": "",
+          "caption": "点中副标题，字号从 34 改成 56，再把文字改成「说一句话，做一部片子」",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "of-16-yfytvj",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "选中以后，也可以在对话里输入「@」带上「当前选中」，再说「把它改大一点」，智能体就知道你说的是哪一个。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-17-hcipjj",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "编辑器：剪辑、画布、浏览器",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-18-r6smh8",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "一个项目里可以同时开几个编辑器，像浏览器标签页一样切换。点标签栏的「+」，可以搜索编辑器、输入网址，或者去社区找更多编辑器。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-19-1geex8",
+        "type": "image",
+        "props": {
+          "url": "pictures/71d9a8429ef786ee6dd565b9d62a0e2cb15678fdf44ce8bbaa99ab24fd454e37.jpg",
+          "name": "",
+          "caption": "新标签页：剪辑、画布、浏览器",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "of-1a-pc6mg7",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "剪辑",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：时间线、片段、字幕、配乐、封面和导出，片子最后在这里完成。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-1b-hwpc4l",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "画布",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：一块无限大的板子。双击添加文字、图片、视频、音频节点，或者上传、从素材库选取，把想法、参考和镜头摆在一起，再生成素材。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-1c-3vqk72",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "浏览器",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：在应用里查资料、找参考，不用离开项目。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-1d-dvyof0",
+        "type": "image",
+        "props": {
+          "url": "pictures/732925a6e4405eb012db29b9c12c2b138355854dbebe721bfe98b59078b55bbf.jpg",
+          "name": "",
+          "caption": "在画布上双击，添加节点",
+          "showPreview": true,
+          "previewWidth": 620,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "of-1e-taplsr",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "版本历史和导出",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-1f-8vs6zz",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "右上角的时钟是「版本历史」：随时保存一个版本，之后能回到任何一个，还能看到每个版本改了哪些文件。打开「自动保存版本」，就不用自己记着保存。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-1g-ykh4do",
+        "type": "image",
+        "props": {
+          "url": "pictures/34b2d838b5917aaebb6dd806ae47e724cba378c8d8cd50b40427ef86d07c6ae4.jpg",
+          "name": "",
+          "caption": "版本历史",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "of-1h-1rky2x",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "旁边的「导出」可以导出：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-1i-tzqrxp",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "视频文件",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：H.264、HEVC、ProRes 等编码，也有社交平台的常用预设；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-1j-pom1ii",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "剪辑工程",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：剪映、Final Cut Pro、Premiere Pro、DaVinci Resolve 能直接打开；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-1k-6b2fip",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "透明素材、GIF、音频、字幕、图片，以及整个项目。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-1l-6n97gi",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "导出全部在这台电脑上完成，用硬件编码，不会上传任何内容。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-1m-2lbh2h",
+        "type": "image",
+        "props": {
+          "url": "pictures/20752a211dc0b8a0fb2e5b83a33c1afc0265c64f297c0c4723761f6946ab769f.jpg",
+          "name": "",
+          "caption": "导出",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "of-1n-2supnn",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "资源库",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-1o-bs2exr",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "侧栏的「资源库」放着所有影片都能用的东西：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-1p-ttzbhf",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "文件",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：导入的文件，或者连接进来的文件夹，本机、外接盘、NAS 上的都行；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-1q-1zk5hv",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "素材",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：素材包、配音（你的音色）、模板、音效、音乐、文本、贴纸、滤镜、特效、转场；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-1r-bml2tv",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "插件和技能",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：装好的编辑器、连接器和技能，在这里开关、更新、移除。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-1s-b19l36",
+        "type": "image",
+        "props": {
+          "url": "pictures/64e9086e3e50c53ed7e4e13cb437ac99a7fef4557a0ce7950cb3beed2bcd53aa.jpg",
+          "name": "",
+          "caption": "资源库",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "of-1t-x5o5fw",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "社区",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-1u-3leeph",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "「社区」里是大家用 VideoLook 做的影片、写的文章，以及分享的插件、技能和素材。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-1v-q0up52",
+        "type": "image",
+        "props": {
+          "url": "pictures/f518a4d243efec02506d32fa1be3686fb1503745e0345249327b8e339b3a0111.jpg",
+          "name": "",
+          "caption": "社区首页",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "of-1w-4uy2mk",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "影片",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：打开就能看。喜欢就点「做同款」；正在做片子的话，还可以用「让 AI 参考」把整部片子或正在播放的那一段带进对话。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-1x-kupeqt",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "插件、技能、素材",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：在社区里装上或保存，之后在资源库里管理。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-1y-ufuj73",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "模型榜单",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：剪辑、智能体、图片、视频、配音、音乐、语音识别，每一步该用哪个模型，有分数、价格和性价比推荐。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-1z-r1iaal",
+        "type": "image",
+        "props": {
+          "url": "pictures/4c34edc6b714e57c53cea1f5d601e9479d00e02038897e02f5d52969d5d1fa5c.jpg",
+          "name": "",
+          "caption": "影片页：观看、做同款、让 AI 参考",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "of-20-z7c9aj",
+        "type": "image",
+        "props": {
+          "url": "pictures/883e863fe107cd6c89de2484e7b202d87264d1d8b4039194212d4470cc8a4441.jpg",
+          "name": "",
+          "caption": "模型榜单",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "of-21-ophy4b",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "想分享自己的作品，点社区右上角的「发布」，可以发布文章、影片、插件、技能和素材。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-22-jmgmhg",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "账号",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-23-o8pt1d",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "左下角是账号。不登录也能做片子、导出、逛社区；点赞、收藏、评论、关注和发布需要登录 VideoLook 账号，点到的时候会弹窗提示。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-24-0x8p7e",
+        "type": "image",
+        "props": {
+          "url": "pictures/eb69cc1c36440f04302c33f99eafdb731158ffd36f5a95d5f62301f00afa0aea.jpg",
+          "name": "",
+          "caption": "没登录时点「发布」",
+          "showPreview": true,
+          "previewWidth": 480,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "of-25-pwl9in",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "登录以后，还能用 VideoLook 提供的模型：VideoLook 自带的智能体，以及配音、生成图片、视频和音乐，按用量扣积分；也可以用你自己的 API key。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-26-go1qnz",
+        "type": "image",
+        "props": {
+          "url": "pictures/1432ccacbcbf48e2941e960ca96c2307700ed21099e9bde6c7a66262807b8fb1.jpg",
+          "name": "",
+          "caption": "账号菜单",
+          "showPreview": true,
+          "previewWidth": 320,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "of-27-g6gbmv",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "下一步",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-28-necpq6",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "去「社区 › 影片」挑一部，点「做同款」，把它改成你自己的；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-29-qzoam8",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "或者按 ⌘K 开一个新对话，说出你想做的第一部片子。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-2a-i7nf3o",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "做好了，记得发到社区给大家看看。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "of-2b-dojc13",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "截图摄于 2026 年 11 月，界面以后可能会有变化。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "type": "tutorial",
+  "languages": [
+    "zh-CN"
+  ],
+  "cover": "./cover.jpg",
+  "pictures": [
+    {
+      "path": "pictures/c08a4bb850c5e74bb86f62705c19edb389d9a18978a1041d8c61ec5dda97ae3a.jpg",
+      "url": "./c08a4bb850c5e74bb86f62705c19edb389d9a18978a1041d8c61ec5dda97ae3a.jpg"
+    },
+    {
+      "path": "pictures/6df051057151da65da76ab87fb1f84062ffaa1b233939a85e9e25c78d91b5450.jpg",
+      "url": "./6df051057151da65da76ab87fb1f84062ffaa1b233939a85e9e25c78d91b5450.jpg"
+    },
+    {
+      "path": "pictures/622003c2f49086542462808e4f739b5a10d17a6061b188f548e5ccf3f9f6efb1.mp4",
+      "url": "./622003c2f49086542462808e4f739b5a10d17a6061b188f548e5ccf3f9f6efb1.mp4"
+    },
+    {
+      "path": "pictures/5b4e88efc786e162f08bcbe6722fadc242d4bc4421edc7dbaf9dbd84da4822ba.mp4",
+      "url": "./5b4e88efc786e162f08bcbe6722fadc242d4bc4421edc7dbaf9dbd84da4822ba.mp4"
+    },
+    {
+      "path": "pictures/769612f16971694c79f7b7ef4a581b8c51bf58ef97526a7e29ec87f4200d21fd.jpg",
+      "url": "./769612f16971694c79f7b7ef4a581b8c51bf58ef97526a7e29ec87f4200d21fd.jpg"
+    },
+    {
+      "path": "pictures/8ffefae2c6db4e6778f5800a7abee1969c46d896952d0683b98fb4837e9b735f.jpg",
+      "url": "./8ffefae2c6db4e6778f5800a7abee1969c46d896952d0683b98fb4837e9b735f.jpg"
+    },
+    {
+      "path": "pictures/59247681254e0a57b24defb369a3e5630a8d409be3073d836d684239872eb44a.jpg",
+      "url": "./59247681254e0a57b24defb369a3e5630a8d409be3073d836d684239872eb44a.jpg"
+    },
+    {
+      "path": "pictures/419903bd90a306c06b05c6142c4fff19339afb6be91122bc78c47a6309a5593a.mp4",
+      "url": "./419903bd90a306c06b05c6142c4fff19339afb6be91122bc78c47a6309a5593a.mp4"
+    },
+    {
+      "path": "pictures/71d9a8429ef786ee6dd565b9d62a0e2cb15678fdf44ce8bbaa99ab24fd454e37.jpg",
+      "url": "./71d9a8429ef786ee6dd565b9d62a0e2cb15678fdf44ce8bbaa99ab24fd454e37.jpg"
+    },
+    {
+      "path": "pictures/732925a6e4405eb012db29b9c12c2b138355854dbebe721bfe98b59078b55bbf.jpg",
+      "url": "./732925a6e4405eb012db29b9c12c2b138355854dbebe721bfe98b59078b55bbf.jpg"
+    },
+    {
+      "path": "pictures/34b2d838b5917aaebb6dd806ae47e724cba378c8d8cd50b40427ef86d07c6ae4.jpg",
+      "url": "./34b2d838b5917aaebb6dd806ae47e724cba378c8d8cd50b40427ef86d07c6ae4.jpg"
+    },
+    {
+      "path": "pictures/20752a211dc0b8a0fb2e5b83a33c1afc0265c64f297c0c4723761f6946ab769f.jpg",
+      "url": "./20752a211dc0b8a0fb2e5b83a33c1afc0265c64f297c0c4723761f6946ab769f.jpg"
+    },
+    {
+      "path": "pictures/64e9086e3e50c53ed7e4e13cb437ac99a7fef4557a0ce7950cb3beed2bcd53aa.jpg",
+      "url": "./64e9086e3e50c53ed7e4e13cb437ac99a7fef4557a0ce7950cb3beed2bcd53aa.jpg"
+    },
+    {
+      "path": "pictures/f518a4d243efec02506d32fa1be3686fb1503745e0345249327b8e339b3a0111.jpg",
+      "url": "./f518a4d243efec02506d32fa1be3686fb1503745e0345249327b8e339b3a0111.jpg"
+    },
+    {
+      "path": "pictures/4c34edc6b714e57c53cea1f5d601e9479d00e02038897e02f5d52969d5d1fa5c.jpg",
+      "url": "./4c34edc6b714e57c53cea1f5d601e9479d00e02038897e02f5d52969d5d1fa5c.jpg"
+    },
+    {
+      "path": "pictures/883e863fe107cd6c89de2484e7b202d87264d1d8b4039194212d4470cc8a4441.jpg",
+      "url": "./883e863fe107cd6c89de2484e7b202d87264d1d8b4039194212d4470cc8a4441.jpg"
+    },
+    {
+      "path": "pictures/eb69cc1c36440f04302c33f99eafdb731158ffd36f5a95d5f62301f00afa0aea.jpg",
+      "url": "./eb69cc1c36440f04302c33f99eafdb731158ffd36f5a95d5f62301f00afa0aea.jpg"
+    },
+    {
+      "path": "pictures/1432ccacbcbf48e2941e960ca96c2307700ed21099e9bde6c7a66262807b8fb1.jpg",
+      "url": "./1432ccacbcbf48e2941e960ca96c2307700ed21099e9bde6c7a66262807b8fb1.jpg"
+    }
+  ],
+  "at": "2026-11-29T08:02:35.285Z"
+}

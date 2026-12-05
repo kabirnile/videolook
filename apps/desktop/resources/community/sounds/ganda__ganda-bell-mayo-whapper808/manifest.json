@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-bell-mayo-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-bell-mayo-whapper808",
+  "name": {
+    "en": "Bell ( mayo ) @whapper808",
+    "zh-CN": "Bell ( mayo ) @whapper808",
+    "ja": "Bell ( mayo ) @whapper808",
+    "ko": "Bell ( mayo ) @whapper808",
+    "es": "Bell ( mayo ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 3697,
+  "files": [
+    "community-sound-ganda-bell-mayo-whapper808.m4a",
+    "waves/community-sound-ganda-bell-mayo-whapper808.png"
+  ]
+}

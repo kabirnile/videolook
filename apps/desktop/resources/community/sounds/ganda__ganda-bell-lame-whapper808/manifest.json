@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-bell-lame-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-bell-lame-whapper808",
+  "name": {
+    "en": "Bell ( lame ) @whapper808",
+    "zh-CN": "Bell ( lame ) @whapper808",
+    "ja": "Bell ( lame ) @whapper808",
+    "ko": "Bell ( lame ) @whapper808",
+    "es": "Bell ( lame ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 3317,
+  "files": [
+    "community-sound-ganda-bell-lame-whapper808.m4a",
+    "waves/community-sound-ganda-bell-lame-whapper808.png"
+  ]
+}

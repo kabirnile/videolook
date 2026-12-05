@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-perc-chrome",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-perc-chrome",
+  "name": {
+    "en": "perc   chrome",
+    "zh-CN": "perc   chrome",
+    "ja": "perc   chrome",
+    "ko": "perc   chrome",
+    "es": "perc   chrome"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 1259,
+  "files": [
+    "community-sound-ganda-perc-chrome.m4a",
+    "waves/community-sound-ganda-perc-chrome.png"
+  ]
+}

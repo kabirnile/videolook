@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-vox-pl-pl-plugg-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-vox-pl-pl-plugg-whapper808",
+  "name": {
+    "en": "Vox ( plё plё plugg ) @whapper808",
+    "zh-CN": "Vox ( plё plё plugg ) @whapper808",
+    "ja": "Vox ( plё plё plugg ) @whapper808",
+    "ko": "Vox ( plё plё plugg ) @whapper808",
+    "es": "Vox ( plё plё plugg ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 2342,
+  "files": [
+    "community-sound-ganda-vox-pl-pl-plugg-whapper808.m4a",
+    "waves/community-sound-ganda-vox-pl-pl-plugg-whapper808.png"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "riverisbuilding/airy-light",
+  "category": "filters",
+  "pack": "riverisbuilding/filters",
+  "itemId": "filter/airy-light",
+  "name": {
+    "en": "Airy Light",
+    "es": "Aireado",
+    "ja": "エアリーライト",
+    "ko": "에어리 라이트",
+    "zh-CN": "日系空气感"
+  },
+  "about": "Bright, soft and slightly cool, the airy film look of slice-of-life photos. For daily vlogs and portraits.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "airy",
+    "bright",
+    "japanese"
+  ],
+  "durationMs": 0,
+  "files": [
+    "sample.jpg"
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pexels 素材助手（可移植版）"
+  short_description: "按文案和分镜找图找视频，支持网站或本地优先，预览筛选后交付素材"
+  default_prompt: "使用 $pexels-assets-portable 按当前作品主题寻找图片或视频，先展示精选预览及选择理由。"

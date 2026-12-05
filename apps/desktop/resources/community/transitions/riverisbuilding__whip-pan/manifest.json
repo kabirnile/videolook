@@ -1,0 +1,31 @@
+{
+  "id": "riverisbuilding/whip-pan",
+  "category": "transitions",
+  "pack": "riverisbuilding/transitions",
+  "itemId": "transition/whip-pan",
+  "name": {
+    "en": "Whip Pan",
+    "es": "Barrido rápido",
+    "ja": "ホイップパン",
+    "ko": "휩 팬",
+    "zh-CN": "甩镜"
+  },
+  "about": "Motion-blurred streaks race sideways and smear the frame over the cut, like a camera whipped from one shot to the next. For travel, action and fast-paced edits.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "whip-pan",
+    "motion-blur",
+    "swipe",
+    "fast",
+    "travel",
+    "transition"
+  ],
+  "durationMs": 700,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

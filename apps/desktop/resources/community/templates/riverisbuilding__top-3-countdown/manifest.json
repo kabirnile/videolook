@@ -1,0 +1,37 @@
+{
+  "id": "riverisbuilding/top-3-countdown",
+  "category": "templates",
+  "pack": "riverisbuilding/templates",
+  "itemId": "template/top-3-countdown",
+  "name": {
+    "en": "Top 3 countdown",
+    "es": "Cuenta atrás Top 3",
+    "ja": "トップ3カウントダウン",
+    "ko": "TOP 3 카운트다운",
+    "zh-CN": "TOP 3 倒数"
+  },
+  "about": "13 s, three slots: a TOP 3 title card, number-tile ranking cards from 3 down to 1, shutter transitions and a rocking gold crown for the winner. For rankings and top lists.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "countdown",
+    "ranking",
+    "top-list",
+    "list",
+    "bold",
+    "fun"
+  ],
+  "durationMs": 13000,
+  "files": [
+    "files/crown.html",
+    "files/example-1.jpg",
+    "files/example-2.jpg",
+    "files/example-3.jpg",
+    "files/rank.html",
+    "files/shutter.html",
+    "files/title-card.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

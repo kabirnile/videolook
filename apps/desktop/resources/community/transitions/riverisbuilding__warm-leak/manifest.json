@@ -1,0 +1,31 @@
+{
+  "id": "riverisbuilding/warm-leak",
+  "category": "transitions",
+  "pack": "riverisbuilding/transitions",
+  "itemId": "transition/warm-leak",
+  "name": {
+    "en": "Warm Leak",
+    "es": "Fuga de luz cálida",
+    "ja": "暖色の光漏れ",
+    "ko": "따뜻한 빛샘",
+    "zh-CN": "暖色漏光"
+  },
+  "about": "Orange, rose and gold light leaks drift in from the side, merge into a creamy white over the cut and drift off. For warm, nostalgic or romantic cuts.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "light-leak",
+    "warm",
+    "film",
+    "soft",
+    "nostalgic",
+    "transition"
+  ],
+  "durationMs": 1000,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "user_b55e014d/photo-frames",
+  "category": "skills",
+  "kind": "skill",
+  "name": "photo-frames",
+  "owner": "user_b55e014d",
+  "version": "0.3.0",
+  "commit": "db122f8dd11c313ea845e0632d5fce8afab66253",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "size": 4204,
+      "sha256": "8896379f324425033adcc3b4e959745f10c159ea0b43338ffc19af1a521c8779"
+    },
+    {
+      "path": "openfilm-cover-1667bd6e-ee75-4f38-93ff-eb82faad87fe.png",
+      "size": 1048915,
+      "sha256": "6103e66db1cd6ef4360ef58967d9df5f0f7019728fed2f1ea3c39f437054a22e"
+    },
+    {
+      "path": "openfilm.json",
+      "size": 1354,
+      "sha256": "67c22f5767dbd41a4372d80d1b617714efaf865b0440f1f5c8d530eafc1f8498"
+    },
+    {
+      "path": "sounds/camera-shutter.mp3",
+      "size": 8821,
+      "sha256": "abfb046521acc580592ae70da55c5d3aa4941fb0036f868eb8793b568feff142"
+    },
+    {
+      "path": "sounds/inspection.wav",
+      "size": 25038,
+      "sha256": "6236530c427642fbfa33a0ed5fa3a763e503fc6a6791805f0b4128f9b2a1c031"
+    },
+    {
+      "path": "sounds/lead.wav",
+      "size": 15438,
+      "sha256": "54cebfe9e17a518b11cb040afa8275af34451cd6c49d0a98af3bf1e5c4006d42"
+    },
+    {
+      "path": "sounds/moq.wav",
+      "size": 26958,
+      "sha256": "afb78de206d8da90e19b557ce5e49c29932c746ce3ef5c756af5be7542de9a36"
+    },
+    {
+      "path": "sounds/price.wav",
+      "size": 29838,
+      "sha256": "255ece73e09ebc0e50cf68caefdc2acc90dd92fcd0bcf20d4f204be89db8fffd"
+    },
+    {
+      "path": "sounds/quality.wav",
+      "size": 11598,
+      "sha256": "516fe9eff1def052695874b968e9b317e640aab491e590bbd1d3ddf55bccadd7"
+    },
+    {
+      "path": "sounds/whoosh-short.m4a",
+      "size": 7114,
+      "sha256": "253849953767524e7638534ea5b65185e86c2caffda5f5e45f2fd6865943a0bc"
+    }
+  ]
+}

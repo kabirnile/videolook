@@ -1,0 +1,38 @@
+{
+  "id": "riverisbuilding/birthday-party",
+  "category": "templates",
+  "pack": "riverisbuilding/templates",
+  "itemId": "template/birthday-party",
+  "name": {
+    "en": "Birthday party",
+    "es": "Fiesta de cumpleaños",
+    "ja": "誕生日パーティー",
+    "ko": "생일 파티",
+    "zh-CN": "生日派对"
+  },
+  "about": "10 s, three slots: a bouncing birthday title with balloons, falling confetti, a candle lower third, party-stripe wipes and a cheers end card. For birthdays and celebrations.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "birthday",
+    "party",
+    "celebration",
+    "confetti",
+    "happy",
+    "title"
+  ],
+  "durationMs": 10000,
+  "files": [
+    "files/cheers.html",
+    "files/confetti.html",
+    "files/example-1.jpg",
+    "files/example-2.jpg",
+    "files/example-3.jpg",
+    "files/hb-title.html",
+    "files/stripe-wipe.html",
+    "files/wish-note.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

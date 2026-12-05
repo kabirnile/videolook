@@ -1,0 +1,25 @@
+{
+  "id": "riverisbuilding/matte-fade",
+  "category": "filters",
+  "pack": "riverisbuilding/filters",
+  "itemId": "filter/matte-fade",
+  "name": {
+    "en": "Matte Fade",
+    "es": "Mate",
+    "ja": "マットフェード",
+    "ko": "매트 페이드",
+    "zh-CN": "哑光褪色"
+  },
+  "about": "Lifted blacks and soft highlights, a calm matte film look. For lifestyle, fashion and quiet stories.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "matte",
+    "faded",
+    "soft"
+  ],
+  "durationMs": 0,
+  "files": [
+    "sample.jpg"
+  ]
+}

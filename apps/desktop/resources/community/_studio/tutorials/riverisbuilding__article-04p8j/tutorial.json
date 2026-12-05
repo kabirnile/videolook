@@ -1,0 +1,3538 @@
+{
+  "owner": "riverisbuilding",
+  "name": "article-04p8j",
+  "version": 1,
+  "title": "视频复刻技能全攻略：一句话做任何视频的同款",
+  "about": "从装上它开始，走一遍一条真实的同款是怎么做出来的，再讲怎么说才能做得更好。",
+  "language": "zh-CN",
+  "tags": [
+    "skill",
+    "视频复刻"
+  ],
+  "license": "CC-BY-4.0",
+  "body": "![左：原片。右：用视频复刻做的同款，人和产品都是虚构的。声音是同款的配乐：曲库里可以免费商用的一首，对上原片的拍子；原片里的歌版权归原作者，没有放进来。](pictures/af962c6631adb0fbfc842d00569cf5e02a8db41e0f131ee6964356d641de1874.mp4)\n\n看到一条火的视频，想给自己的产品、App 或话题也做一条，这就是视频复刻技能做的事。\n\n上面这条视频，左边是原片，右边是用视频复刻做的同款：人和产品都是虚构的，25 个镜头的顺序、切点和字幕时间都照原片，切点最多差 1 帧。\n\n这篇先讲它是什么、怎么装、能做哪些事；再把它的每一项本事在这条原片上跑一遍给你看，包括拉片报告；然后走一遍这条同款是怎么做出来的，最后讲怎么说才能做得更好。\n\n本文的例子都是用 Claude Opus 5.5 做智能体做的。换成弱一些的模型，步骤一样，片子会差一些。\n\n### 一、它是什么\n\n视频复刻是给 AI 智能体用的开源技能，免费。在 VideoLook 里一键安装，在 Claude Code、Codex 等智能体里也能用。\n\n为什么要有它？智能体自己“看”视频，只看得到几张截图，也听不到声音。你直接说“照这条做”，它只能猜。\n\n这个技能让它先把原片量清楚：每个剪切点、每个镜头怎么动、每行字、音乐的拍子。然后照着量出来的数做，做完再和原片并排量一遍。\n\n做出来的也不是一段压平的视频，而是一份能改的视频工程：字、界面、图表是一页页能改的页面，字幕在字幕轨上，你的素材、照片和生成的镜头各在一层。哪怕是一模一样的复刻，也能改一个字、换一个镜头，不用重做。\n\n### 二、装上它\n\n**在 VideoLook 里**：打开社区 › 技能，找到「视频复刻」，点「安装」。装好以后，你在对话里给视频，智能体就会用上它，不用特别点名。有新版本会自己更新。\n\n**在其他智能体里**（Claude Code、Codex 等）：装好 Node.js 22 以上和 ffmpeg，然后运行：\n\n```sh\nnpx skills add openfilm/video-remake\n```\n\nVideoLook 不用另外装，技能会在需要时自己调用它来做、渲染和检查视频工程。\n\n### 三、它能做的八类事\n\n什么视频都能拿来做：带货、探店、知识口播、科普动画、录屏教程、Vlog、卡点、MV、发布片、动画短片……横屏竖屏、几秒到几分钟，实拍、手绘、3D、AI 生成的都行。下面是最常见的八类，每一类都配了一句可以直接照着说的话。\n\n| 你想要的 | 一句话这样说 |\n| --- | --- |\n| 带货和探店：卖爆的视频，换成你的产品、你的店 | 照这条给我的蒸汽直发梳做一条，产品照片在 assets 里，出镜的换成一个虚构的博主，其他都照原片。 |\n| 博主同款：火的格式，讲你的话题 | 照这条的格式讲“为什么飞机不走直线”，30 秒，我不出镜。 |\n| 卡点和调色：只学那一招 | 只学这条的卡点和调色，把我旅行拍的素材剪成 20 秒。 |\n| 一条变多条：换语言、画幅、长度 | 把这条做成竖屏 15 秒，再出一个英文版。 |\n| 发布片和宣传片：给你的产品和 App | 照这支给我的 App 做一支 30 秒的发布片，界面你来画。 |\n| 换人换主角：视频里的人换成你 | 把这条里的人换成我，照片在 assets/me.jpg，其他都照原片。 |\n| 动画短片：火的动画，讲你的故事 | 照这条黏土动画做一条，主角换成我画的这个女孩，图在 assets 里。 |\n| 拉片：它为什么火，每一镜怎么做 | 这条为什么火？帮我拉个片，我想照着做一条。 |\n\n原片归你所有时，也可以一模一样地逐帧复刻。\n\n### 四、它的每一项本事，长什么样\n\n下面每一项，都是技能在开头那条原片上真实跑出来的结果，没有修饰。你不用自己去跑这些：说一句话，智能体会自己用上它们。\n\n#### 1. 量剪切，画分镜：每一刀切在哪一帧\n\n几秒钟，它把整条片子的剪切点量到帧：这条 25.7 秒，一共切了 24 刀、25 个镜头，平均 1.03 秒一个，最短的 0.48 秒，最长的是最后一个，2.37 秒。\n\n然后画一张分镜总览，每个镜头一格：左上角是第几个、从第几秒开始，右下角是多长。每格下面的色条，是它从像素看出的拍法：绿色是实拍，灰色是实拍和画的混在一起（比如实拍上叠了字），蓝色是画出来的，紫色是帧在重复、像 AI 生成的视频。整条片子的节奏和拍法，一眼就能看清。\n\n![](pictures/441dfcb51ea7c565ad1fa05e8dbe5c0d36003f8f76426a70e12ef29cd7e2efc7.jpg)\n\n#### 2. 一段逐帧摆开：看清前三秒的钩子\n\n想看清某一段到底怎么走的，它能把那一段的帧摆在一张图上，每帧标着时间和第几帧。下面是前 3 秒，每 0.25 秒一帧：\n\n![](pictures/f70c1c1eb5513b9e961e54f1b0b29c59f1a742df17e594e1a8d201a0341c6d00.jpg)\n\n一看就明白钩子是怎么做的：前 2.25 秒只给一个画面，一头巨大的炸毛卷发，配一句没说完的话“我卷了一整个月，所以我值得……”；2.25 秒切到全身的那一帧，顶上大字“to straighten it”把话接完。\n\n#### 3. 量运镜：镜头怎么推、怎么移、晃多少\n\n每个镜头怎么动，它都量成数：推近还是拉远、推了多少、往哪边移、转了几度、手持晃得多厉害。比如第 15 个镜头（下图四帧）：推近到 1.32 倍，画面下移 10%，转了 9.7°，手持轻晃 ±0.2%。\n\n![](pictures/19685354a5b4fb3f85eefbcd345198c6d3e60888900e52691d66af52b9d665f0.jpg)\n\n整条片子量下来：25 个镜头里只有 8 个不动，10 个在推近，9 个带手持的轻微晃动。这就是它看着像随手自拍、不像广告的原因之一。同款照着这些数来拍、来生成，镜头的感觉才对。\n\n#### 4. 读字幕：在哪、多大、什么颜色、怎么出来\n\n画面上的字，它会量出每一行的位置、大小、颜色和出场方式，还把每行字截成一张图，方便读出字是什么：\n\n![](pictures/4e5dd078d1d2eebc1c0ecabb7020d3f97f752ce6fea651e4b6a27981e7ab277b.jpg)\n\n这条有两组字幕：一组在左下，离顶部 68% 左右，字高是画面短边的 4.2%，白字黑边，一下出现；一组居中，离顶部 73% 左右，字高 3.6%，大约 5 帧淡入。还量出字幕换行大多落在切点上（5.50、7.53、9.35、12.70、16.32、20.90 秒都是）。每一行连同时间都会放进同款的字幕轨，你随时能改字。\n\n#### 5. 听声音：拍子、响度、哪里有人声\n\n声音它也量：这条是一首歌，每分钟 143.6 拍，第一拍在 0.255 秒，之后每 0.418 秒一拍；有 67 个重音；歌声占了七成；整体响度 −25 LUFS，偏轻。\n\n量出来还有一个反直觉的发现：这条的切点并不卡音乐。24 个切点里只有 8 个落在八分音符上，和随便切差不多；它是跟着动作和字幕切的。所以同款照着原片的切点切，而不是硬卡拍子。配乐换成了曲库里可以免费商用的一首，稍微放慢到原片的 143.6 拍，第一拍也对齐在 0.255 秒。\n\n#### 6. 让你的照片照原片的运镜动起来\n\n没有视频素材，只有一张产品照片也行：它把原片某个镜头的运镜量出来，让你的照片照着动。下图上面是原片的第 10 个镜头，下面是同款：产品照片照这个镜头量出来的转动（−1.7°）动起来，还放大到 1.071 倍，保证转的时候边不露出来。\n\n![](pictures/7878b20380eb6d6d1bcf2206fff0949d3a4403cd89d73727e0965340cfffe30b.jpg)\n\n#### 7. 并排对比：做完逐项量一遍\n\n同款做好，它会和原片并排量一遍：切点差几帧、画面、运镜、字幕、声音，一项项比，原片的画面或声音有没有留在成片里也会查。还会出一条左右对比的视频，就是开头那条。下一节第 6 步有这条同款的对比结果。\n\n#### 8. 拉片报告：不做片，只告诉你它为什么火\n\n只想学，不想做，就说“帮我拉个片”。它会写一份能留着的拉片报告，分七部分：\n\n1. 它是什么、为什么好看，后面跟着量出来的数；\n\n2. 分镜总览；\n\n3. 节奏：每一段几秒、观众看到什么、靠什么；\n\n4. 逐个镜头：画面、时间、拍了什么、运镜、屏幕上的字；\n\n5. 每一部分在 VideoLook 里怎么重做：字、人、产品、声音；\n\n6. 配方，加一句能直接照着说的话；\n\n7. 哪些没量准。\n\n下面是它给这条原片写的报告里的几段。先是“为什么好看”，每一条都落在量出来的数上：\n\n- **钩子话说一半。** 前 2.25 秒只有一个画面和一句没说完的话，2.25 秒切到全身的同一帧把话接完。好奇心在第一秒勾起，答案落在切点上。\n\n- **中间一比就懂，后面越剪越快。** 9.35 秒两手各拎一缕头发，左边蒸汽梳、右边只用吹风机，两个标签各标一边。接着是拉直的过程：从 9.35 秒到 18.42 秒，每秒切 1.1 刀，是全片最快的一段。\n\n- **像自拍 vlog，不像广告。** 25 个镜头里 17 个在动，9 个带手持轻晃，人一直对着镜头；字幕跟着切点换，不硬卡音乐。\n\n再是节奏表：\n\n| 时间 | 观众看到什么 | 靠什么 |\n| --- | --- | --- |\n| 0–2.25 秒 | 钩子：巨大的炸毛卷发，一句没说完的话 | 画面够夸张，话说一半 |\n| 2.25–2.98 秒 | 反转：举起直发梳，“to straighten it” | 切点上把话接完 |\n| 2.98–7.53 秒 | 准备：贴脸自拍、洗头、先吹干 | 一秒左右一个镜头 |\n| 7.53–9.35 秒 | 亮出产品：“这是一把蒸汽直发梳” | 产品特写，第一次说出它是什么 |\n| 9.35–10.78 秒 | 对比：蒸汽梳和只用吹风机 | 左右两缕头发，两个标签 |\n| 10.78–18.42 秒 | 拉直的过程、“So shiny”、梳齿特写 | 全片最快的一段，推近的镜头多 |\n| 18.42–25.68 秒 | 成果：甩头、对镜自拍 | 慢下来，最后一个镜头最长 |\n\n逐个镜头的表，每行一个镜头（这里节选 6 个，报告里 25 个都有）：\n\n![](pictures/8e086ca01170035868626177d665915105b6395a8425016af9ce6644af0da616.jpg)\n\n最后是配方里那句能直接照着说的话：\n\n```prompt\n照这条给我的产品做一条带货：前 2 秒一个夸张的“之前”画面配半句话，切到举起产品时把话接完；中间左右对比证明效果，后面一秒一个镜头拍使用过程，最后对镜看成果。字幕位置和样式照它，产品照片在 assets 里。\n```\n\n报告最后还会老实写出哪些没量准。比如这条：歌词和歌的情绪它听不出来，要转写才知道唱的是什么；第 22、25 个镜头按像素量成了“画出来的”，其实是实拍，只是大面积的白墙显得平，以画面为准。\n\n### 五、走一遍：开头那条同款是怎么做出来的\n\n![](pictures/b448318caf6be7090e5792d910d2b0bf4ffefd7739736d19d605bd7d9247c118.jpg)\n\n做同款时，技能每次都走这五步。下面看开头那条蒸汽直发梳的同款，每一步做了什么。\n\n#### 1. 给视频，说一句\n\n在 VideoLook 里，把视频拖进对话，或者贴上链接，然后说你想要什么：\n\n```prompt\n照这条给我的蒸汽直发梳做一条，出镜的换成一个虚构的博主，产品也是虚构的，音乐不要它的，其他都照原片。\n```\n\n#### 2. 先量\n\n几秒钟，上一节那些就都量出来了：25 个镜头、每一刀的位置、每个镜头的运镜、两组字幕、143.6 拍的歌。\n\n#### 3. 读懂你要的\n\n它先用一句话复述你的要求，比如：“整条做同款，人和产品换成虚构的，音乐换成曲库里的，镜头、切点和字幕时间照原片。”复述得不对，这时候改最省事。\n\n#### 4. 一张计划表，花钱的先报价\n\n计划表写清每一段几秒、观众看到什么、同款里换成什么。这条的计划表开头几行是这样的：\n\n| 时间 | 观众看到什么 | 同款里是什么 |\n| --- | --- | --- |\n| 0–2.25 秒 | 钩子：一头巨大的炸毛卷发，加一句“我卷了一整个月，所以……” | 虚构的博主，栗色大卷发，换成我们的话 |\n| 2.25–2.98 秒 | 反转：举起直发梳，“拉直它” | 举起虚构的浅紫色直发梳，“go silky straight” |\n| 7.53–9.35 秒 | 亮出产品：“这是一把蒸汽梳”，产品特写 | 换成我们的产品名，产品照片照原片的方式转动 |\n| 18.42–25.68 秒 | 成果：甩头、对镜自拍 | 同样的动作，换成我们的博主 |\n\n要花钱的部分会先报价，你同意才做。这一条生成了 3 张图（卷发的博主、直发梳、直发后的同一个人）和 7 段 5 秒的视频，一共 801 点，大约 2 美元。字、产品特写和音乐都不花钱。\n\n#### 5. 分层做成工程\n\n每个镜头用最合适的办法做：\n\n- 屏幕上的字做成页面，位置和字号照原片量出来的；\n\n- 产品特写用一张产品图，照原片的运镜动起来；\n\n- 只有人物镜头是生成的，同一个人每次都给同一张参考图，前后长得一样。\n\n每一层都能单独改：想换一句字幕、换一张产品图，改那一层就行。\n\n#### 6. 并排检查\n\n做完不是“看着差不多”就交，而是和原片并排量一遍。下面上半是原片，下半是同款，每个镜头一一对应：\n\n![](pictures/3542b8866a363ce1b140f6950e55083466d9a9dd39414c10b58e123252d6d535.jpg)\n\n第一次对比，24 个切点只对上了 18 个：同一段生成视频里连着剪的两个镜头，画面几乎是连续的，看不出切了一刀。原片在这些地方都换了景别，所以同款也推近一点、换一个景别。改完，24 个切点全部在 1 帧以内。\n\n对比报告还会把没对上的地方一条条列出来，比如生成镜头的运镜和原片不完全一样，要不要再改，你来定。\n\n#### 7. 留下一份配方\n\n最后它留下一份配方：量出来的数、计划表、每个镜头怎么做、生成用的提示词。下次换个产品，说一句“照上次那个，换成卷发棒”，就从配方开始，不用从头量。\n\n### 六、怎么说，做得更好\n\n技能把量、做、查都包了，你要做的就是把话说清楚。这几条最管用：\n\n1. **先说是哪一种**：整条做同款、只学一招（节奏、字幕、调色、运镜）、换语言或画幅，还是只拉片不做片。\n\n2. **你自己的东西给全**：产品照片、素材、logo、文案。你的产品从不靠生成，用的是你的照片。\n\n3. **说清哪些要、哪些不要**：比如“字幕样式照原片”“音乐不要它的”。\n\n4. **有要求就说**：多长、横屏还是竖屏、什么语言。\n\n5. **先看开头**：先做开头 5 秒给你看，对了再做完，省时间也省钱。\n\n6. **花钱前看报价**：报价里每一段生成的镜头写得清清楚楚，不想花的可以换成你自己拍的。\n\n7. **和原片并排看，用自己的话说哪里不对**，比如：\n\n```prompt\n第 2 秒的字出来太慢，要像原片那样一下跳出来。\n```\n\n1. **下次直接说“照上次那个”**：配方会让第二条、第十条都更快。\n\n### 七、你会拿到什么\n\n- **一份视频工程**：在 VideoLook 里打开就能改，有版本历史，改完导出 MP4。\n\n- **一条左右对比视频和一份对比报告**：哪里对上了、哪里没对上，都写清楚。\n\n- **一份配方**：下次照着做。\n\n- **只拉片时**：一份七部分的拉片报告，就是第四节第 8 项那样。\n\n### 八、钱、时间和准不准\n\n**钱**：技能免费。量、拉片、页面、你的素材和照片渲染都不花钱，只有必须生成的镜头要花钱，先报价，你同意才做。\n\n**时间**：量只要几秒。一整条同款要二十分钟到两三个小时，看片子多长、有多少镜头要新做。\n\n**准不准**：测量先在答案已知的片段上试过，量出来的和真实的几乎一样：\n\n- 画面平移 −19.8%，量出来 −19.81%；\n\n- 推近 1.2 倍，量出来 1.188 倍；\n\n- 剪切点落在帧上；\n\n- 十条参考视频里哪里有人声，和语音转写工具对照，全部判断正确。\n\n这个技能在 33 种要求上实测过。\n\n### 九、版权：学做法，内容换成你的\n\n视频复刻学的是做法：节奏、镜头、运镜、字幕、声音的起伏。原片的画面、音乐、人和品牌仍然属于原作者，你的同款装的是你的内容。\n\n- 只有原片归你所有，或者你有权使用时，才会直接用它的画面或声音；\n\n- 生成的虚构人物不会冒充任何真人，包括原片里的人；\n\n- 要发出去的片子，它会提醒你哪些部分是别人的。\n\n### 十、常见问题\n\n**一定要有 VideoLook 吗？** 要。交付的是 VideoLook 视频工程，由 VideoLook 渲染和检查。在别的智能体里，技能会在需要时自己调用 VideoLook，不用另外装。\n\n**原片怎么给？** 视频文件拖进对话，或者贴上链接都行。\n\n**用什么语言说？** 什么语言都行，它会用你的语言回答。\n\n**换别的模型能用吗？** 能用，步骤一样，但模型越弱，片子越差。我们做和测这个技能，用的都是 Claude Opus 5.5。\n\n### 做好了，发到社区\n\n做出满意的同款，欢迎发到社区，附上你的配方，让别人也能照着做一条。技能的源码和更新记录在 [github.com/openfilm/video-remake](https://deducia.com/video-remake)，用着有问题、有想法，都可以在那里提。\n\n原片：[Luna Rey 的蒸汽直发梳带货](https://www.youtube.com/watch?v=fiqE-ll7dUI)（YouTube，2026 年 6 月，4550 万播放），版权归原作者，这里只为对比和讲解。原作者不想出现在这里的，请告诉我们，我们马上撤下。",
+  "doc": {
+    "v": 1,
+    "blocks": [
+      {
+        "id": "vr-compare-video",
+        "type": "video",
+        "props": {
+          "url": "pictures/af962c6631adb0fbfc842d00569cf5e02a8db41e0f131ee6964356d641de1874.mp4",
+          "name": "",
+          "caption": "左：原片。右：用视频复刻做的同款，人和产品都是虚构的。声音是同款的配乐：曲库里可以免费商用的一首，对上原片的拍子；原片里的歌版权归原作者，没有放进来。",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "0e32eb33-608c-43af-a5b2-03420b8b937a",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "看到一条火的视频，想给自己的产品、App 或话题也做一条，这就是视频复刻技能做的事。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "6072ed48-e712-4ade-b01a-1119ef5c885f",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "上面这条视频，左边是原片，右边是用视频复刻做的同款：人和产品都是虚构的，25 个镜头的顺序、切点和字幕时间都照原片，切点最多差 1 帧。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "3c640e33-bead-4fc3-ace7-3b933b505ac0",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这篇先讲它是什么、怎么装、能做哪些事；再把它的每一项本事在这条原片上跑一遍给你看，包括拉片报告；然后走一遍这条同款是怎么做出来的，最后讲怎么说才能做得更好。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "b335f887-9995-4c96-93c8-7dd029ebfafa",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "本文的例子都是用 Claude Opus 5.5 做智能体做的。换成弱一些的模型，步骤一样，片子会差一些。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "551df62a-e1e7-4ccc-883b-9c246078b8b8",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "一、它是什么",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "02a1b5a4-9556-40b7-bcc9-1172e8294266",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "视频复刻是给 AI 智能体用的开源技能，免费。在 VideoLook 里一键安装，在 Claude Code、Codex 等智能体里也能用。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "067e1577-6865-4a1e-b05a-a69ae596b87c",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "为什么要有它？智能体自己“看”视频，只看得到几张截图，也听不到声音。你直接说“照这条做”，它只能猜。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "2f9c4f53-2963-4af5-b899-ece9f4ff0e29",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这个技能让它先把原片量清楚：每个剪切点、每个镜头怎么动、每行字、音乐的拍子。然后照着量出来的数做，做完再和原片并排量一遍。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "702f656c-e8d8-4c46-8c31-731d3f899f47",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "做出来的也不是一段压平的视频，而是一份能改的视频工程：字、界面、图表是一页页能改的页面，字幕在字幕轨上，你的素材、照片和生成的镜头各在一层。哪怕是一模一样的复刻，也能改一个字、换一个镜头，不用重做。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "31a58086-a77f-4f13-a63a-484e87b5ef1b",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "二、装上它",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "26da6034-d382-4010-8113-34b5a94b873a",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "在 VideoLook 里",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：打开社区 › 技能，找到「视频复刻」，点「安装」。装好以后，你在对话里给视频，智能体就会用上它，不用特别点名。有新版本会自己更新。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "5261cf65-48e4-47dc-8355-84b01e35a825",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "在其他智能体里",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "（Claude Code、Codex 等）：装好 Node.js 22 以上和 ffmpeg，然后运行：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "203aa324-78b1-4c69-b58e-40b1d0922949",
+        "type": "codeBlock",
+        "props": {
+          "language": "sh"
+        },
+        "content": [
+          {
+            "text": "npx skills add openfilm/video-remake",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "e39014b8-f901-41a7-9d06-e570aa026dec",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "VideoLook 不用另外装，技能会在需要时自己调用它来做、渲染和检查视频工程。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "4a9f3dd3-3c1e-49a9-a1c1-8a400f8cd02a",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "三、它能做的八类事",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "437a28b5-9656-4940-9b45-a206e7119217",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "什么视频都能拿来做：带货、探店、知识口播、科普动画、录屏教程、Vlog、卡点、MV、发布片、动画短片……横屏竖屏、几秒到几分钟，实拍、手绘、3D、AI 生成的都行。下面是最常见的八类，每一类都配了一句可以直接照着说的话。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "f4077b8f-8f2b-4fd0-aa4f-430d6e34a00a",
+        "type": "table",
+        "props": {
+          "textColor": "default"
+        },
+        "content": {
+          "rows": [
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "你想要的",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "一句话这样说",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "带货和探店：卖爆的视频，换成你的产品、你的店",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "照这条给我的蒸汽直发梳做一条，产品照片在 assets 里，出镜的换成一个虚构的博主，其他都照原片。",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "博主同款：火的格式，讲你的话题",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "照这条的格式讲“为什么飞机不走直线”，30 秒，我不出镜。",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "卡点和调色：只学那一招",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "只学这条的卡点和调色，把我旅行拍的素材剪成 20 秒。",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "一条变多条：换语言、画幅、长度",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "把这条做成竖屏 15 秒，再出一个英文版。",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "发布片和宣传片：给你的产品和 App",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "照这支给我的 App 做一支 30 秒的发布片，界面你来画。",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "换人换主角：视频里的人换成你",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "把这条里的人换成我，照片在 assets/me.jpg，其他都照原片。",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "动画短片：火的动画，讲你的故事",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "照这条黏土动画做一条，主角换成我画的这个女孩，图在 assets 里。",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "拉片：它为什么火，每一镜怎么做",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "这条为什么火？帮我拉个片，我想照着做一条。",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "tableContent",
+          "headerRows": 1,
+          "columnWidths": [
+            null,
+            null
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "25c28234-462d-4282-89d2-9b5f477691cd",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "原片归你所有时，也可以一模一样地逐帧复刻。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "c3725e54-e3e7-44e5-938e-03b8e5d0d56c",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "四、它的每一项本事，长什么样",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "22136eb6-dee3-43fb-932d-f005d06b0cfa",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "下面每一项，都是技能在开头那条原片上真实跑出来的结果，没有修饰。你不用自己去跑这些：说一句话，智能体会自己用上它们。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "bf3858aa-f1d8-4c1a-9a1a-7c997a2161b3",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "1. 量剪切，画分镜：每一刀切在哪一帧",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "4cf4be26-4569-4fdb-83a7-9d754ec92244",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "几秒钟，它把整条片子的剪切点量到帧：这条 25.7 秒，一共切了 24 刀、25 个镜头，平均 1.03 秒一个，最短的 0.48 秒，最长的是最后一个，2.37 秒。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "c7ae5c3e-1ba0-41af-9376-6e5561898a1d",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "然后画一张分镜总览，每个镜头一格：左上角是第几个、从第几秒开始，右下角是多长。每格下面的色条，是它从像素看出的拍法：绿色是实拍，灰色是实拍和画的混在一起（比如实拍上叠了字），蓝色是画出来的，紫色是帧在重复、像 AI 生成的视频。整条片子的节奏和拍法，一眼就能看清。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "e0ba61b3-4eec-4a87-806d-4802ec42c7da",
+        "type": "image",
+        "props": {
+          "url": "pictures/441dfcb51ea7c565ad1fa05e8dbe5c0d36003f8f76426a70e12ef29cd7e2efc7.jpg",
+          "name": "原片的分镜总览：25 个镜头，每格左上是第几个、从第几秒开始，右下是多长",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "a95f4820-aec4-4625-a084-a6ab4cbcf202",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "2. 一段逐帧摆开：看清前三秒的钩子",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "48919c57-892f-4487-a6d3-4d303bb272d3",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "想看清某一段到底怎么走的，它能把那一段的帧摆在一张图上，每帧标着时间和第几帧。下面是前 3 秒，每 0.25 秒一帧：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "5128da76-f25a-4477-9dd8-83643a45cf19",
+        "type": "image",
+        "props": {
+          "url": "pictures/f70c1c1eb5513b9e961e54f1b0b29c59f1a742df17e594e1a8d201a0341c6d00.jpg",
+          "name": "前 3 秒，每 0.25 秒一帧，每格左上是时间和第几帧",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "20f2a242-2b54-40ff-91c4-e581858350a8",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "一看就明白钩子是怎么做的：前 2.25 秒只给一个画面，一头巨大的炸毛卷发，配一句没说完的话“我卷了一整个月，所以我值得……”；2.25 秒切到全身的那一帧，顶上大字“to straighten it”把话接完。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "9bb09ee1-0601-4e04-a0ff-3d9999ab7838",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "3. 量运镜：镜头怎么推、怎么移、晃多少",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "c0b713aa-77c8-42df-a46a-7f1ecea64152",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "每个镜头怎么动，它都量成数：推近还是拉远、推了多少、往哪边移、转了几度、手持晃得多厉害。比如第 15 个镜头（下图四帧）：推近到 1.32 倍，画面下移 10%，转了 9.7°，手持轻晃 ±0.2%。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "94709e70-dbbe-4a8a-89c2-d76c97106805",
+        "type": "image",
+        "props": {
+          "url": "pictures/19685354a5b4fb3f85eefbcd345198c6d3e60888900e52691d66af52b9d665f0.jpg",
+          "name": "第 15 个镜头的四帧，左上是时间",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "6ddc64df-37ed-4839-9b20-79592f969dd5",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "整条片子量下来：25 个镜头里只有 8 个不动，10 个在推近，9 个带手持的轻微晃动。这就是它看着像随手自拍、不像广告的原因之一。同款照着这些数来拍、来生成，镜头的感觉才对。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "6fd6dbf9-bfb9-4354-9a2a-e867c22d5ddb",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "4. 读字幕：在哪、多大、什么颜色、怎么出来",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "49aee3b9-7157-4122-9529-0af8437eb0ac",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "画面上的字，它会量出每一行的位置、大小、颜色和出场方式，还把每行字截成一张图，方便读出字是什么：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "23c4ed99-af2f-462d-b872-f5696ad6cc70",
+        "type": "image",
+        "props": {
+          "url": "pictures/4e5dd078d1d2eebc1c0ecabb7020d3f97f752ce6fea651e4b6a27981e7ab277b.jpg",
+          "name": "它截出的字幕，左边是第几行和从第几秒开始",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "e1c050b0-29e5-4766-92c8-0e8562963f8e",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这条有两组字幕：一组在左下，离顶部 68% 左右，字高是画面短边的 4.2%，白字黑边，一下出现；一组居中，离顶部 73% 左右，字高 3.6%，大约 5 帧淡入。还量出字幕换行大多落在切点上（5.50、7.53、9.35、12.70、16.32、20.90 秒都是）。每一行连同时间都会放进同款的字幕轨，你随时能改字。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "91d209ee-127f-478d-a13e-681d91b557f5",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "5. 听声音：拍子、响度、哪里有人声",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "b9eafaa9-88ed-4fb9-ab2a-b87d88269f5a",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "声音它也量：这条是一首歌，每分钟 143.6 拍，第一拍在 0.255 秒，之后每 0.418 秒一拍；有 67 个重音；歌声占了七成；整体响度 −25 LUFS，偏轻。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "ff72a46c-4c91-4514-b6ba-a5078c8b99c1",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "量出来还有一个反直觉的发现：这条的切点并不卡音乐。24 个切点里只有 8 个落在八分音符上，和随便切差不多；它是跟着动作和字幕切的。所以同款照着原片的切点切，而不是硬卡拍子。配乐换成了曲库里可以免费商用的一首，稍微放慢到原片的 143.6 拍，第一拍也对齐在 0.255 秒。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "f8cb4e78-9171-4aa8-997f-ff901bfd44e6",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "6. 让你的照片照原片的运镜动起来",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "03f6f35e-4eb4-468b-96cf-442c4ec67b62",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "没有视频素材，只有一张产品照片也行：它把原片某个镜头的运镜量出来，让你的照片照着动。下图上面是原片的第 10 个镜头，下面是同款：产品照片照这个镜头量出来的转动（−1.7°）动起来，还放大到 1.071 倍，保证转的时候边不露出来。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "ce81d07b-4a6f-4da3-b38c-b21ac18293c3",
+        "type": "image",
+        "props": {
+          "url": "pictures/7878b20380eb6d6d1bcf2206fff0949d3a4403cd89d73727e0965340cfffe30b.jpg",
+          "name": "上：原片第 10 个镜头。下：同款里，产品照片照原片量出来的运镜动起来",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "1658c325-beb8-4547-9f44-7e706e55c274",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "7. 并排对比：做完逐项量一遍",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "460ff404-5cc5-4432-9bff-c0f6524ff40b",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "同款做好，它会和原片并排量一遍：切点差几帧、画面、运镜、字幕、声音，一项项比，原片的画面或声音有没有留在成片里也会查。还会出一条左右对比的视频，就是开头那条。下一节第 6 步有这条同款的对比结果。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "208bce9c-4c8a-4963-8df6-54bb7ddaa8f7",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "8. 拉片报告：不做片，只告诉你它为什么火",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "0d5327eb-efe0-44ff-bd46-ceaa564df47f",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "只想学，不想做，就说“帮我拉个片”。它会写一份能留着的拉片报告，分七部分：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "e2084c0a-5a98-47fb-b2e8-de0b3f3b616f",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "它是什么、为什么好看，后面跟着量出来的数；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "b014ac3e-723f-45cf-8ea6-f0050cfe600e",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "分镜总览；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "e0d0e545-840e-4938-b4ff-63f1f65c18de",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "节奏：每一段几秒、观众看到什么、靠什么；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "1239aacd-8df5-471b-a293-4e5e3d2e507c",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "逐个镜头：画面、时间、拍了什么、运镜、屏幕上的字；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "26ac5ab1-2c29-4804-81d6-a2c2fd57c2fd",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "每一部分在 VideoLook 里怎么重做：字、人、产品、声音；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "5930cedb-b79f-473c-9371-a35277224ef6",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "配方，加一句能直接照着说的话；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "13187b01-9026-4ba1-919f-68ed657f1de3",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "哪些没量准。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "5ca846c8-42d4-44c8-8356-dd1cf34f7d37",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "下面是它给这条原片写的报告里的几段。先是“为什么好看”，每一条都落在量出来的数上：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "13224879-59b6-4656-a44a-6e0543fdf656",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "钩子话说一半。",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": " 前 2.25 秒只有一个画面和一句没说完的话，2.25 秒切到全身的同一帧把话接完。好奇心在第一秒勾起，答案落在切点上。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "2d22673d-db41-495f-8541-e9b0c1eae0cd",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "中间一比就懂，后面越剪越快。",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": " 9.35 秒两手各拎一缕头发，左边蒸汽梳、右边只用吹风机，两个标签各标一边。接着是拉直的过程：从 9.35 秒到 18.42 秒，每秒切 1.1 刀，是全片最快的一段。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "117dec38-9b2e-40d1-ad80-fde4df05bda0",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "像自拍 vlog，不像广告。",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": " 25 个镜头里 17 个在动，9 个带手持轻晃，人一直对着镜头；字幕跟着切点换，不硬卡音乐。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "87f353ab-c00f-4fae-9504-dbd37a39d63b",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "再是节奏表：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "922bb985-414a-4169-b675-3ebf91bb3cd4",
+        "type": "table",
+        "props": {
+          "textColor": "default"
+        },
+        "content": {
+          "rows": [
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "时间",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "观众看到什么",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "靠什么",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "0–2.25 秒",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "钩子：巨大的炸毛卷发，一句没说完的话",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "画面够夸张，话说一半",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "2.25–2.98 秒",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "反转：举起直发梳，“to straighten it”",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "切点上把话接完",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "2.98–7.53 秒",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "准备：贴脸自拍、洗头、先吹干",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "一秒左右一个镜头",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "7.53–9.35 秒",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "亮出产品：“这是一把蒸汽直发梳”",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "产品特写，第一次说出它是什么",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "9.35–10.78 秒",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "对比：蒸汽梳和只用吹风机",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "左右两缕头发，两个标签",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "10.78–18.42 秒",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "拉直的过程、“So shiny”、梳齿特写",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "全片最快的一段，推近的镜头多",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "18.42–25.68 秒",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "成果：甩头、对镜自拍",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "慢下来，最后一个镜头最长",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "tableContent",
+          "headerRows": 1,
+          "columnWidths": [
+            null,
+            null,
+            null
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "a2a4fac8-59f1-42c0-a24a-06c282ae205b",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "逐个镜头的表，每行一个镜头（这里节选 6 个，报告里 25 个都有）：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "d6ddc930-c6a3-4d57-be1d-7ac9f0c89250",
+        "type": "image",
+        "props": {
+          "url": "pictures/8e086ca01170035868626177d665915105b6395a8425016af9ce6644af0da616.jpg",
+          "name": "拉片报告里的逐个镜头表，节选 6 个",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "3b52a012-d801-4018-8735-c62a72727dc4",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "最后是配方里那句能直接照着说的话：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "4f4539e3-836e-4917-8578-e2c95c996f84",
+        "type": "prompt",
+        "props": {},
+        "content": [
+          {
+            "text": "照这条给我的产品做一条带货：前 2 秒一个夸张的“之前”画面配半句话，切到举起产品时把话接完；中间左右对比证明效果，后面一秒一个镜头拍使用过程，最后对镜看成果。字幕位置和样式照它，产品照片在 assets 里。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "8d1ba500-aa40-41c6-b195-ee9a392ad25a",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "报告最后还会老实写出哪些没量准。比如这条：歌词和歌的情绪它听不出来，要转写才知道唱的是什么；第 22、25 个镜头按像素量成了“画出来的”，其实是实拍，只是大面积的白墙显得平，以画面为准。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "df9fc0b4-4563-440d-bb71-3525f52c29aa",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "五、走一遍：开头那条同款是怎么做出来的",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "1e037af4-65ff-43cb-9c1b-0b2c127cbad5",
+        "type": "image",
+        "props": {
+          "url": "pictures/b448318caf6be7090e5792d910d2b0bf4ffefd7739736d19d605bd7d9247c118.jpg",
+          "name": "五步：先量、读懂你要的、一张计划表、分层做成工程、并排检查",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "dd44bf55-3d48-47ef-bae7-4511d77793f2",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "做同款时，技能每次都走这五步。下面看开头那条蒸汽直发梳的同款，每一步做了什么。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "a25fdc54-f08a-46b0-8261-900cc05da460",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "1. 给视频，说一句",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "49fc45b4-f6ee-468d-9314-eb4d7824f4ce",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "在 VideoLook 里，把视频拖进对话，或者贴上链接，然后说你想要什么：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "b8f3a6f1-934a-46b6-b2f5-f1523aee6496",
+        "type": "prompt",
+        "props": {},
+        "content": [
+          {
+            "text": "照这条给我的蒸汽直发梳做一条，出镜的换成一个虚构的博主，产品也是虚构的，音乐不要它的，其他都照原片。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "bafd80ed-0420-4219-b374-7365ebcccbed",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "2. 先量",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "d6981276-8dea-4a82-bef5-e22653ff23d1",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "几秒钟，上一节那些就都量出来了：25 个镜头、每一刀的位置、每个镜头的运镜、两组字幕、143.6 拍的歌。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "df68fce7-a673-4910-ad26-83f516c82ce3",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "3. 读懂你要的",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "db0f5c5b-e285-48ef-a00e-ee9ac1d49074",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "它先用一句话复述你的要求，比如：“整条做同款，人和产品换成虚构的，音乐换成曲库里的，镜头、切点和字幕时间照原片。”复述得不对，这时候改最省事。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "32b4618b-86b0-4cbc-bf86-fa074c8fa142",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "4. 一张计划表，花钱的先报价",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "83f6efc5-75e7-4f7e-9e58-4fe06a4f1ce1",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "计划表写清每一段几秒、观众看到什么、同款里换成什么。这条的计划表开头几行是这样的：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "e68206c4-2de3-43d2-a976-45099b9adb52",
+        "type": "table",
+        "props": {
+          "textColor": "default"
+        },
+        "content": {
+          "rows": [
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "时间",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "观众看到什么",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "同款里是什么",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "0–2.25 秒",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "钩子：一头巨大的炸毛卷发，加一句“我卷了一整个月，所以……”",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "虚构的博主，栗色大卷发，换成我们的话",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "2.25–2.98 秒",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "反转：举起直发梳，“拉直它”",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "举起虚构的浅紫色直发梳，“go silky straight”",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "7.53–9.35 秒",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "亮出产品：“这是一把蒸汽梳”，产品特写",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "换成我们的产品名，产品照片照原片的方式转动",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "18.42–25.68 秒",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "成果：甩头、对镜自拍",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "同样的动作，换成我们的博主",
+                      "type": "text",
+                      "styles": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "tableContent",
+          "headerRows": 1,
+          "columnWidths": [
+            null,
+            null,
+            null
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "64f53064-131d-4990-890e-8581e73361b5",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "要花钱的部分会先报价，你同意才做。这一条生成了 3 张图（卷发的博主、直发梳、直发后的同一个人）和 7 段 5 秒的视频，一共 801 点，大约 2 美元。字、产品特写和音乐都不花钱。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "a6124529-7ed7-4181-a4eb-961ed516f350",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "5. 分层做成工程",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "f13ea3ea-fb77-4bc2-96a3-d27a4c4e45ff",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "每个镜头用最合适的办法做：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "95575e04-e614-4b16-b0e2-3df11e0e2efa",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "屏幕上的字做成页面，位置和字号照原片量出来的；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "a4d85aa2-a3a1-425b-9d89-61d26a4eb321",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "产品特写用一张产品图，照原片的运镜动起来；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "4ec6013b-31ff-499a-8b38-3a2354164f41",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "只有人物镜头是生成的，同一个人每次都给同一张参考图，前后长得一样。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "c162a14b-5b02-487c-850a-7a50ac15bb28",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "每一层都能单独改：想换一句字幕、换一张产品图，改那一层就行。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "01313239-03fc-46b0-be69-54957bdf1e9d",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "6. 并排检查",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "bbd65d7c-1555-4adb-9ebd-7597a3664999",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "做完不是“看着差不多”就交，而是和原片并排量一遍。下面上半是原片，下半是同款，每个镜头一一对应：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "6190c116-ec7d-4394-8ac8-31d739a448f2",
+        "type": "image",
+        "props": {
+          "url": "pictures/3542b8866a363ce1b140f6950e55083466d9a9dd39414c10b58e123252d6d535.jpg",
+          "name": "上：原片的 25 个镜头。下：同款的 25 个镜头，一一对应",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "03bb1334-5cf1-4d60-9dce-3057b24203e8",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "第一次对比，24 个切点只对上了 18 个：同一段生成视频里连着剪的两个镜头，画面几乎是连续的，看不出切了一刀。原片在这些地方都换了景别，所以同款也推近一点、换一个景别。改完，24 个切点全部在 1 帧以内。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "6b1ab71a-3817-4344-9c36-881deaf4ca29",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "对比报告还会把没对上的地方一条条列出来，比如生成镜头的运镜和原片不完全一样，要不要再改，你来定。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "a54ee79b-1725-4484-97e9-efbd3bee3266",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "7. 留下一份配方",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "b5ac1989-b010-41a2-b967-011337bac4dc",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "最后它留下一份配方：量出来的数、计划表、每个镜头怎么做、生成用的提示词。下次换个产品，说一句“照上次那个，换成卷发棒”，就从配方开始，不用从头量。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "bfe2f849-20b3-4dbd-8ba5-4fa27793942c",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "六、怎么说，做得更好",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "f3212c2b-04a8-444e-a205-186c23b77a9c",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "技能把量、做、查都包了，你要做的就是把话说清楚。这几条最管用：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "49a59e14-06f1-4822-8457-63ce11b4d009",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "先说是哪一种",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：整条做同款、只学一招（节奏、字幕、调色、运镜）、换语言或画幅，还是只拉片不做片。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "8ee051d1-2b5b-4dc3-b7de-352e4d001e9a",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "你自己的东西给全",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：产品照片、素材、logo、文案。你的产品从不靠生成，用的是你的照片。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "4a97c34d-8df5-42b2-a0a5-9ab92b8973b5",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "说清哪些要、哪些不要",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：比如“字幕样式照原片”“音乐不要它的”。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "783842ff-ee8c-4e17-938e-a8542350aea7",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "有要求就说",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：多长、横屏还是竖屏、什么语言。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "482bad31-5d6a-45f7-b5ee-151eb516bcdb",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "先看开头",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：先做开头 5 秒给你看，对了再做完，省时间也省钱。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "7e5c83f1-2c93-4278-8c17-6495773c1de6",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "花钱前看报价",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：报价里每一段生成的镜头写得清清楚楚，不想花的可以换成你自己拍的。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "af42e395-2e45-4bda-b973-6b5a5e68ec76",
+        "type": "numberedListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "和原片并排看，用自己的话说哪里不对",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "，比如：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "9bcd8ec2-49c6-4be1-bc7e-4446e537a43d",
+        "type": "prompt",
+        "props": {},
+        "content": [
+          {
+            "text": "第 2 秒的字出来太慢，要像原片那样一下跳出来。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "ef764487-27ef-471f-b7d0-7372b2cf9d30",
+        "type": "numberedListItem",
+        "props": {
+          "start": 8,
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "下次直接说“照上次那个”",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：配方会让第二条、第十条都更快。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "04204930-4406-47fe-95ea-173f914c41b9",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "七、你会拿到什么",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "afb21bc4-21f3-4f5d-bfad-f7b8542b5118",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "一份视频工程",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：在 VideoLook 里打开就能改，有版本历史，改完导出 MP4。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "6ea5d95f-a00d-4f96-af83-25f7c3cc7a5c",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "一条左右对比视频和一份对比报告",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：哪里对上了、哪里没对上，都写清楚。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "ce1cdf42-363f-4a28-a78d-2378b701201b",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "一份配方",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：下次照着做。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "d7e7034a-535e-4af9-8858-e4155347405f",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "只拉片时",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：一份七部分的拉片报告，就是第四节第 8 项那样。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "0e8940d0-5307-4595-90ce-49df786a429a",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "八、钱、时间和准不准",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "a283d510-1896-4b4a-b535-5c986c668fb7",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "钱",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：技能免费。量、拉片、页面、你的素材和照片渲染都不花钱，只有必须生成的镜头要花钱，先报价，你同意才做。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "10888034-1b85-4aa6-a7a1-b6d71b440174",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "时间",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：量只要几秒。一整条同款要二十分钟到两三个小时，看片子多长、有多少镜头要新做。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "5feac901-1a3e-4dfe-bb7b-8781b452502d",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "准不准",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": "：测量先在答案已知的片段上试过，量出来的和真实的几乎一样：",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "af9b2e8c-9403-4f8c-807c-102384cfb8bf",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "画面平移 −19.8%，量出来 −19.81%；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "20c6ead0-6837-48ba-9416-e9e1f14d950f",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "推近 1.2 倍，量出来 1.188 倍；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "4439c9b0-7b7c-4b5f-aa3c-3ca0961f1320",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "剪切点落在帧上；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "7967782e-c786-4367-8156-d94b1a9a2636",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "十条参考视频里哪里有人声，和语音转写工具对照，全部判断正确。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "e155e189-33a0-44c0-99f4-762a743046f5",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这个技能在 33 种要求上实测过。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "60c9bc88-f5f2-4ffc-94e4-9dbcdc77eb10",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "九、版权：学做法，内容换成你的",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "49296714-7e5d-4051-85bc-82d7dc4074a6",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "视频复刻学的是做法：节奏、镜头、运镜、字幕、声音的起伏。原片的画面、音乐、人和品牌仍然属于原作者，你的同款装的是你的内容。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "90f32242-e711-4436-b241-306a4780492a",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "只有原片归你所有，或者你有权使用时，才会直接用它的画面或声音；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "4693ac4f-e08c-42d8-a154-8886edd830ec",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "生成的虚构人物不会冒充任何真人，包括原片里的人；",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "9fd4fdc8-f305-470f-9040-2122c2e8c070",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "要发出去的片子，它会提醒你哪些部分是别人的。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "8a84bb7e-8838-4e1f-b644-c69e7b667569",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "十、常见问题",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "0418b448-6dbb-4292-ab6c-52cbcba7a47c",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "一定要有 VideoLook 吗？",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": " 要。交付的是 VideoLook 视频工程，由 VideoLook 渲染和检查。在别的智能体里，技能会在需要时自己调用 VideoLook，不用另外装。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "71753b1b-6f12-4b43-abbc-3f324e2eeae3",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "原片怎么给？",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": " 视频文件拖进对话，或者贴上链接都行。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "509658d7-0417-42ed-9536-4c116d9a9564",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "用什么语言说？",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": " 什么语言都行，它会用你的语言回答。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "13d2c0ba-19c3-4f75-bb5a-98edb5e17622",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "换别的模型能用吗？",
+            "type": "text",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "text": " 能用，步骤一样，但模型越弱，片子越差。我们做和测这个技能，用的都是 Claude Opus 5.5。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "1e1983a8-6f63-44c6-8453-7c7fcb644e2e",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "做好了，发到社区",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "c8edc0c5-2349-4384-9526-2fcf63a1fe05",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "做出满意的同款，欢迎发到社区，附上你的配方，让别人也能照着做一条。技能的源码和更新记录在 ",
+            "type": "text",
+            "styles": {}
+          },
+          {
+            "href": "https://deducia.com/video-remake",
+            "type": "link",
+            "content": [
+              {
+                "text": "github.com/openfilm/video-remake",
+                "type": "text",
+                "styles": {}
+              }
+            ]
+          },
+          {
+            "text": "，用着有问题、有想法，都可以在那里提。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "faad3d28-233b-4bd1-bb6a-e23eb33028d0",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "原片：",
+            "type": "text",
+            "styles": {}
+          },
+          {
+            "href": "https://www.youtube.com/watch?v=fiqE-ll7dUI",
+            "type": "link",
+            "content": [
+              {
+                "text": "Luna Rey 的蒸汽直发梳带货",
+                "type": "text",
+                "styles": {}
+              }
+            ]
+          },
+          {
+            "text": "（YouTube，2026 年 6 月，4550 万播放），版权归原作者，这里只为对比和讲解。原作者不想出现在这里的，请告诉我们，我们马上撤下。",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "type": "tutorial",
+  "languages": [
+    "zh-CN"
+  ],
+  "cover": "./cover.jpg",
+  "pictures": [
+    {
+      "path": "pictures/af962c6631adb0fbfc842d00569cf5e02a8db41e0f131ee6964356d641de1874.mp4",
+      "url": "./af962c6631adb0fbfc842d00569cf5e02a8db41e0f131ee6964356d641de1874.mp4"
+    },
+    {
+      "path": "pictures/441dfcb51ea7c565ad1fa05e8dbe5c0d36003f8f76426a70e12ef29cd7e2efc7.jpg",
+      "url": "./441dfcb51ea7c565ad1fa05e8dbe5c0d36003f8f76426a70e12ef29cd7e2efc7.jpg"
+    },
+    {
+      "path": "pictures/f70c1c1eb5513b9e961e54f1b0b29c59f1a742df17e594e1a8d201a0341c6d00.jpg",
+      "url": "./f70c1c1eb5513b9e961e54f1b0b29c59f1a742df17e594e1a8d201a0341c6d00.jpg"
+    },
+    {
+      "path": "pictures/19685354a5b4fb3f85eefbcd345198c6d3e60888900e52691d66af52b9d665f0.jpg",
+      "url": "./19685354a5b4fb3f85eefbcd345198c6d3e60888900e52691d66af52b9d665f0.jpg"
+    },
+    {
+      "path": "pictures/4e5dd078d1d2eebc1c0ecabb7020d3f97f752ce6fea651e4b6a27981e7ab277b.jpg",
+      "url": "./4e5dd078d1d2eebc1c0ecabb7020d3f97f752ce6fea651e4b6a27981e7ab277b.jpg"
+    },
+    {
+      "path": "pictures/7878b20380eb6d6d1bcf2206fff0949d3a4403cd89d73727e0965340cfffe30b.jpg",
+      "url": "./7878b20380eb6d6d1bcf2206fff0949d3a4403cd89d73727e0965340cfffe30b.jpg"
+    },
+    {
+      "path": "pictures/8e086ca01170035868626177d665915105b6395a8425016af9ce6644af0da616.jpg",
+      "url": "./8e086ca01170035868626177d665915105b6395a8425016af9ce6644af0da616.jpg"
+    },
+    {
+      "path": "pictures/b448318caf6be7090e5792d910d2b0bf4ffefd7739736d19d605bd7d9247c118.jpg",
+      "url": "./b448318caf6be7090e5792d910d2b0bf4ffefd7739736d19d605bd7d9247c118.jpg"
+    },
+    {
+      "path": "pictures/3542b8866a363ce1b140f6950e55083466d9a9dd39414c10b58e123252d6d535.jpg",
+      "url": "./3542b8866a363ce1b140f6950e55083466d9a9dd39414c10b58e123252d6d535.jpg"
+    }
+  ],
+  "at": "2026-12-03T10:47:36.353Z"
+}

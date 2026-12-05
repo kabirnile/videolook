@@ -1,0 +1,8 @@
+{
+  "id": "openfilm/edit",
+  "category": "workbenches",
+  "title": "Edit",
+  "description": "Making and cutting the film: the picture, the timeline and export.",
+  "author": "Deducia Inc.",
+  "builtin": true
+}

@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/adventure",
+  "category": "music",
+  "pack": "riverisbuilding/music",
+  "itemId": "music/adventure",
+  "name": {
+    "en": "Adventure",
+    "es": "Aventura",
+    "ja": "アドベンチャー",
+    "ko": "모험",
+    "zh-CN": "冒险"
+  },
+  "about": "A sweeping orchestral track for journeys, nature and big openings.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "epic",
+    "orchestral",
+    "adventure"
+  ],
+  "durationMs": 84700,
+  "files": [
+    "community-music-adventure.m4a",
+    "waves/community-music-adventure.png"
+  ]
+}

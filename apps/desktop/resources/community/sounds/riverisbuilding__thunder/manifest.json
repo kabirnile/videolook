@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/thunder",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/thunder",
+  "name": {
+    "en": "Thunder",
+    "es": "Trueno",
+    "ja": "雷鳴",
+    "ko": "천둥",
+    "zh-CN": "雷声"
+  },
+  "about": "A long roll of thunder for a storm or a dramatic moment.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "thunder",
+    "storm",
+    "weather"
+  ],
+  "durationMs": 30600,
+  "files": [
+    "community-sound-thunder.m4a",
+    "waves/community-sound-thunder.png"
+  ]
+}

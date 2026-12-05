@@ -1,0 +1,57 @@
+{
+  "owner": "ganda",
+  "name": "lets-keep-open-film-niche-qxat4",
+  "version": 1,
+  "title": "Lets keep ts niche",
+  "about": "niche niche niche",
+  "language": "en",
+  "tags": [],
+  "license": "CC0-1.0",
+  "body": "lets keep open film niche guys \n\n🥳 lets keep ts niche guys  if the dev is reading this please reach out i want to help u",
+  "doc": {
+    "v": 1,
+    "blocks": [
+      {
+        "id": "93e6feb4-e3d7-4bf5-a544-2e3df952c476",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "lets keep open film niche guys ",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "a2825829-8fce-4fba-9838-a4bcf8d259e9",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "🥳 lets keep ts niche guys  if the dev is reading this please reach out i want to help u",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "type": "making-of",
+  "languages": [
+    "en"
+  ],
+  "cover": "./cover.jpg",
+  "pictures": [],
+  "at": "2026-11-30T05:26:46.054Z"
+}

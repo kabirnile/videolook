@@ -1,0 +1,23 @@
+{
+  "id": "riverisbuilding/shout-yellow",
+  "category": "text",
+  "pack": "riverisbuilding/word-art",
+  "itemId": "text/shout-yellow",
+  "name": {
+    "en": "Shout",
+    "es": "Grito",
+    "ja": "シャウト",
+    "ko": "외침",
+    "zh-CN": "大喊黄字"
+  },
+  "about": "Heavy yellow letters with a black outline and offset shadow, the classic variety-show shout. For punchlines and big reactions.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "variety",
+    "bold",
+    "reaction"
+  ],
+  "durationMs": 0,
+  "files": []
+}

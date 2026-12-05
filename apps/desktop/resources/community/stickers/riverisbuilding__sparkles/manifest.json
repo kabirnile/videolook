@@ -1,0 +1,27 @@
+{
+  "id": "riverisbuilding/sparkles",
+  "category": "stickers",
+  "pack": "riverisbuilding/stickers",
+  "itemId": "sticker/sparkles",
+  "name": {
+    "en": "Sparkles",
+    "es": "Destellos",
+    "ja": "キラキラ",
+    "ko": "반짝반짝",
+    "zh-CN": "闪闪发光"
+  },
+  "about": "Three shiny four-point sparkles. For something new, clean or magical.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "sparkle",
+    "shine",
+    "magic"
+  ],
+  "durationMs": 3000,
+  "files": [
+    "files/sticker.html",
+    "files/sticker.png",
+    "saved.json"
+  ]
+}

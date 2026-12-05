@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/applause",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/applause",
+  "name": {
+    "en": "Applause",
+    "es": "Aplausos",
+    "ja": "拍手",
+    "ko": "박수",
+    "zh-CN": "掌声"
+  },
+  "about": "Applause from about 150 people, for a win or a bow.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "applause",
+    "crowd",
+    "cheer"
+  ],
+  "durationMs": 20000,
+  "files": [
+    "community-sound-applause.m4a",
+    "waves/community-sound-applause.png"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "riverisbuilding/golden-epic",
+  "category": "text",
+  "pack": "riverisbuilding/word-art",
+  "itemId": "text/golden-epic",
+  "name": {
+    "en": "Epic Gold",
+    "es": "Épico dorado",
+    "ja": "エピックゴールド",
+    "ko": "에픽 골드",
+    "zh-CN": "史诗金字"
+  },
+  "about": "Spaced serif letters with a brushed gold fill. For trailers, epic openings and grand reveals.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "epic",
+    "gold",
+    "trailer"
+  ],
+  "durationMs": 0,
+  "files": []
+}

@@ -1,0 +1,75 @@
+{
+  "about": "S5's voice (assets/audio/vo/l5-en1.mp3) cut at its pauses and laid out with room for what the hand does between: each line's place in s5.html (at, s) and its part of the file (from, to). film.html's l5-* voice clips, ui-rec/rec-s5.mjs, s5.html and s5-sound.py all read this.",
+  "src": "assets/audio/vo/l5-en1.mp3",
+  "vtt": "assets/audio/vo/l5-en1.vtt",
+  "duration": 18.2,
+  "lines": [
+    {
+      "at": 0.3,
+      "from": 0,
+      "to": 1.19,
+      "says": "Don't love something?"
+    },
+    {
+      "at": 1.66,
+      "from": 1.19,
+      "to": 2.15,
+      "says": "Just click it."
+    },
+    {
+      "at": 3.24,
+      "from": 2.15,
+      "to": 2.8,
+      "says": "Move it."
+    },
+    {
+      "at": 4.09,
+      "from": 2.8,
+      "to": 3.64,
+      "says": "Scale it."
+    },
+    {
+      "at": 5.08,
+      "from": 3.64,
+      "to": 4.43,
+      "says": "Turn it."
+    },
+    {
+      "at": 6,
+      "from": 4.43,
+      "to": 5.11,
+      "says": "Color it."
+    },
+    {
+      "at": 7.02,
+      "from": 5.11,
+      "to": 6.9,
+      "says": "Everything else is on the right."
+    },
+    {
+      "at": 9.59,
+      "from": 6.9,
+      "to": 8.1,
+      "says": "Not just text..."
+    },
+    {
+      "at": 10.94,
+      "from": 8.1,
+      "to": 9.65,
+      "says": "shapes and video too."
+    },
+    {
+      "at": 13.34,
+      "from": 9.65,
+      "to": 12.72,
+      "says": "Can't explain it? Draw a box, tell your agent,"
+    },
+    {
+      "at": 16.56,
+      "from": 12.72,
+      "to": 13.6,
+      "says": "and it's fixed."
+    }
+  ],
+  "sun": 17.03
+}

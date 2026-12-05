@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/whoosh-long",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/whoosh-long",
+  "name": {
+    "en": "Long Whoosh",
+    "es": "Barrido largo",
+    "ja": "長いウーッシュ",
+    "ko": "긴 휙 소리",
+    "zh-CN": "长嗖声"
+  },
+  "about": "A long air whoosh for a slow transition or a title sweeping in.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "whoosh",
+    "transition",
+    "air"
+  ],
+  "durationMs": 10900,
+  "files": [
+    "community-sound-whoosh-long.m4a",
+    "waves/community-sound-whoosh-long.png"
+  ]
+}

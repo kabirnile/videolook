@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S23 登月</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S23 登月（原片 984–1037 帧）：电视雪花再播两帧，然后硬切到月球上走路的宇航员：一张铺满画面的点阵屏，白点黑底。
+// 屏不动，宇航员在屏后面走。
+// 技法：
+//   雪花     tv.js：雪花循环的第 2、3 帧（staticInk、tvDots）
+//   点阵屏   screen()：18.989 px，第一个点 (10.56, 8.32)，101 × 57 个点
+//   网点     halftone()：点的面积 = 画面亮度（最大 r 9.1，几乎相切）
+//   素材     阿波罗的胶片，每个点一个值（data/S23-moon.png），strip() 取帧，按格子取样（stripInk）
+import { stage, frameOf, dots, INK, PAPER } from './lib/core.js';
+import { staticInk, tvDots } from './lib/tv.js';
+import { strip, stripInk } from './lib/footage.js';
+import { screen, halftone } from './lib/screen.js';
+
+const FIRST = 984, LAST = 1037;
+const STATIC = { 984: 2, 985: 3 };
+
+const s = stage();
+let tape, meta, scr;
+const ready = (async () => {
+  meta = await (await fetch('data/S23-moon.json')).json();
+  tape = await strip('data/S23-moon.png', { count: meta.frames.length, w: meta.w, h: meta.h, cols: meta.cols });
+  scr = screen({ sx: meta.sx, x0: meta.x0, y0: meta.y0 });
+})();
+
+window.film = {
+  duration: (LAST - FIRST + 1) / 24,
+  ready,
+  frame(t) {
+    const k = FIRST + Math.min(frameOf(t), LAST - FIRST);
+    const ctx = s.begin(INK);
+    if (STATIC[k]) return dots(ctx, tvDots(staticInk(STATIC[k])), PAPER);
+    dots(ctx, halftone(scr, stripInk(tape.frame(meta.frames.indexOf(k)), meta)), PAPER);
+  },
+};
+</script>
+</body>
+</html>

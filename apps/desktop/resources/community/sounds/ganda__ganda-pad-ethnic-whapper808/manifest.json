@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-pad-ethnic-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-pad-ethnic-whapper808",
+  "name": {
+    "en": "Pad ( ethnic ) @whapper808",
+    "zh-CN": "Pad ( ethnic ) @whapper808",
+    "ja": "Pad ( ethnic ) @whapper808",
+    "ko": "Pad ( ethnic ) @whapper808",
+    "es": "Pad ( ethnic ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 13687,
+  "files": [
+    "community-sound-ganda-pad-ethnic-whapper808.m4a",
+    "waves/community-sound-ganda-pad-ethnic-whapper808.png"
+  ]
+}

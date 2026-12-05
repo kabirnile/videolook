@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/flying",
+  "category": "music",
+  "pack": "riverisbuilding/music",
+  "itemId": "music/flying",
+  "name": {
+    "en": "Flying",
+    "es": "Volando",
+    "ja": "フライング",
+    "ko": "플라잉",
+    "zh-CN": "飞翔"
+  },
+  "about": "A retro game style track with a sense of flight and play.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "retro",
+    "game",
+    "electronic"
+  ],
+  "durationMs": 256000,
+  "files": [
+    "community-music-flying.m4a",
+    "waves/community-music-flying.png"
+  ]
+}

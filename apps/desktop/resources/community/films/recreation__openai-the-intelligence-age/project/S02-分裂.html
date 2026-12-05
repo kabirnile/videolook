@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S02 分裂</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S02 分裂（原片 96–149 帧，4.0–6.2 秒）：点像细胞一样分裂，踩着音乐的头几拍；最后猎人从上下合拢过来。
+// 技法：
+//   出芽分裂 divideTemplate()：原片逐帧拟合的 51 帧（96–146），分开时画椭圆，融合时画融球（goo）
+//   部件合拢 assemble()（ASSEMBLE，量的）：147 帧分裂完的八个点停住，留下来变成矛手的胸口；148 帧起矛和头从上沿落下、
+//            横向撑开 1.65 倍边落边收，腿从下面升上来，所有点一起变小。S03 接着走完
+import { stage, dots, frameOf, INK, PAPER } from './lib/core.js';
+import { divideTemplate } from './lib/goo.js';
+import { sheet } from './lib/sprite.js';
+import { assemble } from './lib/flight.js';
+
+// 第 147 帧分裂完的八个点 [x, y, r]（量的）
+const CELLS = [[750.4, 410.8, 43.8], [1100.8, 410.7, 41.3], [900.4, 457.2, 43.6], [1166.0, 505.8, 47.2],
+  [863.8, 632.3, 42.9], [1049.3, 689.0, 44.1], [711.0, 740.7, 46.1], [1185.2, 745.3, 46.4]];
+
+// 合拢后这八个点各自变成矛手的哪一颗：它们在 153 帧被跟到的位置（量的）
+const FOLLOW = [[827, 586], [999, 585], [896, 649], [1102, 585], [896, 680], [930, 712], [896, 744], [930, 743]];
+
+const s = stage();
+let divide, arrive;
+const ready = Promise.all([
+  divideTemplate().then((d) => { divide = d; }),
+  sheet('data/S03-hunters').then((sp) => { arrive = assemble(sp.dots(0), { seeds: CELLS, follow: FOLLOW, cx: 1040, split: 640 }); }),     // 合拢的终点：S03 第一张（原片 153 帧）
+]);
+
+window.film = {
+  duration: 54 / 24,
+  ready,
+  frame(t) {
+    const k = frameOf(t), ctx = s.begin(PAPER);
+    if (k < divide.frames) return divide.draw(ctx, k);
+    dots(ctx, k === divide.frames ? CELLS : arrive(Math.min(k, 53) - 51), INK);
+  },
+};
+</script>
+</body>
+</html>

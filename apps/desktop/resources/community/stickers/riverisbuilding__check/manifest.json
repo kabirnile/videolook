@@ -1,0 +1,27 @@
+{
+  "id": "riverisbuilding/check",
+  "category": "stickers",
+  "pack": "riverisbuilding/stickers",
+  "itemId": "sticker/check",
+  "name": {
+    "en": "Check",
+    "es": "Marca",
+    "ja": "チェック",
+    "ko": "체크",
+    "zh-CN": "对勾"
+  },
+  "about": "A green marker check mark. For done, right answers and pros.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "check",
+    "yes",
+    "handdrawn"
+  ],
+  "durationMs": 3000,
+  "files": [
+    "files/sticker.html",
+    "files/sticker.png",
+    "saved.json"
+  ]
+}

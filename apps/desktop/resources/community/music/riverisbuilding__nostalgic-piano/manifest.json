@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/nostalgic-piano",
+  "category": "music",
+  "pack": "riverisbuilding/music",
+  "itemId": "music/nostalgic-piano",
+  "name": {
+    "en": "Nostalgic Piano",
+    "es": "Piano nostálgico",
+    "ja": "ノスタルジック・ピアノ",
+    "ko": "향수 피아노",
+    "zh-CN": "怀旧钢琴"
+  },
+  "about": "A reflective piano piece for looking back, farewells and quiet endings.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "piano",
+    "nostalgic",
+    "calm"
+  ],
+  "durationMs": 193300,
+  "files": [
+    "community-music-nostalgic-piano.m4a",
+    "waves/community-music-nostalgic-piano.png"
+  ]
+}

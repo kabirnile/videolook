@@ -1,0 +1,31 @@
+{
+  "id": "riverisbuilding/shape-stack",
+  "category": "transitions",
+  "pack": "riverisbuilding/transitions",
+  "itemId": "transition/shape-stack",
+  "name": {
+    "en": "Shape Stack",
+    "es": "Formas apiladas",
+    "ja": "シェイプスタック",
+    "ko": "도형 스택",
+    "zh-CN": "几何叠层"
+  },
+  "about": "Gold, coral and black diamonds spin open from the middle to fill the frame, then diamond holes open in turn onto the next shot. For playful, upbeat promos.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "shapes",
+    "geometric",
+    "diamond",
+    "colorful",
+    "playful",
+    "transition"
+  ],
+  "durationMs": 900,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S22 电视</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S22 电视（原片 927–983 帧）：老电视换台，从头到尾是同一块显像管点阵屏，白点黑底。雪花，3 帧溶进动画片；
+// 雪花，3 帧溶进新闻主播；雪花。
+// 技法：
+//   显像管屏 tv.js：17.6 px 的屏，|x/607|⁴ + |y/484|⁴ ≤ 1；点的面积 = 画面亮度，全黑也留 r 1.75 的小点（tvDots）
+//   雪花     staticInk(n)：8 帧随机图案的循环（47% 亮到 r 9），按原片播的顺序（STATIC）
+//   换台     tvDots(雪花, 节目, a)：3 帧溶解，a 走 CHANNEL（0.14 → 0.48 → 0.85），混的是信号，面积 = 信号^2.2
+//   节目     动画片、新闻主播是拍的素材：每个点一个值，一帧一小块（data/S22-tv.png），strip() 取帧、footageInk() 铺到屏上
+import { stage, frameOf, dots, INK, PAPER } from './lib/core.js';
+import { staticInk, footageInk, tvDots, CHANNEL } from './lib/tv.js';
+import { strip } from './lib/footage.js';
+
+const FIRST = 927, LAST = 983;
+// 原片每帧播的是雪花循环的第几帧
+const STATIC = { 927: 3, 957: 5, 958: 6, 959: 7, 960: 1, 961: 8, 962: 2, 963: 3, 980: 5, 981: 6, 982: 7, 983: 1 };
+// 两次换台：[从哪帧起溶解, 溶进节目的哪一帧]；溶解那 3 帧的雪花是循环的第 4、5、6 帧
+const CHANGE = [[928, 931], [964, 967]];
+
+const s = stage();
+let tape, meta;
+const ready = (async () => {
+  meta = await (await fetch('data/S22-tv.json')).json();
+  tape = await strip('data/S22-tv.png', { count: meta.frames.length, w: meta.w, h: meta.h, cols: meta.cols });
+})();
+const programme = (k) => footageInk(tape.frame(meta.frames.indexOf(k)));
+
+window.film = {
+  duration: (LAST - FIRST + 1) / 24,
+  ready,
+  frame(t) {
+    const k = FIRST + Math.min(frameOf(t), LAST - FIRST);
+    const ctx = s.begin(INK);
+    if (STATIC[k]) return dots(ctx, tvDots(staticInk(STATIC[k])), PAPER);
+    const change = CHANGE.find(([a]) => k >= a && k < a + CHANNEL.length);
+    if (change) {
+      const [a, p] = change, i = k - a;
+      return dots(ctx, tvDots(staticInk(4 + i), programme(p), CHANNEL[i]), PAPER);
+    }
+    dots(ctx, tvDots(programme(k)), PAPER);
+  },
+};
+</script>
+</body>
+</html>

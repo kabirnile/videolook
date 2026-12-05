@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/riser-noise",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/riser-noise",
+  "name": {
+    "en": "Noise Riser",
+    "es": "Subida de ruido",
+    "ja": "ノイズライザー",
+    "ko": "노이즈 라이저",
+    "zh-CN": "噪声上升音"
+  },
+  "about": "A rising noise that builds tension before a reveal or a drop.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "riser",
+    "build-up",
+    "tension"
+  ],
+  "durationMs": 19500,
+  "files": [
+    "community-sound-riser-noise.m4a",
+    "waves/community-sound-riser-noise.png"
+  ]
+}

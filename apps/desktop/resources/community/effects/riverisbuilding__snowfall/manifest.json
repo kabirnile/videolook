@@ -1,0 +1,32 @@
+{
+  "id": "riverisbuilding/snowfall",
+  "category": "effects",
+  "pack": "riverisbuilding/effects",
+  "itemId": "effect/snowfall",
+  "name": {
+    "en": "Snowfall",
+    "es": "Nevada",
+    "ja": "降雪",
+    "ko": "눈 내림",
+    "zh-CN": "飘雪"
+  },
+  "about": "Gentle snow in three depths: fine far flakes, mid flakes and a few large soft ones near the lens, swaying as they fall. For winter, holiday and quiet night scenes.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "snow",
+    "winter",
+    "christmas",
+    "calm",
+    "particles",
+    "loop",
+    "overlay"
+  ],
+  "durationMs": 6000,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

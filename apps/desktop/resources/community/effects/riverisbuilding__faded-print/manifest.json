@@ -1,0 +1,32 @@
+{
+  "id": "riverisbuilding/faded-print",
+  "category": "effects",
+  "pack": "riverisbuilding/effects",
+  "itemId": "effect/faded-print",
+  "name": {
+    "en": "Faded Print",
+    "es": "Copia desvaída",
+    "ja": "色褪せたプリント",
+    "ko": "바랜 인화",
+    "zh-CN": "褪色相片"
+  },
+  "about": "Lifted, warm blacks, soft brown edges and gentle grain, like a print that has faded in the sun. For memories, the 70s and quiet nostalgic scenes.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "faded",
+    "vintage",
+    "warm",
+    "70s",
+    "nostalgic",
+    "loop",
+    "overlay"
+  ],
+  "durationMs": 5000,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

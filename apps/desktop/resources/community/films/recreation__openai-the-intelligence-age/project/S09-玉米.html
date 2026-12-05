@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S09 玉米</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S09 玉米（原片 432–479 帧，2 秒）：玉米。固定屏上从下往上长出一棵玉米，抽叶，旁边又长出两棵；然后屏开始缩小，
+// 玉米变成田垄。
+// 技法：
+//   素材过网 cells('data/S09-corn.png') + halftoneCurve()：玉米和田是渲染出来再过网的画面，按屏的分辨率存，每个点一个明暗
+//   两档网点 twoLevels()：30 px 固定屏（从画面角起）上只有两种点，深 r 14，浅 r 10.9（网点曲线的半径吸到最近的一档）
+//   屏缩小   SHRINK：471 帧起以画面左边为锚，间距 30 → 28.794 → 26.826 → … → 18.144，点不跟着缩，越来越重叠直到实心
+//            （素材布局里每帧存的就是这屏的间距和相位）
+//   软边     stage().soft(0.7)
+import { stage, dots, frameOf, clamp, INK, PAPER } from './lib/core.js';
+import { cells, halftoneCurve, twoLevels } from './lib/footage.js';
+
+const toDot = halftoneCurve();
+const s = stage();
+let corn;
+const ready = cells('data/S09-corn.png').then((c) => { corn = c; });
+
+window.film = {
+  duration: 48 / 24,
+  ready,
+  frame(t) {
+    const k = clamp(frameOf(t), 0, 47), ctx = s.begin(PAPER), f = corn.frame(k), out = [];
+    for (const [x, y, v] of f.dots()) {
+      if (v < 0.002) continue;
+      const r = toDot(v) * f.s;
+      out.push([x, y, f.s === 30 ? twoLevels(r) : r]);
+    }
+    s.soft(0.7);
+    dots(ctx, out, INK);
+    s.soft(0);
+  },
+};
+</script>
+</body>
+</html>

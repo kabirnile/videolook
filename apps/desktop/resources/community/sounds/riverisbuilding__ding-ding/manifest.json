@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/ding-ding",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/ding-ding",
+  "name": {
+    "en": "Ding Ding",
+    "es": "Din don",
+    "ja": "チンチン",
+    "ko": "딩딩",
+    "zh-CN": "叮叮"
+  },
+  "about": "A double ding for an alert or a round starting.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "ding",
+    "alert",
+    "bell"
+  ],
+  "durationMs": 3376,
+  "files": [
+    "community-sound-ding-ding.m4a",
+    "waves/community-sound-ding-ding.png"
+  ]
+}

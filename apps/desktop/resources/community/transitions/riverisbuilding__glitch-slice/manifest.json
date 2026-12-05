@@ -1,0 +1,31 @@
+{
+  "id": "riverisbuilding/glitch-slice",
+  "category": "transitions",
+  "pack": "riverisbuilding/transitions",
+  "itemId": "transition/glitch-slice",
+  "name": {
+    "en": "Glitch Slice",
+    "es": "Corte glitch",
+    "ja": "グリッチスライス",
+    "ko": "글리치 슬라이스",
+    "zh-CN": "故障切片"
+  },
+  "about": "The frame tears into shifted black, cyan and magenta slices, blacks out on the cut and tears back. For tech, gaming and fast music cuts.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "glitch",
+    "digital",
+    "slices",
+    "tech",
+    "gaming",
+    "transition"
+  ],
+  "durationMs": 600,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

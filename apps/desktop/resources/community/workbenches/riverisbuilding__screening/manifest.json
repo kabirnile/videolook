@@ -1,0 +1,86 @@
+{
+  "id": "riverisbuilding/screening",
+  "category": "workbenches",
+  "kind": "workbench",
+  "name": "screening",
+  "owner": "riverisbuilding",
+  "version": "1.0.2",
+  "commit": "53c2079abae9eb2e6170fae85cdadb6e7043f801",
+  "files": [
+    {
+      "path": "i18n/en.json",
+      "size": 1555,
+      "sha256": "ba2fffc78a015b42035d37490ed3ec369bf59a218c9ed8f9f2ea7024eacc6a3a"
+    },
+    {
+      "path": "i18n/es.json",
+      "size": 1662,
+      "sha256": "d55dc79eb0e6c6bcf4f53934ae7470ec9065400f197ad39c76df6f60bd9479aa"
+    },
+    {
+      "path": "i18n/ja.json",
+      "size": 1829,
+      "sha256": "3324b39000673d1239d7ca44829129d4a6349700ad255bef0acfa44ad1ee7ce5"
+    },
+    {
+      "path": "i18n/ko.json",
+      "size": 1791,
+      "sha256": "c7c5ae9f7eec168f10ac6141c512e34d028f1badade188e1489e06d72517f2ae"
+    },
+    {
+      "path": "i18n/zh-CN.json",
+      "size": 1483,
+      "sha256": "697f82bb55d4f0c3ebd9f46d27a66aa5d3499dae3fb24038668c4d6af58aa405"
+    },
+    {
+      "path": "icon.svg",
+      "size": 1268,
+      "sha256": "76a5760bd746ac2494d0e95986b2410297a1fc7b4c5ffe2b82f99247996583aa"
+    },
+    {
+      "path": "package.json",
+      "size": 76,
+      "sha256": "a451ee2dd54cbc9516e294c49bf11ab6baec14fcb11a33e4690328f26fbc394e"
+    },
+    {
+      "path": "plugin.json",
+      "size": 13679,
+      "sha256": "829d6d3bf688c10c979e154b8036b6e9e454fdb702fd1537bc43b274d3e20bca"
+    },
+    {
+      "path": "src/Controls.tsx",
+      "size": 3276,
+      "sha256": "05f7594c49e3c643241ae916cdef2c45cd20d99f8467c32aa828c0082852b503"
+    },
+    {
+      "path": "src/Scrubber.tsx",
+      "size": 21813,
+      "sha256": "603f692f4742f1f0f5d1d2bcbe93cdf16ffc713fd23c3809cbd12ddd5c370bd3"
+    },
+    {
+      "path": "src/ShortcutSheet.tsx",
+      "size": 6296,
+      "sha256": "105e477aac4427bc1d32277cdda6788f049ed855385981fa0650e2007ecaac9c"
+    },
+    {
+      "path": "src/Stage.tsx",
+      "size": 8569,
+      "sha256": "c9d1ada098e24253aff37c382ddfa69a2108d1db4b1d37131acd772cea4ff517"
+    },
+    {
+      "path": "src/index.tsx",
+      "size": 24438,
+      "sha256": "04bb6f8109f64506b9cc01e22ad30a82f269df218953a2b89af9d9eeadadd625"
+    },
+    {
+      "path": "src/screening-model.ts",
+      "size": 6438,
+      "sha256": "5d66523f42c945b7b4b80e905cb5788b6a0a6e033ce75a0994cd91da07c0462e"
+    },
+    {
+      "path": "ui.js",
+      "size": 107482,
+      "sha256": "9e0262f3ea97b3291e2e8286443da74ec3ac548538409deea811797417988332"
+    }
+  ]
+}

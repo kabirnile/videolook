@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/paris-street",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/paris-street",
+  "name": {
+    "en": "Small City Street",
+    "es": "Calle de ciudad",
+    "ja": "街の小道",
+    "ko": "도시 골목",
+    "zh-CN": "城市小街"
+  },
+  "about": "A small Paris street with steps, voices and distant traffic.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "ambience",
+    "city",
+    "street"
+  ],
+  "durationMs": 116900,
+  "files": [
+    "community-sound-paris-street.m4a",
+    "waves/community-sound-paris-street.png"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/barroom-ballet",
+  "category": "music",
+  "pack": "riverisbuilding/music",
+  "itemId": "music/barroom-ballet",
+  "name": {
+    "en": "Barroom Ballet",
+    "es": "Ballet de taberna",
+    "ja": "酒場のバレエ",
+    "ko": "술집 발레",
+    "zh-CN": "酒馆芭蕾"
+  },
+  "about": "A light, comic piece for clumsy, silly or cartoonish scenes.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "comedy",
+    "silly",
+    "light"
+  ],
+  "durationMs": 55100,
+  "files": [
+    "community-music-barroom-ballet.m4a",
+    "waves/community-music-barroom-ballet.png"
+  ]
+}

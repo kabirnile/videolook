@@ -1,0 +1,31 @@
+{
+  "id": "riverisbuilding/spectral-sweep",
+  "category": "transitions",
+  "pack": "riverisbuilding/transitions",
+  "itemId": "transition/spectral-sweep",
+  "name": {
+    "en": "Spectral Sweep",
+    "es": "Barrido espectral",
+    "ja": "スペクトルスイープ",
+    "ko": "스펙트럼 스윕",
+    "zh-CN": "光谱扫光"
+  },
+  "about": "A slanted band of light split into soft rainbow colors sweeps across, flashing white at its core over the cut. For fashion, music and dreamy edits.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "rainbow",
+    "prism",
+    "sweep",
+    "colorful",
+    "dreamy",
+    "transition"
+  ],
+  "durationMs": 900,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

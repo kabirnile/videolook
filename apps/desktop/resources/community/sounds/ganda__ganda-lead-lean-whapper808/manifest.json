@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-lead-lean-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-lead-lean-whapper808",
+  "name": {
+    "en": "Lead ( lean' ) @whapper808",
+    "zh-CN": "Lead ( lean' ) @whapper808",
+    "ja": "Lead ( lean' ) @whapper808",
+    "ko": "Lead ( lean' ) @whapper808",
+    "es": "Lead ( lean' ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 3659,
+  "files": [
+    "community-sound-ganda-lead-lean-whapper808.m4a",
+    "waves/community-sound-ganda-lead-lean-whapper808.png"
+  ]
+}

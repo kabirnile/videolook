@@ -1,0 +1,38 @@
+{
+  "id": "riverisbuilding/event-announcement",
+  "category": "templates",
+  "pack": "riverisbuilding/templates",
+  "itemId": "template/event-announcement",
+  "name": {
+    "en": "Event announcement",
+    "es": "Anuncio de evento",
+    "ja": "イベント告知",
+    "ko": "이벤트 공지",
+    "zh-CN": "活动预告"
+  },
+  "about": "12 s, three slots: a save-the-date title, a flip-down calendar page, a venue card, tile-grid transitions and a notched ticket call to action. For meetups, workshops and events.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "event",
+    "announcement",
+    "promo",
+    "calendar",
+    "meetup",
+    "bold"
+  ],
+  "durationMs": 12000,
+  "files": [
+    "files/cta.html",
+    "files/date-block.html",
+    "files/example-1.jpg",
+    "files/example-2.jpg",
+    "files/example-3.jpg",
+    "files/grid-wipe.html",
+    "files/info.html",
+    "files/save-date.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

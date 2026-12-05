@@ -1,0 +1,288 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html, body { margin: 0; background: #000; overflow: hidden }</style></head>
+<body>
+<script type="module">
+// 0:32 · World 4, neon chorus. "Hey!" turns the paper over: the ink mountain is a wire mountain, the river a wet grid highway,
+// and the spark is the lamp of a bike that builds itself around it. The city sings the chorus back in tubes of light:
+// billboards, rooftops, the HELPY sign, three gantries the rider trips, and "you" on the plate the camera ends on.
+// The first frame sits on World 3's last one: the same ridge, the seal where the boat was.
+import { L, W, H, ramp, ease, lerp, hash, rnd, sheet, type, script, trace, spark, wash, lens } from "./kit.js";
+
+const START = 31.45, HZ = 600, ROW = 135;                        // the horizon, and how far below it the road's centre line runs
+const CY = "#35ecff", MG = "#ff4fd8", YL = "#ffe14f", VI = "#7a5cff", NIGHT = "#12062b", GLASS = "#2a1848";
+const RX = 760, RY = 748, RS = 1.5;                              // where the rider rides, and how big
+const { sin, cos, PI, floor, max, min, exp, hypot, round } = Math;
+const HEY = L[6][0][1], SIGN = L[7][0][1], [T1, T2, T3] = [1, 2, 3].map(i => L[7][i][1]), YOU = L[7][4][1];
+const RIDGE = [[610, 612], [780, 500], [940, 372], [1110, 236], [1200, 318], [1330, 402], [1450, 332], [1560, 420], [1690, 540], [1820, 622]];   // World 3's brush stroke, where it ended up
+
+// ponytail: the floor's texture is mapped for the unzoomed frame; during the last push-in it shears a little, which nobody sees
+const film = lens({ ground: HZ + 6, eye: HZ, zoom: 6 / ROW, rain: 0, joint: 0, wet: .9, floor: [.01, .006, .028],
+  glow: 1.4, bloom: .8, halo: .25, grain: .05, vig: .6, shade: [.92, .95, 1.12], light: [1.05, 1, 1.04] });
+
+/** How far the world has slid past, in pixels at the road: from rest to 600 a second. */
+const camX = T => { const u = T - 31.5; return u < 0 ? 0 : u < .8 ? 375 * u * u : 600 * (u - .4); };
+/** A tube that has just been switched on: it stutters, then holds. */
+const flick = (age, i = 0, len = .16) => age < 0 ? 0 : age > len || hash(floor(age * 50) + i * 9) > .45 ? 1 : .12;
+
+// ---- tubes ----------------------------------------------------------------------------------------------------------
+const poly = (strokes, p = new Path2D()) => { for (const s of strokes) s.forEach(([x, y], i) => i ? p.lineTo(x, y) : p.moveTo(x, y)); return p; };
+const line = (...a) => poly([[[a[0], a[1]], [a[2], a[3]]]]);
+const box = (x, y, w, h, p = new Path2D()) => (p.rect(x, y, w, h), p);
+const pen = (text, size) => { const w = script(text, size); return Object.assign(poly(w.strokes), { width: w.width }); };
+const measure = strokes => ({ strokes, len: strokes.reduce((n, s) => n + s.slice(1).reduce((m, p, i) => m + hypot(p[0] - s[i][0], p[1] - s[i][1]), 0), 0) });
+
+/** A neon tube along a path: the dark glass, and as far as it is lit its colour, its glow and a hot core. */
+function tube(c, p, colour, w, lit = 1) {
+  c.save(); c.lineCap = c.lineJoin = "round";
+  c.strokeStyle = GLASS; c.lineWidth = w; c.stroke(p);
+  if (lit > 0) {
+    c.globalAlpha *= lit;
+    c.shadowColor = colour; c.shadowBlur = w * 4; c.strokeStyle = colour; c.stroke(p);
+    c.shadowBlur = 0; c.strokeStyle = "rgba(255,255,255,.8)"; c.lineWidth = w * .34; c.stroke(p);
+  }
+  c.restore();
+}
+
+// ---- what is built once -----------------------------------------------------------------------------------------------
+let SKY, MOUNT, CITY, TOWERS, ROOF, BOARDS, LETTERS, GATES, HEYP, YOUP, B, S, R;
+const SHELL = measure([[[-92, -40], [-74, -68], [-22, -62], [8, -78], [50, -72], [92, -44], [72, -28], [0, -20], [-62, -28], [-92, -40]]]);
+const UNIT = {                                                    // the sign's letters, as tubes in a unit box
+  H: [[[0, 0], [0, 1]], [[1, 0], [1, 1]], [[0, .5], [1, .5]]], E: [[[1, 0], [0, 0], [0, 1], [1, 1]], [[0, .5], [.8, .5]]], L: [[[0, 0], [0, 1], [1, 1]]],
+  P: [[[0, 1], [0, 0], [.62, 0], [.9, .07], [1, .25], [.9, .43], [.62, .5], [0, .5]]], Y: [[[0, 0], [.5, .5], [1, 0]], [[.5, .5], [.5, 1]]],
+};
+
+function build() {
+  B = sheet(W, HZ); S = sheet(); R = sheet();
+
+  SKY = sheet(W, HZ);
+  let g = SKY.createLinearGradient(0, 0, 0, HZ);
+  g.addColorStop(0, "#090118"); g.addColorStop(.6, "#2b0a55"); g.addColorStop(.9, "#7a1d78"); g.addColorStop(1, "#b8377f");
+  SKY.fillStyle = g; SKY.fillRect(0, 0, W, HZ);
+  for (let i = 0; i < 110; i++) { const r = rnd(i + .5, 1, 2.6); SKY.fillStyle = `rgba(255,255,255,${rnd(i, .2, .9)})`; SKY.fillRect(rnd(i + .1) * W, rnd(i + .2) ** 1.5 * 400, r, r); }
+  const sun = sheet(480, 240);                                     // the half sun on the horizon, cut into bands
+  g = sun.createLinearGradient(0, 0, 0, 240); g.addColorStop(0, "#ffd866"); g.addColorStop(.55, "#ff7a3d"); g.addColorStop(1, "#ff2d95");
+  sun.fillStyle = g; sun.beginPath(); sun.arc(240, 240, 232, PI, 0); sun.fill();
+  sun.globalCompositeOperation = "destination-out";
+  for (let i = 0, y = 92; y < 240; i++, y += 27) sun.fillRect(0, y, 480, 4 + i * 2.4);
+  wash(SKY, 1560, HZ, 560, "rgba(255,60,150,.3)");
+  SKY.drawImage(sun.canvas, 1320, HZ - 240);
+
+  MOUNT = sheet(2400, HZ);                                         // wire mountains; the middle one is the ink world's ridge
+  for (const m of [[[-40, 600], [60, 540], [150, 560], [250, 470], [380, 540], [520, 600]], RIDGE, [[1900, 600], [2030, 480], [2130, 530], [2250, 400], [2400, 470], [2400, 600]]]) {
+    const p = poly([m]);
+    MOUNT.fillStyle = "#12032b"; MOUNT.fill(p);
+    MOUNT.strokeStyle = "rgba(255,79,216,.3)"; MOUNT.lineWidth = 1.5; MOUNT.beginPath();
+    for (let i = 1; i < m.length - 1; i++) {
+      MOUNT.moveTo(...m[i]); MOUNT.lineTo(m[i][0] + (i % 2 ? 90 : -70), HZ);
+      if (m[i + 2]) { MOUNT.moveTo(...m[i]); MOUNT.lineTo(...m[i + 2]); }
+    }
+    MOUNT.stroke();
+    tube(MOUNT, p, MG, 3);
+  }
+
+  let x = 0;                                                       // five front towers carry "now they feel it too" on their roofs
+  ROOF = L[6].slice(5).map(([text, at], j) => { const p = pen(text, 84), t = { x, w: p.width + 36, top: [430, 396, 440, 408, 424][j], front: 1 }; x += t.w + 22; return { p, at, t }; });
+  const x0 = 896 - (x - 22) / 2;
+  for (const r of ROOF) r.t.x += x0;
+  TOWERS = [];
+  for (let i = 0, bx = -20; bx < 2400; i++) {
+    const w = rnd(i, 46, 112), behind = bx + w > x0 - 30 && bx < x0 + x + 10;
+    TOWERS.push({ x: bx, w, top: HZ - (behind ? rnd(i + .3, 50, 120) : hash(i + .8) > .85 ? rnd(i + .3, 170, 235) : rnd(i + .3, 60, 165)) });
+    bx += w + rnd(i + .6, -6, 14);
+  }
+  TOWERS.push(...ROOF.map(r => r.t));
+  CITY = sheet(2400, HZ);
+  TOWERS.forEach((t, i) => {
+    t.i = i; t.rows = floor((HZ - 26 - t.top) / 15);
+    g = CITY.createLinearGradient(0, t.top, 0, HZ); g.addColorStop(0, t.front ? "#241048" : "#190a36"); g.addColorStop(1, "#0b0320");
+    CITY.fillStyle = g; CITY.fillRect(t.x, t.top, t.w, HZ - t.top);
+    for (let r = 0; r < t.rows; r++) for (let k = 0; k < floor((t.w - 14) / 13); k++) {      // the few windows that are always lit
+      const h = hash(i * 31 + r * 7 + k * 1.7);
+      if (h > .86) { CITY.fillStyle = h > .93 ? "rgba(255,110,210,.5)" : "rgba(140,110,255,.5)"; CITY.fillRect(t.x + 8 + k * 13, HZ - 16 - r * 15, 7, 8); }
+    }
+    tube(CITY, line(t.x + 1, t.top, t.x + t.w - 1, t.top), t.front ? MG : CY, 2.5);
+    if (!t.front && hash(i + .9) > .7) { CITY.fillStyle = "#190a36"; CITY.fillRect(t.x + t.w / 2 - 1, t.top - 34, 2, 34); CITY.fillStyle = "#ff5a6e"; CITY.fillRect(t.x + t.w / 2 - 2, t.top - 37, 4, 4); }
+  });
+
+  x = 0;                                                           // four billboards: "Now they see you,"
+  BOARDS = L[6].slice(1, 5).map(([text, at]) => { const p = pen(text, 110), b = { p, at, x, w: p.width + 70 }; x += b.w + 46; return b; });
+  for (const b of BOARDS) b.x += 1072 - (x - 46) / 2;
+  LETTERS = [..."HELPY"].map((ch, i) => poly(UNIT[ch].map(s => s.map(([u, v]) => [i * 200 + u * 150, 60 + v * 210]))));
+  GATES = [[T1, 104], [T2, 104], [T3, 122]].map(([at, size], i) => ({ at, size, p: pen(L[7][i + 1][0], size) }));
+  HEYP = pen(L[6][0][0], 420); YOUP = pen(L[7][4][0], 54);
+}
+
+// ---- everything above the horizon: one sheet, which the floor then mirrors ------------------------------------------------
+function backdrop(T, cam) {
+  const c = B, city = -.067 * cam, grow = ease(ramp(T, 31.6, 32.3));
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.drawImage(SKY.canvas, 0, 0);
+  c.drawImage(MOUNT.canvas, -.06 * cam, 0);
+
+  const age = T - SIGN;                                            // the rooftop sign, in the brand's blue to violet
+  if (age >= 0) {
+    const dim = lerp(1, .18, ramp(T, 36.5, 36.85));
+    c.save(); c.translate(650 + city, 0);
+    wash(c, 475, 165, 900, `rgba(90,60,255,${.2 * dim})`, .5);
+    c.strokeStyle = `rgba(74,52,136,${.3 + .45 * dim})`; c.lineWidth = 3; c.beginPath();
+    for (const y of [44, 286]) { c.moveTo(-30, y); c.lineTo(980, y); }
+    for (let k = 0; k < 6; k++) { const lx = -25 + k * 200; c.moveTo(lx, 44); c.lineTo(lx, HZ); if (k) { c.moveTo(lx, 286); c.lineTo(lx - 200, 440); c.lineTo(lx, HZ); } }
+    c.stroke();
+    LETTERS.forEach((p, i) => tube(c, p, `rgb(${round(lerp(10, 138, i / 4))},${round(lerp(123, 0, i / 4))},255)`, 14, dim * flick(age - i * .03, i, .3)));
+    c.restore();
+  }
+
+  const drop = 520 * (1 - ease(ramp(T, 31.95, 32.4)) + ease(ramp(T, 35, 35.24)));   // the billboards rise behind the city, and sink again for the sign
+  if (drop < 500) BOARDS.forEach((b, i) => {
+    const lit = flick(T - b.at, i) * (1 - ramp(T, 35, 35.1));
+    c.save(); c.translate(b.x - .133 * cam, 110 + drop);
+    c.fillStyle = "#1d0e3a"; c.fillRect(b.w * .25 - 3, 170, 6, 600); c.fillRect(b.w * .75 - 3, 170, 6, 600);
+    c.fillStyle = "rgba(10,4,28,.92)"; c.fillRect(0, 0, b.w, 170);
+    tube(c, box(0, 0, b.w, 170), CY, 4, .3 + .7 * lit);
+    c.translate(35, 112); tube(c, b.p, MG, 6, lit);
+    c.restore();
+  });
+
+  if (grow) {                                                      // the city grows out of the horizon
+    c.save(); c.translate(0, HZ); c.scale(1, grow); c.translate(city, -HZ);
+    c.drawImage(CITY.canvas, 0, 0);
+    const feel = ramp(T, 33.5, 33.6) - ramp(T, 35, 35.15);         // "feel it": the windows are an equalizer, on the beat
+    const burst = max(...[T1, T2, T3].map((at, i) => T < at ? 0 : (i > 1 ? 1 : .5) * exp(-3 * (T - at))));
+    if (feel + burst > .02) {
+      const rows = [new Path2D(), new Path2D(), new Path2D()];
+      for (const t of TOWERS) {
+        const b = 2 * T + t.i % 2 * .5, beat = (.45 + .55 * hash(t.i * 13 + floor(b))) * (.35 + .65 * (1 - b % 1) ** 1.5);
+        const n = round(max(feel * beat, burst * rnd(t.i, .6, 1)) * t.rows);
+        for (let r = 0; r < n; r++) { const p = rows[r === n - 1 ? 2 : r < t.rows / 2 ? 0 : 1], y = HZ - 12 - r * 15; p.moveTo(t.x + 8, y); p.lineTo(t.x + t.w - 6, y); }
+      }
+      c.setLineDash([7, 6]); c.lineWidth = 8;
+      [CY, MG, "#fff3b0"].forEach((col, k) => { c.strokeStyle = col; c.stroke(rows[k]); });
+      c.setLineDash([]);
+    }
+    ROOF.forEach((r, j) => {
+      c.fillStyle = GLASS; c.fillRect(r.t.x + 24, r.t.top - 34, 3, 34); c.fillRect(r.t.x + r.t.w - 27, r.t.top - 34, 3, 34);
+      c.save(); c.translate(r.t.x + 18, r.t.top - 36); tube(c, r.p, YL, 5, flick(T - r.at, j) * (1 - ramp(T, 35, 35.12))); c.restore();
+    });
+    c.restore();
+  }
+  wash(c, 960, HZ, 900, "rgba(255,60,170,.12)", .35);
+
+  if (T >= HEY && (T < 32.05 || hash(floor(T * 40)) > ramp(T, 32.05, 32.3))) {   // "Hey!", across the sky; it stutters out
+    c.save(); c.translate(960 - HEYP.width / 2, 430); tube(c, HEYP, MG, 16); c.restore();
+  }
+}
+
+// ---- the floor's lines: the grid sweeps out from the vanishing point, the road runs across it --------------------------------
+function ground(c, T, cam) {
+  let g = c.createLinearGradient(0, HZ - 14, 0, HZ + 16);
+  g.addColorStop(0, "rgba(255,155,230,0)"); g.addColorStop(.42, "#ffb4ec"); g.addColorStop(.72, "#ff7ad6"); g.addColorStop(1, "rgba(255,122,214,0)");
+  c.fillStyle = g; c.fillRect(0, HZ - 14, W, 30);
+  const end = HZ + 480 * ease(ramp(T, HEY, 32.1));
+  if (end < HZ + 14) return;
+  const p = new Path2D(), off = cam % 160;
+  for (let n = -44; n <= 44; n++) { const d = n * 160 - off; p.moveTo(960 + d * 12 / ROW, HZ + 12); p.lineTo(960 + d * (end - HZ) / ROW, end); }
+  for (let j = 2; j < 10; j++) { const y = HZ + 540 / j; if (y < end) { p.moveTo(0, y); p.lineTo(W, y); } }
+  g = c.createLinearGradient(0, HZ, 0, H);
+  g.addColorStop(0, "rgba(53,236,255,0)"); g.addColorStop(.06, "rgba(53,236,255,.14)"); g.addColorStop(.2, "rgba(53,236,255,.7)"); g.addColorStop(1, CY);   // far away it thins into haze
+  c.save(); c.shadowColor = CY; c.shadowBlur = 10; c.strokeStyle = g; c.lineWidth = 2.5; c.stroke(p); c.restore();
+  if (end < 700) return;
+  c.save(); c.clearRect(0, 690, W, 90); c.globalAlpha = ramp(end, 700, 900);
+  c.fillStyle = "rgba(9,3,24,.62)"; c.fillRect(0, 690, W, 90);
+  tube(c, line(0, 690, W, 690), MG, 3); tube(c, line(0, 780, W, 780), MG, 5);
+  c.setLineDash([120, 120]); c.lineDashOffset = cam; c.shadowColor = YL; c.shadowBlur = 12; c.strokeStyle = "#ffe9a8"; c.lineWidth = 5; c.stroke(line(0, ROW + HZ, W, ROW + HZ));
+  c.restore();
+}
+
+/** A gantry across the road, seen from the side: far post, beam and its word (near = 0), then the near post (near = 1). */
+function gate(c, g, i, T, cam, near) {
+  const d = RX - 960 + camX(g.at) - cam, F = 90 / ROW, N = 182 / ROW, fx = 960 + d * F, nx = 960 + d * N;   // the rider is under it when its word is sung
+  if (min(fx, nx) > W + 400 || max(fx, nx) < -400) return;
+  const ft = 690 - 250 * F, nt = 782 - 250 * N;
+  if (near) return tube(c, line(nx, 782, nx, nt), VI, 9);
+  tube(c, line(fx, 690, fx, ft), VI, 5); tube(c, line(fx, ft, nx, nt), VI, 7);
+  const bw = g.p.width + 70, bh = g.size * 1.45, bx = (fx + nx) / 2 - bw / 2, by = (ft + nt) / 2 - 8, age = T - g.at;
+  if (age >= 0) wash(c, bx + bw / 2, by - bh / 2, (i > 1 ? 620 : 380) * (.4 + exp(-3 * age)), "rgba(255,225,79,.22)");   // the spark trips it
+  c.fillStyle = "rgba(10,4,28,.94)"; c.fillRect(bx, by - bh, bw, bh);
+  tube(c, box(bx, by - bh, bw, bh), VI, 5);
+  c.save(); c.translate(bx + 35, by - bh * .34); tube(c, g.p, YL, i > 1 ? 7 : 6, flick(age, i)); c.restore();
+}
+
+/** Where the bike is: it forms where the paper boat was and drops back onto the road. */
+const ride = T => { const f = ease(ramp(T, 31.5, 32.5)); return [lerp(1182, RX, f), lerp(630, RY, f) + 1.5 * ramp(T, 32.1, 32.5) * sin(T * 20), lerp(.83, RS, f)]; };
+
+function rider(c, T, cam) {
+  const [x, y, s] = ride(T), k = ramp(T, 31.55, 32.35), fig = ramp(T, 32.1, 32.5), turn = cam / 26;
+  c.save(); c.lineCap = c.lineJoin = "round";
+  if (k > 0) {                                                     // the light it leaves on the road
+    const tx = x - 92 * s, ty = y - 30 * s, g = c.createLinearGradient(tx - 640 * k, 0, tx, 0);
+    g.addColorStop(0, "rgba(255,79,216,0)"); g.addColorStop(1, "rgba(255,79,216,.85)");
+    c.globalCompositeOperation = "lighter"; c.lineCap = "butt"; c.strokeStyle = g;
+    for (const w of [7, 2]) { c.lineWidth = w * s / RS; c.beginPath(); c.moveTo(tx - 640 * k, ty); c.lineTo(tx, ty); c.stroke(); }
+    c.globalCompositeOperation = "source-over"; c.lineCap = "round";
+  }
+  c.translate(x, y); c.scale(s, s);
+  for (const wx of [-62, 62]) {                                    // the wheels draw themselves round
+    const ring = new Path2D(); ring.arc(wx, -26, 23, turn, turn + 2 * PI * k);
+    c.globalAlpha = k; c.fillStyle = "#07020f"; c.beginPath(); c.arc(wx, -26, 23, 0, 7); c.fill();
+    c.strokeStyle = "rgba(53,236,255,.5)"; c.lineWidth = 1.5; c.beginPath();
+    for (let a = 0; a < 3; a++) { c.moveTo(wx, -26); c.lineTo(wx + 23 * cos(turn + a * 2.094), -26 + 23 * sin(turn + a * 2.094)); }
+    c.stroke(); c.globalAlpha = 1;
+    if (k > 0) tube(c, ring, CY, 4);
+  }
+  c.globalAlpha = k; c.fillStyle = NIGHT; c.fill(poly(SHELL.strokes)); c.globalAlpha = 1;
+  c.shadowColor = MG; c.shadowBlur = 14; c.strokeStyle = MG; c.lineWidth = 3.5; trace(c, SHELL, k);
+  c.shadowBlur = 0; c.strokeStyle = "rgba(255,255,255,.75)"; c.lineWidth = 1.2; trace(c, SHELL, k);
+  if (fig > 0) {
+    c.globalAlpha = fig;
+    const body = poly([[[-6, -30], [10, -50], [-24, -66], [20, -100], [38, -82], [54, -76]]]);   // foot, knee, hip, shoulder, elbow, hand
+    c.strokeStyle = VI; c.lineWidth = 15; c.stroke(body); c.strokeStyle = NIGHT; c.lineWidth = 11.5; c.stroke(body);
+    c.fillStyle = VI; c.beginPath(); c.arc(34, -112, 15.5, 0, 7); c.fill(); c.fillStyle = NIGHT; c.beginPath(); c.arc(34, -112, 13.5, 0, 7); c.fill();
+    const visor = new Path2D(); visor.arc(34, -112, 13.5, -.7, .45); tube(c, visor, CY, 3.5);
+    c.strokeStyle = GLASS; c.lineWidth = 4; c.beginPath(); c.moveTo(-78, -64); c.lineTo(-100, -106); c.stroke();   // the plate on its mast: "you"
+    const lit = flick(T - YOU, 3);
+    c.fillStyle = "rgba(10,4,28,.95)"; c.fillRect(-167, -166, 110, 60);
+    tube(c, box(-167, -166, 110, 60), YL, 3, .25 + .75 * lit);
+    c.save(); c.translate(-112 - YOUP.width / 2, -130); tube(c, YOUP, YL, 3.6, lit); c.restore();
+    c.globalAlpha = 1;
+  }
+  spark(c, 94, -50, 5.5, T);                                       // the lamp
+  c.restore();
+}
+
+function draw(T) {
+  const cam = camX(T), z = 1 + .9 * ease(ramp(T, 39.55, 39.95)), zx = 300 * (1 - z), zy = HZ * (1 - z);   // the last push-in, onto the plate
+  const paper = 1 - ramp(T, 31.47, 31.72);
+  backdrop(T, cam);
+
+  S.canvas.width = W;
+  S.setTransform(z, 0, 0, z, zx, zy);
+  S.drawImage(B.canvas, 0, 0);
+  ground(S, T, cam);
+  GATES.forEach((g, i) => gate(S, g, i, T, cam, 0));
+  rider(S, T, cam);
+  GATES.forEach((g, i) => gate(S, g, i, T, cam, 1));
+  S.setTransform(1, 0, 0, 1, 0, 0);
+  if (paper > 0) {                                                 // the ink world's paper, turning over
+    S.globalAlpha = paper; S.fillStyle = "#e9e4d6"; S.fillRect(0, 0, W, H);
+    S.strokeStyle = "rgb(18,18,26)"; S.lineCap = S.lineJoin = "round"; S.lineWidth = 24; S.stroke(poly([RIDGE]));
+    if (T >= HEY) { S.lineWidth = 16; S.translate(960 - HEYP.width / 2, 430); S.stroke(HEYP); S.setTransform(1, 0, 0, 1, 0, 0); }
+    S.fillStyle = "#cf2a1c"; S.fillRect(1249, 577, 22, 22);       // the seal
+    S.globalAlpha = 1;
+  }
+
+  const flip = y => R.setTransform(z, 0, 0, -z, zx, zy + 2 * y * z);   // what the wet floor sees, turned over where it stands
+  R.setTransform(1, 0, 0, 1, 0, 0); R.fillStyle = "#000"; R.fillRect(0, 0, W, H);
+  flip(HZ); R.drawImage(B.canvas, 0, 0);
+  flip(736); GATES.forEach((g, i) => { gate(R, g, i, T, cam, 0); gate(R, g, i, T, cam, 1); });
+  flip(ride(T)[1]); rider(R, T, cam);
+  film(T, S, R, { ground: HZ + 6 * z, zoom: 6 * z / ROW, cam, glow: 1.4 * (1 - paper), expo: lerp(1, 1.24, paper) });
+}
+
+window.film = {
+  duration: 9.15,
+  ready: type().then(() => { build(); draw(START); }),
+  frame: t => draw(START + t),
+};
+</script>
+</body></html>

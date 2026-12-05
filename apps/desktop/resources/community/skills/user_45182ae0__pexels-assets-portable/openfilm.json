@@ -1,0 +1,44 @@
+{
+  "version": "1.2.0",
+  "title": {
+    "en": "Pexels Asset Finder — Portable",
+    "zh-CN": "Pexels 素材助手（可移植版）"
+  },
+  "summary": {
+    "zh-CN": "把文案、主题和分镜转成找素材的需求，帮你检索 Pexels 图片与视频、筛选画面并交付预览及下载文件。支持切换“网站优先”或“本地优先”。",
+    "en": "Find Pexels photos and videos for your script or storyboard. Review previews and download suitable media, with website-first or local-first search."
+  },
+  "details": {
+    "zh-CN": "给出作品文案、主题或镜头需求，即可寻找配图、空镜、人物动作、风景及萌宠等图片与视频素材。\n\n它能做什么：\n• 把抽象创意拆成具体主体、动作和场景检索词。\n• 按图片或视频、画幅、分辨率、时长等要求整理候选，结合预览判断是否适合作品。\n• 交付带画面说明、规格、作者与来源的素材清单，按需下载制作文件。\n• 将已下载素材自动归档，下次可检索复用；小库完整展示摘要，减少漏选。\n\n检索顺序由你决定：选择“网站优先”，先到 Pexels 找素材；选择“本地优先”，先复用已有素材，不足再补搜。可按本次需求切换，也可保存项目默认选择。\n\n联网前会先展示本批检索词，得到确认后再发送；清单只展示本地预览。使用前需配置自己的 Pexels API Key，运行环境需要 Python。",
+    "en": "Find illustrations, b-roll, people, actions, landscapes or pet media from a brief, script or storyboard.\n\nCapabilities:\n• Turn ideas into concrete subject, action and scene queries.\n• Organize photo/video candidates by framing, resolution and duration, then review previews for the work.\n• Deliver media lists with descriptions, technical details, creators and source links; download selected production files.\n• Archive downloads for later reuse and show complete summaries for small libraries.\n\nChoose website-first to begin with Pexels, or local-first to reuse existing media before supplementing online. Switch per request or save a project preference.\n\nOnline batches require your confirmation of the actual query terms. Galleries embed local previews only. Your own Pexels API key and a Python runtime are required for online use."
+  },
+  "permissions": {
+    "network": {
+      "domains": [
+        "api.pexels.com",
+        "images.pexels.com",
+        "videos.pexels.com",
+        "www.pexels.com"
+      ],
+      "why": {
+        "en": "API queries require confirmation; redirects are blocked. CDN media checks each HTTPS hop without auth. www.pexels.com is a user-clicked credit link only; Python never requests it.",
+        "zh-CN": "API须本批确认且禁止重定向；CDN逐跳校验HTTPS与域名，不带凭据。www.pexels.com仅用于生成页面中用户点击的署名链接，Python脚本不请求此域名。"
+      }
+    },
+    "files": {
+      "patterns": [
+        "work/**",
+        "outputs/**",
+        "assets/pexels/**",
+        "${PEXELS_ASSET_LIBRARY}/**",
+        "${LOCALAPPDATA}/PexelsAssets/api-key.dpapi",
+        "${USERPROFILE}/.config/PexelsAssets/api-key.dpapi",
+        ".pexels-assets.json"
+      ],
+      "why": {
+        "en": "Read plans/approvals and project search-order settings; write caches, library media and exports. Key: PEXELS_API_KEY or user-set DPAPI only. Only user-run set-key writes DPAPI.",
+        "zh-CN": "读写项目检索顺序偏好，读取计划和批次确认，写缓存、素材库和交付副本。凭据仅为PEXELS_API_KEY或用户设置的DPAPI；只有用户主动set-key才写密文。"
+      }
+    }
+  }
+}

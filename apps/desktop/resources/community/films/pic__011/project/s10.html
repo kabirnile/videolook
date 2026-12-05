@@ -1,0 +1,283 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<link rel="stylesheet" href="lib/base.css">
+<style></style>
+</head>
+<body>
+<div class="stage">
+  <canvas class="bg" id="c" width="1920" height="1080"></canvas>
+  <div class="hdr on-dark" id="hdr" style="opacity:0">
+    <div class="kicker">实验 02 · 一条队</div>
+  </div>
+  <div class="hdr-rule on-dark" id="hrule" style="opacity:0"></div>
+  <div id="fade" style="position:absolute; inset:0; background:#050B14; opacity:0"></div>
+</div>
+<script type="module">
+import { fontsReady, S, io, lerp, easeOut, clamp01, rise, yIn } from "./lib/util.js";
+
+const ctx = document.getElementById("c").getContext("2d");
+const W = 1920, H = 1080;
+
+const WIN = [{ x: 620, y: 268 }, { x: 960, y: 254 }, { x: 1300, y: 268 }];
+const WW = 250, WH = 96;
+
+// the serpentine, from the head backwards
+const PATH = [
+  [960, 440], [960, 500], [520, 500], [520, 580], [1400, 580],
+  [1400, 660], [520, 660], [520, 740], [1400, 740], [1400, 820], [520, 820],
+];
+const SEG = [];
+let PLEN = 0;
+for (let i = 0; i < PATH.length - 1; i++) {
+  const a = PATH[i], b = PATH[i + 1];
+  const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  SEG.push({ a, b, d, s: PLEN });
+  PLEN += d;
+}
+function pathAt(s) {
+  s = Math.max(0, Math.min(PLEN, s));
+  for (const g of SEG) {
+    if (s <= g.s + g.d) {
+      const u = (s - g.s) / g.d;
+      return { x: lerp(g.a[0], g.b[0], u), y: lerp(g.a[1], g.b[1], u), a: Math.atan2(g.b[1] - g.a[1], g.b[0] - g.a[0]) };
+    }
+  }
+  const p = PATH[PATH.length - 1];
+  return { x: p[0], y: p[1], a: 0 };
+}
+
+// three lanes of people, plan view
+const LANE = [{ x: 620 }, { x: 960 }, { x: 1300 }];
+const SP = (PLEN - 8) / 29;
+const PEOPLE = [];
+for (let l = 0; l < 3; l++) {
+  for (let k = 0; k < 10; k++) {
+    const slot = l * 10 + k;
+    const tgt = pathAt(4 + slot * SP);
+    PEOPLE.push({
+      l, k,
+      x0: LANE[l].x + Math.sin(k * 1.7 + l) * 9,
+      y0: 380 + k * 58,
+      tx: tgt.x, ty: tgt.y,
+      slot,
+      seed: 1.3 + l * 1.7 + k * 0.53,
+      bow: (slot % 2 ? 1 : -1) * (40 + (slot % 5) * 12),
+    });
+  }
+}
+
+function drawPerson(x, y, s, alpha, col = "#050A12", rim = 1) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  // warm pool of light caught on the floor
+  const pg = ctx.createRadialGradient(x, y, 0, x, y, 52 * s);
+  pg.addColorStop(0, "rgba(250,206,150,0.10)");
+  pg.addColorStop(1, "rgba(250,206,150,0)");
+  ctx.fillStyle = pg;
+  ctx.beginPath(); ctx.arc(x, y, 52 * s, 0, 7); ctx.fill();
+  // shadow
+  ctx.fillStyle = "rgba(0,0,0,0.4)";
+  ctx.beginPath(); ctx.ellipse(x + 5, y + 9, 27 * s, 15 * s, 0, 0, 7); ctx.fill();
+  // body
+  const g = ctx.createLinearGradient(x - 24 * s, y, x + 24 * s, y);
+  g.addColorStop(0, "rgba(38,49,64,1)");
+  g.addColorStop(1, "rgba(10,16,24,1)");
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.ellipse(x, y, 27 * s, 16 * s, 0, 0, 7); ctx.fill();
+  // shoulders rim
+  ctx.strokeStyle = `rgba(255,216,164,${0.38 * rim})`;
+  ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.ellipse(x, y, 27 * s, 16 * s, 0, -0.75, 0.85); ctx.stroke();
+  // head
+  ctx.fillStyle = "rgba(6,10,16,1)";
+  ctx.beginPath(); ctx.arc(x, y - 6 * s, 11 * s, 0, 7); ctx.fill();
+  ctx.strokeStyle = `rgba(255,220,170,${0.42 * rim})`;
+  ctx.lineWidth = 1.3;
+  ctx.beginPath(); ctx.arc(x, y - 6 * s, 11 * s, -0.5, 1.1); ctx.stroke();
+  ctx.restore();
+}
+
+function frame(t) {
+  // camera: a slow push then pull-back
+  const camS = 1.105 + 0.03 * io(S(t, 0, 3.2)) - 0.04 * io(S(t, 3.2, 9.8));
+  const camY = -6 * io(S(t, 2.0, 8.0));
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  ctx.translate(W / 2, H / 2);
+  ctx.scale(camS, camS);
+  ctx.translate(-W / 2, -H / 2 + camY + 44);
+
+  // floor
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#0D1E30");
+  bg.addColorStop(0.45, "#0A1826");
+  bg.addColorStop(1, "#050D17");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // faint floor tiles
+  ctx.strokeStyle = "rgba(120,155,195,0.05)";
+  ctx.lineWidth = 1;
+  for (let y = 240; y < H; y += 110) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  for (let x = 0; x < W; x += 110) {
+    ctx.beginPath(); ctx.moveTo(x, 240); ctx.lineTo(x, H); ctx.stroke();
+  }
+
+  // window glow on the floor
+  WIN.forEach(w => {
+    const g = ctx.createRadialGradient(w.x, w.y + 190, 10, w.x, w.y + 190, 330);
+    g.addColorStop(0, "rgba(247,203,142,0.16)");
+    g.addColorStop(0.55, "rgba(240,180,110,0.05)");
+    g.addColorStop(1, "rgba(240,180,110,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(w.x - 340, w.y - 140, 680, 640);
+  });
+
+  // windows
+  WIN.forEach((w, i) => {
+    const serve = 0.6 + 0.4 * Math.sin(t * 1.1 + i * 2.0);
+    ctx.save();
+    ctx.shadowColor = "rgba(247,196,132,0.35)";
+    ctx.shadowBlur = 46;
+    const g = ctx.createLinearGradient(0, w.y - WH / 2, 0, w.y + WH / 2);
+    g.addColorStop(0, "rgba(255,242,216,0.98)");
+    g.addColorStop(0.55, "rgba(243,199,143,0.95)");
+    g.addColorStop(1, "rgba(170,110,56,0.95)");
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.roundRect(w.x - WW / 2, w.y - WH / 2, WW, WH, 4); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = "rgba(8,10,12,0.85)";
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(w.x - WW / 2, w.y - WH / 2, WW, WH, 4); ctx.stroke();
+    // counter line
+    ctx.strokeStyle = "rgba(60,40,22,0.55)";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(w.x - WW / 2 + 8, w.y + WH / 2 - 16); ctx.lineTo(w.x + WW / 2 - 8, w.y + WH / 2 - 16); ctx.stroke();
+    // number
+    ctx.fillStyle = "rgba(58,40,24,0.62)";
+    ctx.font = "500 20px Geist";
+    ctx.fillText("0" + (i + 1), w.x - WW / 2 + 16, w.y - WH / 2 + 28);
+  });
+
+  // the three lanes, fading as the queue merges
+  const laneFade = 1 - io(S(t, 2.5, 4.2));
+  if (laneFade > 0.01) {
+    ctx.globalAlpha = laneFade;
+    LANE.forEach(l => {
+      ctx.strokeStyle = "rgba(150,180,210,0.10)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(l.x, 390); ctx.lineTo(l.x, 920); ctx.stroke();
+
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  // the serpentine draws itself
+  const drawP = io(S(t, 2.7, 5.4));
+  if (drawP > 0.001) {
+    ctx.beginPath();
+    ctx.moveTo(PATH[0][0], PATH[0][1]);
+    let remain = PLEN * drawP;
+    for (let i = 0; i < SEG.length && remain > 0; i++) {
+      const g = SEG[i];
+      const d = Math.min(g.d, remain);
+      const u = d / g.d;
+      ctx.lineTo(lerp(g.a[0], g.b[0], u), lerp(g.a[1], g.b[1], u));
+      remain -= g.d;
+    }
+    ctx.strokeStyle = "rgba(238,196,142,0.40)";
+    ctx.lineWidth = 9;
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(255,224,178,0.85)";
+    ctx.lineWidth = 2.6;
+    ctx.stroke();
+  }
+
+  // people: lanes -> serpentine, then the whole line steps forward
+  const shift = 2 * io(S(t, 6.55, 7.30)) + 2 * io(S(t, 8.05, 8.80));
+  for (const p of PEOPLE) {
+    const d0 = 2.55 + p.slot * 0.052;
+    const u = io(S(t, d0, d0 + 1.55));
+    const sway = Math.sin(t * 0.9 + p.seed * 5) * 3;
+    let x, y, fade = 1;
+    if (u <= 0) {
+      x = p.x0 + sway * 0.4;
+      y = p.y0 + Math.sin(t * 0.6 + p.seed * 3) * 2;
+    } else if (u >= 1) {
+      const eff = p.slot - shift;
+      const q = pathAt(4 + Math.max(0, eff) * SP);
+      x = q.x + Math.sin(t * 0.85 + p.seed * 6) * 2.6;
+      y = q.y + Math.sin(t * 0.5 + p.seed * 4) * 2.0;
+      fade = clamp01(1 + eff);
+    } else {
+      // a gentle arc between the two
+      const mx = (p.x0 + p.tx) / 2 + p.bow;
+      const my = (p.y0 + p.ty) / 2 - Math.abs(p.bow) * 0.35;
+      const v = 1 - u;
+      x = v * v * p.x0 + 2 * v * u * mx + u * u * p.tx;
+      y = v * v * p.y0 + 2 * v * u * my + u * u * p.ty;
+    }
+    drawPerson(x, y, 1, fade, "#050A12", (u > 0.1 ? 1.2 : 0.9) * fade);
+  }
+
+  // the head can reach any window
+  const head = pathAt(0);
+  const brA = easeOut(S(t, 5.6, 6.6));
+  if (brA > 0.01) {
+    WIN.forEach((w, i) => {
+      ctx.strokeStyle = `rgba(238,196,142,${0.16 * brA})`;
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 6]);
+      ctx.beginPath();
+      ctx.moveTo(head.x, head.y);
+      ctx.lineTo(w.x, w.y + WH / 2 + 4);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    });
+  }
+  for (let i = 0; i < 3; i++) {
+    const pulse = (t * 0.52 + i * 0.33) % 1;
+    if (t > 6.2 && pulse < 0.42) {
+      const u = pulse / 0.42;
+      const tx = WIN[i].x, ty = WIN[i].y + WH / 2 + 6;
+      const x = lerp(head.x, tx, u), y = lerp(head.y, ty, u);
+      ctx.save();
+      ctx.globalAlpha = 0.9 * (1 - u * 0.6);
+      ctx.fillStyle = "rgba(255,228,186,0.95)";
+      ctx.beginPath(); ctx.arc(x, y, 6.5, 0, 7); ctx.fill();
+      ctx.restore();
+      // trail
+      ctx.strokeStyle = `rgba(255,220,170,${0.25 * (1 - u)})`;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(head.x, head.y); ctx.lineTo(x, y); ctx.stroke();
+    }
+  }
+
+  // vignette
+  const vg = ctx.createRadialGradient(W / 2, H * 0.45, H * 0.3, W / 2, H * 0.5, H * 0.95);
+  vg.addColorStop(0, "rgba(0,0,0,0)");
+  vg.addColorStop(1, "rgba(3,7,12,0.72)");
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+  const hu = rise(t, 0.34, 0);
+  const hdr = document.getElementById("hdr");
+  hdr.style.opacity = hu;
+  hdr.style.transform = yIn(hu, 10);
+  document.getElementById("hrule").style.opacity = easeOut(S(t, 0.34, 0.94)) * 0.8;
+
+  // the last eight tenths of a second: hold the formation, then leave
+  document.getElementById("fade").style.opacity = io(S(t, 9.08, 9.80));
+}
+
+window.film = { frame, duration: 9.8, ready: fontsReady() };
+</script>
+</body>
+</html>

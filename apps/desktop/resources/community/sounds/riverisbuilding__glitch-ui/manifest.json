@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/glitch-ui",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/glitch-ui",
+  "name": {
+    "en": "Tiny Glitch",
+    "es": "Glitch mínimo",
+    "ja": "小さなグリッチ",
+    "ko": "작은 글리치",
+    "zh-CN": "小故障"
+  },
+  "about": "A tiny electronic glitch for a screen, a tech title or an error.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "glitch",
+    "digital",
+    "ui"
+  ],
+  "durationMs": 36,
+  "files": [
+    "community-sound-glitch-ui.m4a",
+    "waves/community-sound-glitch-ui.png"
+  ]
+}

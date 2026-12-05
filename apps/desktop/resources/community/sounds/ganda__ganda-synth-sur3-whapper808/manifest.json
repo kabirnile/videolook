@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-synth-sur3-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-synth-sur3-whapper808",
+  "name": {
+    "en": "Synth ( sur3 ) @whapper808",
+    "zh-CN": "Synth ( sur3 ) @whapper808",
+    "ja": "Synth ( sur3 ) @whapper808",
+    "ko": "Synth ( sur3 ) @whapper808",
+    "es": "Synth ( sur3 ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 13714,
+  "files": [
+    "community-sound-ganda-synth-sur3-whapper808.m4a",
+    "waves/community-sound-ganda-synth-sur3-whapper808.png"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-key-vintage2-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-key-vintage2-whapper808",
+  "name": {
+    "en": "Key ( vintage2 ) @whapper808",
+    "zh-CN": "Key ( vintage2 ) @whapper808",
+    "ja": "Key ( vintage2 ) @whapper808",
+    "ko": "Key ( vintage2 ) @whapper808",
+    "es": "Key ( vintage2 ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 3243,
+  "files": [
+    "community-sound-ganda-key-vintage2-whapper808.m4a",
+    "waves/community-sound-ganda-key-vintage2-whapper808.png"
+  ]
+}

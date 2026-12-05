@@ -1,0 +1,33 @@
+{
+  "id": "riverisbuilding/vhs-tape",
+  "category": "effects",
+  "pack": "riverisbuilding/effects",
+  "itemId": "effect/vhs-tape",
+  "name": {
+    "en": "VHS Tape",
+    "es": "Cinta VHS",
+    "ja": "VHSテープ",
+    "ko": "VHS 테이프",
+    "zh-CN": "录像带"
+  },
+  "about": "Scan lines, a rolling tracking band, noise at the bottom edge, color fringes and stray glitch lines, like a played-back VHS tape. For 80s, 90s and found-footage looks.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "vhs",
+    "retro",
+    "80s",
+    "90s",
+    "tape",
+    "glitch",
+    "loop",
+    "overlay"
+  ],
+  "durationMs": 4000,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S11 月落</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S11 月落（原片 526–551 帧，1.1 秒）：月落。翻成黑底，S10 的太阳成了白月亮：慢慢下沉、纵向拉长蓄力，然后加速掉下去，
+// 落点炸成一排点，海面的光从一张越收越紧的粗屏里铺开。
+// 技法：
+//   月落     moonfall(f, MOONFALL)：先慢慢下沉 4 帧（5.6 → 8 px/帧），纵向拉长到 1.12 蓄力，
+//            然后每帧 54、81、121、176、193 px 地掉，边掉边缩（半径 82 → 25），落地前恢复正圆
+//   素材过网 cells('data/S11-sea.png') + halftoneCurve()：海是渲染出来再过网的画面，按屏的分辨率存，每个点一个明暗
+//   屏收紧   SEA：以画面左边为锚，间距 60 → 56.75 → 53.83 → … → 39.958，6 帧快收、再 7 帧慢收（素材布局里每帧存的屏）
+//   软边     stage().soft(0.7)
+import { stage, frameOf, clamp, dots, ellipses, INK, PAPER } from './lib/core.js';
+import { moonfall } from './lib/goo.js';
+import { cells, halftoneCurve } from './lib/footage.js';
+import { MOONFALL } from './lib/presets.js';
+
+const FALL = 1 + MOONFALL.sink.length + 2 + MOONFALL.fall.length;      // 月亮 12 帧（526–537），之后是海
+
+const toDot = halftoneCurve();
+const s = stage();
+let sea;
+const ready = cells('data/S11-sea.png').then((c) => { sea = c; });
+
+window.film = {
+  duration: 26 / 24,
+  ready,
+  frame(t) {
+    const k = clamp(frameOf(t), 0, 25), ctx = s.begin(INK);
+    if (k < FALL) return ellipses(ctx, [moonfall(k, MOONFALL)], PAPER);
+    const f = sea.frame(k - FALL), out = [];
+    for (const [x, y, v] of f.dots()) if (v >= 0.002) out.push([x, y, toDot(v) * f.s]);
+    s.soft(0.7);
+    dots(ctx, out, PAPER);
+    s.soft(0);
+  },
+};
+</script>
+</body>
+</html>

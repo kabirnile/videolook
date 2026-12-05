@@ -1,0 +1,32 @@
+{
+  "id": "riverisbuilding/pulsing-vignette",
+  "category": "effects",
+  "pack": "riverisbuilding/effects",
+  "itemId": "effect/pulsing-vignette",
+  "name": {
+    "en": "Heartbeat Vignette",
+    "es": "Viñeta latente",
+    "ja": "鼓動するビネット",
+    "ko": "심장박동 비네트",
+    "zh-CN": "心跳暗角"
+  },
+  "about": "A dark vignette closes in on a double heartbeat, twice a loop, then relaxes. For tension, suspense, fear or a character in shock.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "vignette",
+    "heartbeat",
+    "pulse",
+    "tension",
+    "suspense",
+    "loop",
+    "overlay"
+  ],
+  "durationMs": 4000,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

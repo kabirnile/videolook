@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/whoosh-light",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/whoosh-light",
+  "name": {
+    "en": "Light Whoosh",
+    "es": "Barrido suave",
+    "ja": "軽いウーッシュ",
+    "ko": "가벼운 휙 소리",
+    "zh-CN": "轻嗖声"
+  },
+  "about": "A light stereo whoosh made for transitions between shots.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "whoosh",
+    "transition",
+    "stereo"
+  ],
+  "durationMs": 1438,
+  "files": [
+    "community-sound-whoosh-light.m4a",
+    "waves/community-sound-whoosh-light.png"
+  ]
+}

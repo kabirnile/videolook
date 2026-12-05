@@ -1,0 +1,14 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-TeUNyNm3idlfY8uVVwbOT7f/H2Wzaoxju0fsX0WT3Yk='">
+<title>VideoLook community template page</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:transparent}/* Two plates of colour open from the middle, cover the cut and lift off upwards (cut at 0.4 s of 0.8 s). */
+.w { position: fixed; inset: 0; overflow: hidden; animation: lift 0.8s cubic-bezier(0.7, 0, 0.3, 1) both; }
+.c { position: absolute; inset: 0; }
+.c1 { background: #f2b134; animation: iris 0.8s cubic-bezier(0.6, 0, 0.3, 1) both; }
+.c2 { background: #e4572e; animation: iris 0.8s 0.06s cubic-bezier(0.6, 0, 0.3, 1) both; }
+@keyframes iris { 0% { clip-path: circle(0% at 50% 55%); } 45%, 100% { clip-path: circle(80% at 50% 55%); } }
+@keyframes lift { 0%, 52% { transform: translateY(0); } 100% { transform: translateY(-105%); } }
+</style>
+</head><body><div class="w"><div class="c c1"></div><div class="c c2"></div></div>
+<script>window.film={duration:1,frame(){}};</script></body></html>

@@ -1,0 +1,1457 @@
+{
+  "version": 2,
+  "packs": [
+    {
+      "id": "ganda/ganda-hiphop-sounds-and-effects",
+      "by": "ganda",
+      "name": {
+        "en": "HipHop Sounds and effects upload 1",
+        "zh-CN": "HipHop Sounds and effects upload 1",
+        "ja": "HipHop Sounds and effects upload 1",
+        "ko": "HipHop Sounds and effects upload 1",
+        "es": "HipHop Sounds and effects upload 1"
+      },
+      "about": "assortment of FX and sounds to mix into videos",
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "726fb42faae3610f45960e2e1d3e575177e8b4b38836d86b41c0f81fa3c04bb7",
+      "count": 81,
+      "cats": [
+        "sound"
+      ],
+      "at": "2026-11-30T05:43:36.483Z",
+      "shard": {
+        "sha256": "84ea651a4e9e8129584dc065a08de52b7ba5e4d334ff008b4931a005923d7206",
+        "bytes": 69545
+      }
+    },
+    {
+      "id": "openfilm/effects-mood",
+      "by": "openfilm",
+      "name": {
+        "en": "Atmosphere effects",
+        "es": "Efectos de ambiente",
+        "ja": "雰囲気エフェクト",
+        "ko": "분위기 효과",
+        "zh-CN": "氛围特效"
+      },
+      "about": "Effects that set the air of a shot: light, weather, dreamy particles and party. 37 in all.",
+      "words": {
+        "about": {
+          "en": "Effects that set the air of a shot: light, weather, dreamy particles and party. 37 in all."
+        },
+        "source": "en",
+        "authored": {
+          "name": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "about": [],
+          "section:0": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:1": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:2": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:3": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ]
+        },
+        "machine": {
+          "name": [],
+          "about": [],
+          "section:0": [],
+          "section:1": [],
+          "section:2": [],
+          "section:3": []
+        },
+        "from": "64d39def5a8dc1cb6d3eb4802ed9ae1a894c04d6014e16a0dbac075dd96eb2a4"
+      },
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "ca1d4843caa9a6e20a176336291e5feb52c9d81c56ef0ec84fee76422f10bc10",
+      "count": 37,
+      "cats": [
+        "effect"
+      ],
+      "at": "2026-11-24T23:52:21.239Z",
+      "shard": {
+        "sha256": "f5a59d5daca1aa325ff413f9254157e375f22faaa2ca3d5d1ec1636c01171d46",
+        "bytes": 55012
+      }
+    },
+    {
+      "id": "openfilm/covers",
+      "by": "openfilm",
+      "name": {
+        "en": "Cover styles",
+        "es": "Estilos de portada",
+        "ja": "カバースタイル",
+        "ko": "커버 스타일",
+        "zh-CN": "封面样式"
+      },
+      "about": "Looks for a film's cover: big headlines, labels, cinema, magazine, news, vlog, versus and designs of their own. 9 in all.",
+      "words": {
+        "about": {
+          "en": "Looks for a film's cover: big headlines, labels, cinema, magazine, news, vlog, versus and designs of their own. 9 in all."
+        },
+        "source": "en",
+        "authored": {
+          "name": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "about": []
+        },
+        "machine": {
+          "name": [],
+          "about": []
+        },
+        "from": "6b807431d0258be61be5868e086fa8d71c7de5e5494fcf4682d6a7fb33d645f7"
+      },
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "9d2c44d99b063a33c8b3e39485f9708df1762d3f8d8acb66aa6fdce0496fc227",
+      "count": 9,
+      "cats": [
+        "cover"
+      ],
+      "at": "2026-11-24T23:48:49.281Z",
+      "shard": {
+        "sha256": "be27d49b27706fe0460ada5de35af451afc6b2694a3a1e399ca1f68798099f19",
+        "bytes": 13523
+      }
+    },
+    {
+      "id": "openfilm/filters-basic",
+      "by": "openfilm",
+      "name": {
+        "en": "Everyday filters",
+        "es": "Filtros básicos",
+        "ja": "基本フィルター",
+        "ko": "기본 필터",
+        "zh-CN": "基础滤镜"
+      },
+      "about": "Filters for everyday shots: portraits, fresh looks, landscapes and food. 27 in all.",
+      "words": {
+        "about": {
+          "en": "Filters for everyday shots: portraits, fresh looks, landscapes and food. 27 in all."
+        },
+        "source": "en",
+        "authored": {
+          "name": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "about": [],
+          "section:0": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:1": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:2": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:3": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ]
+        },
+        "machine": {
+          "name": [],
+          "about": [],
+          "section:0": [],
+          "section:1": [],
+          "section:2": [],
+          "section:3": []
+        },
+        "from": "6d23232ecd66aadf2496eb05b9c6dbff7249fdcf1626c207a96f29729fa4c482"
+      },
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "3ca65e6e742ebff33219b039d60e0cda1af25228987c1cf4ecb8bc52804b83f2",
+      "count": 27,
+      "cats": [
+        "filter"
+      ],
+      "at": "2026-11-24T23:51:37.198Z",
+      "shard": {
+        "sha256": "54f9d670dd904fe527425b49f5db595270c5d7e88c0ac0ab30afe087a31e7c0c",
+        "bytes": 34692
+      }
+    },
+    {
+      "id": "openfilm/effects-style",
+      "by": "openfilm",
+      "name": {
+        "en": "Style effects",
+        "es": "Efectos de estilo",
+        "ja": "スタイルエフェクト",
+        "ko": "스타일 효과",
+        "zh-CN": "风格特效"
+      },
+      "about": "Effects that give a shot its style: retro texture, frames, motion and variety. 33 in all.",
+      "words": {
+        "about": {
+          "en": "Effects that give a shot its style: retro texture, frames, motion and variety. 33 in all."
+        },
+        "source": "en",
+        "authored": {
+          "name": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "about": [],
+          "section:0": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:1": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:2": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:3": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ]
+        },
+        "machine": {
+          "name": [],
+          "about": [],
+          "section:0": [],
+          "section:1": [],
+          "section:2": [],
+          "section:3": []
+        },
+        "from": "596f2612e5b2509694e689deb7750e171d36034c36ed8cca4635165cc510932d"
+      },
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "09873ee79bb95dbc3af0a1e868c7fa71d6d3aae190030a6114678654bb2c4107",
+      "count": 33,
+      "cats": [
+        "effect"
+      ],
+      "at": "2026-11-24T23:50:36.892Z",
+      "shard": {
+        "sha256": "a3f7b0337490765c2fe634888ac66a9d266d4403ecc91c15fbe4f829a755d94a",
+        "bytes": 48942
+      }
+    },
+    {
+      "id": "openfilm/clip-motions",
+      "by": "openfilm",
+      "name": {
+        "en": "Clip animations",
+        "es": "Animaciones de clip",
+        "ja": "クリップアニメーション",
+        "ko": "클립 애니메이션",
+        "zh-CN": "片段动画"
+      },
+      "about": "How a clip, sticker or picture comes in, moves while shown and goes out. 27 in all.",
+      "words": {
+        "about": {
+          "en": "How a clip, sticker or picture comes in, moves while shown and goes out. 27 in all."
+        },
+        "source": "en",
+        "authored": {
+          "name": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "about": [],
+          "section:0": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:1": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:2": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ]
+        },
+        "machine": {
+          "name": [],
+          "about": [],
+          "section:0": [],
+          "section:1": [],
+          "section:2": []
+        },
+        "from": "482359a6ea8dce40d4d328f04d27503e0244358a2bb37484bb93048ffeb712e6"
+      },
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "ea0ba6b3fd781aa2b19e1261412b3dbfebab7cf660fc147458ee62ce8d3b37d4",
+      "count": 27,
+      "cats": [
+        "animation"
+      ],
+      "at": "2026-11-24T23:48:15.794Z",
+      "shard": {
+        "sha256": "4479e4bdf965d9912ce144417c79690d1fb456fca72f718c69b5a0889619b6cb",
+        "bytes": 34829
+      }
+    },
+    {
+      "id": "openfilm/filters-style",
+      "by": "openfilm",
+      "name": {
+        "en": "Style filters",
+        "es": "Filtros de estilo",
+        "ja": "スタイルフィルター",
+        "ko": "스타일 필터",
+        "zh-CN": "风格滤镜"
+      },
+      "about": "Filters with a style: film, retro, cinematic, city nights and black and white. 39 in all.",
+      "words": {
+        "about": {
+          "en": "Filters with a style: film, retro, cinematic, city nights and black and white. 39 in all."
+        },
+        "source": "en",
+        "authored": {
+          "name": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "about": [],
+          "section:0": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:1": [
+            "zh-CN",
+            "ja",
+            "ko"
+          ],
+          "section:2": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:3": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:4": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ]
+        },
+        "machine": {
+          "name": [],
+          "about": [],
+          "section:0": [],
+          "section:1": [],
+          "section:2": [],
+          "section:3": [],
+          "section:4": []
+        },
+        "from": "2ffa2af5a72d332bd81b171809f84606db8fb5ac14df1e53ad60b6bea1e25806"
+      },
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "8636f4199bee45b58c276c163b102a7f95fc14d02c3aaa263aee130f3fb4c37c",
+      "count": 39,
+      "cats": [
+        "filter"
+      ],
+      "at": "2026-11-24T23:51:55.506Z",
+      "shard": {
+        "sha256": "d710c9044987cef3f0bf88528b075788ee449cdd9fedd97acbc84a34a2c2d75d",
+        "bytes": 55569
+      }
+    },
+    {
+      "id": "openfilm/stickers",
+      "by": "openfilm",
+      "name": {
+        "en": "Stickers",
+        "es": "Pegatinas",
+        "ja": "ステッカー",
+        "ko": "스티커",
+        "zh-CN": "贴纸"
+      },
+      "about": "Animated stickers and shapes: arrows, circles and marks, social, shop labels, variety and decor. 61 in all.",
+      "words": {
+        "about": {
+          "en": "Animated stickers and shapes: arrows, circles and marks, social, shop labels, variety and decor. 61 in all."
+        },
+        "source": "en",
+        "authored": {
+          "name": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "about": [],
+          "section:0": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:1": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:2": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:3": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:4": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:5": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:6": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ]
+        },
+        "machine": {
+          "name": [],
+          "about": [],
+          "section:0": [],
+          "section:1": [],
+          "section:2": [],
+          "section:3": [],
+          "section:4": [],
+          "section:5": [],
+          "section:6": []
+        },
+        "from": "43b8fc3bf8ed4e72dd865934aaf4765d720b7ade4573554191f44452e98759ab"
+      },
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "720f2e43d12c03f9c81887520243b8cef0a6b45fa723af15e1ba009af79335e4",
+      "count": 61,
+      "cats": [
+        "sticker"
+      ],
+      "at": "2026-11-25T14:02:34.439Z",
+      "shard": {
+        "sha256": "abd7cef26e81f34e2f63183a1008c5ba0730175aed7e366b216030bf1f27da7e",
+        "bytes": 89217
+      }
+    },
+    {
+      "id": "openfilm/templates",
+      "by": "openfilm",
+      "name": {
+        "en": "Templates",
+        "es": "Plantillas",
+        "ja": "テンプレート",
+        "ko": "템플릿",
+        "zh-CN": "模板"
+      },
+      "about": "Short films to fill with your own shots: life vlogs, openers and beat cuts, business and explainers. 14 in all.",
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "37af1aa4af145d7af7b6c5311f514ee58f8439d26ceea285d22376eaac2f4b76",
+      "count": 14,
+      "cats": [
+        "template"
+      ],
+      "at": "2026-11-29T17:49:17.087Z",
+      "shard": {
+        "sha256": "55b7cfdab39c0dbe829ce24d6687e4bd406911377afc87e579aed95ba531ecda",
+        "bytes": 30884
+      }
+    },
+    {
+      "id": "openfilm/text-templates",
+      "by": "openfilm",
+      "name": {
+        "en": "Text templates",
+        "es": "Plantillas de texto",
+        "ja": "テキストテンプレート",
+        "ko": "텍스트 템플릿",
+        "zh-CN": "文字模板"
+      },
+      "about": "Text laid out and moving: titles, name tags, captions, explainers, social, variety and shopping. 75 in all.",
+      "words": {
+        "about": {
+          "en": "Text laid out and moving: titles, name tags, captions, explainers, social, variety and shopping. 75 in all."
+        },
+        "source": "en",
+        "authored": {
+          "name": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "about": [],
+          "section:0": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:1": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:2": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:3": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:4": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:5": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:6": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ]
+        },
+        "machine": {
+          "name": [],
+          "about": [],
+          "section:0": [],
+          "section:1": [],
+          "section:2": [],
+          "section:3": [],
+          "section:4": [],
+          "section:5": [],
+          "section:6": []
+        },
+        "from": "992e58d60d98b15b71890bfdce5510dba3870410d2119858807b3e9e5de87bf8"
+      },
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "4a015e594cdc722f18b92fd57c9e473040554e43d70b8f280894816891a42f97",
+      "count": 75,
+      "cats": [
+        "text"
+      ],
+      "at": "2026-11-24T23:49:01.820Z",
+      "shard": {
+        "sha256": "ada86d0fca500fd04ca3f292f13e843f002818818d8bd44f26064529e84da585",
+        "bytes": 112684
+      }
+    },
+    {
+      "id": "openfilm/text-motions",
+      "by": "openfilm",
+      "name": {
+        "en": "Text animations",
+        "es": "Animaciones de texto",
+        "ja": "テキストアニメーション",
+        "ko": "텍스트 애니메이션",
+        "zh-CN": "文字动画"
+      },
+      "about": "How a line of words comes in, moves while shown and goes out. 28 in all.",
+      "words": {
+        "about": {
+          "en": "How a line of words comes in, moves while shown and goes out. 28 in all."
+        },
+        "source": "en",
+        "authored": {
+          "name": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "about": [],
+          "section:0": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:1": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:2": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ]
+        },
+        "machine": {
+          "name": [],
+          "about": [],
+          "section:0": [],
+          "section:1": [],
+          "section:2": []
+        },
+        "from": "3aa333b5a10fb995a17d7b1991188baee5cea1276422413d3847b99a3f15f4a1"
+      },
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "bfdf55fe555caab1525e335ce757277b08a9da64f0aa662c9d78d471b65a5af6",
+      "count": 28,
+      "cats": [
+        "text"
+      ],
+      "at": "2026-11-24T23:50:02.861Z",
+      "shard": {
+        "sha256": "0308c86244f01c7675ace8b2f75d8c8941d602ed4f52e4740bcfed9bd089a455",
+        "bytes": 32447
+      }
+    },
+    {
+      "id": "openfilm/transitions-basic",
+      "by": "openfilm",
+      "name": {
+        "en": "Basic transitions",
+        "es": "Transiciones básicas",
+        "ja": "基本トランジション",
+        "ko": "기본 트랜지션",
+        "zh-CN": "基础转场"
+      },
+      "about": "Transitions for any cut: dissolves and dips, pushes, wipes, reveals and camera moves. 46 in all.",
+      "words": {
+        "about": {
+          "en": "Transitions for any cut: dissolves and dips, pushes, wipes, reveals and camera moves. 46 in all."
+        },
+        "source": "en",
+        "authored": {
+          "name": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "about": [],
+          "section:0": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:1": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:2": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:3": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:4": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ]
+        },
+        "machine": {
+          "name": [],
+          "about": [],
+          "section:0": [],
+          "section:1": [],
+          "section:2": [],
+          "section:3": [],
+          "section:4": []
+        },
+        "from": "c732ab5cc39976d316e76434e20728398cfa1950379ad0de3141b0b93fcdd3c1"
+      },
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "8a4ef8bd3e3da5c5b02c8718e0da5c1f53f5a82eda0f23a84068e6c286a5db55",
+      "count": 46,
+      "cats": [
+        "transition"
+      ],
+      "at": "2026-11-25T11:17:01.616Z",
+      "shard": {
+        "sha256": "bc598f4f4dac87c27aea3f3f76c86e9ba7f8f8d61d9c4d19961f7a611d6c4558",
+        "bytes": 68095
+      }
+    },
+    {
+      "id": "openfilm/transitions-style",
+      "by": "openfilm",
+      "name": {
+        "en": "Creative transitions",
+        "es": "Transiciones creativas",
+        "ja": "クリエイティブトランジション",
+        "ko": "크리에이티브 트랜지션",
+        "zh-CN": "创意转场"
+      },
+      "about": "Transitions with a look of their own: light, film, glitch, shapes, variety and ink. 52 in all.",
+      "words": {
+        "about": {
+          "en": "Transitions with a look of their own: light, film, glitch, shapes, variety and ink. 52 in all."
+        },
+        "source": "en",
+        "authored": {
+          "name": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "about": [],
+          "section:0": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:1": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:2": [
+            "zh-CN",
+            "ja",
+            "ko"
+          ],
+          "section:3": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:4": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:5": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ]
+        },
+        "machine": {
+          "name": [],
+          "about": [],
+          "section:0": [],
+          "section:1": [],
+          "section:2": [],
+          "section:3": [],
+          "section:4": [],
+          "section:5": []
+        },
+        "from": "92b76c9eb968efec70bd583aefc4fa49c082452b7085c4ff590aac34261d7de7"
+      },
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "959c4482a72ae20e86646b3f6cf34cc899eca04644612b934dfd05fe87d50e89",
+      "count": 52,
+      "cats": [
+        "transition"
+      ],
+      "at": "2026-11-25T11:19:23.777Z",
+      "shard": {
+        "sha256": "d71d3cdc68441c6ae1aeb2bb5c8aff61b368bae650d1d259690f27ed94ef926d",
+        "bytes": 77592
+      }
+    },
+    {
+      "id": "openfilm/word-art",
+      "by": "openfilm",
+      "name": {
+        "en": "Word art",
+        "es": "Texto artístico",
+        "ja": "デコ文字",
+        "ko": "꾸밈 글자",
+        "zh-CN": "花字"
+      },
+      "about": "Looks for a line of words: cute and variety, texture and gradients, neon, caption bars and elegant. 41 in all.",
+      "words": {
+        "about": {
+          "en": "Looks for a line of words: cute and variety, texture and gradients, neon, caption bars and elegant. 41 in all."
+        },
+        "source": "en",
+        "authored": {
+          "name": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "about": [],
+          "section:0": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:1": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:2": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:3": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:4": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:5": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ]
+        },
+        "machine": {
+          "name": [],
+          "about": [],
+          "section:0": [],
+          "section:1": [],
+          "section:2": [],
+          "section:3": [],
+          "section:4": [],
+          "section:5": []
+        },
+        "from": "a86dccad7a8c7da543788fb16f93f52f8b11b56c77beb53f2e3b6f7e67b74bbf"
+      },
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "32f2271dc77ca5c67e13a2517e07acd48be39eabf9cdcdba43962cf199b6492a",
+      "count": 41,
+      "cats": [
+        "text"
+      ],
+      "at": "2026-11-25T11:16:54.117Z",
+      "shard": {
+        "sha256": "fbd54810f5980db81a7b38d43be7a63d0620cc05be1d02d72c1ad3a16e9e728d",
+        "bytes": 48509
+      }
+    },
+    {
+      "id": "riverisbuilding/effects",
+      "by": "riverisbuilding",
+      "name": {
+        "en": "Atmosphere and film effects",
+        "es": "Efectos de ambiente y película",
+        "ja": "雰囲気とフィルムのエフェクト",
+        "ko": "분위기와 필름 효과",
+        "zh-CN": "氛围与胶片特效"
+      },
+      "about": "Particles that set the air of a shot (bokeh, snow, embers, confetti) and the textures of old film and tape. 18 in all.",
+      "words": {
+        "about": {
+          "en": "Particles that set the air of a shot (bokeh, snow, embers, confetti) and the textures of old film and tape. 18 in all."
+        },
+        "source": "en",
+        "authored": {
+          "name": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "about": [],
+          "section:0": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:1": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ]
+        },
+        "machine": {
+          "name": [],
+          "about": [],
+          "section:0": [],
+          "section:1": []
+        },
+        "from": "a5fe10aee4bf46326a74e60488eb2999d30789cb6658e9a9e6e08428c5f06534"
+      },
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "890fafa9790996713c21822f8a7fc023a70ed72cd59ebd3ea6ccc006e5292f1f",
+      "count": 18,
+      "cats": [
+        "effect"
+      ],
+      "at": "2026-11-24T23:54:54.828Z",
+      "shard": {
+        "sha256": "bcecae87548a92323237e260a444b6e44db2b346317ccf548b480e4710e00977",
+        "bytes": 26997
+      }
+    },
+    {
+      "id": "riverisbuilding/filters",
+      "by": "riverisbuilding",
+      "name": {
+        "en": "Cinema and fresh filters",
+        "es": "Filtros de cine y frescos",
+        "ja": "シネマと爽やかなフィルター",
+        "ko": "시네마와 산뜻한 필터",
+        "zh-CN": "电影与清新滤镜"
+      },
+      "about": "Cinematic grades (teal and orange, noir, bleach bypass) and light, fresh everyday looks. 16 in all.",
+      "words": {
+        "about": {
+          "en": "Cinematic grades (teal and orange, noir, bleach bypass) and light, fresh everyday looks. 16 in all."
+        },
+        "source": "en",
+        "authored": {
+          "name": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "about": [],
+          "section:0": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:1": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ]
+        },
+        "machine": {
+          "name": [],
+          "about": [],
+          "section:0": [],
+          "section:1": []
+        },
+        "from": "67f2c724a84888ad1d535c1eaba557dd2ee7a40fdb667f2c2de46c8da77ea49f"
+      },
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "96878b4b0807711c3bdcad3bffa5362b72e1e070d266982d0bf099b61fea99c8",
+      "count": 16,
+      "cats": [
+        "filter"
+      ],
+      "at": "2026-11-24T23:53:21.701Z",
+      "shard": {
+        "sha256": "76f65889c6183d26843afc660ae4d071f48046abb9a693f24c7442ab6b827095",
+        "bytes": 19550
+      }
+    },
+    {
+      "id": "riverisbuilding/music",
+      "by": "riverisbuilding",
+      "name": {
+        "en": "Selected music",
+        "es": "Música seleccionada",
+        "ja": "厳選BGM",
+        "ko": "엄선한 배경음악",
+        "zh-CN": "配乐精选"
+      },
+      "about": "Upbeat and playful tracks, epic and tense scores, piano and classical, all CC0 (FreePD, Free Music Archive, Wikimedia Commons). 16 in all.",
+      "words": {
+        "about": {
+          "en": "Upbeat and playful tracks, epic and tense scores, piano and classical, all CC0 (FreePD, Free Music Archive, Wikimedia Commons). 16 in all."
+        },
+        "source": "en",
+        "authored": {
+          "name": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "about": [],
+          "section:0": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:1": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:2": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ]
+        },
+        "machine": {
+          "name": [],
+          "about": [],
+          "section:0": [],
+          "section:1": [],
+          "section:2": []
+        },
+        "from": "5960d9d173c89d54c293645b06b326009a5ed27ac9ac722a4e29bacd8210f827"
+      },
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "283d20093e362dd63dfced997360825db7569e67dea1cb902f1f4459edcc727f",
+      "count": 16,
+      "cats": [
+        "music"
+      ],
+      "at": "2026-11-24T23:55:15.581Z",
+      "shard": {
+        "sha256": "84dbf52d8cd44ac3ccbb9dad034d863898c4dfb75824ce8eb9a40b74c8f83c79",
+        "bytes": 19562
+      }
+    },
+    {
+      "id": "riverisbuilding/stickers",
+      "by": "riverisbuilding",
+      "name": {
+        "en": "Hand-drawn and cute stickers",
+        "es": "Pegatinas dibujadas y tiernas",
+        "ja": "手描きとかわいいステッカー",
+        "ko": "손그림과 귀여운 스티커",
+        "zh-CN": "手绘与可爱贴纸"
+      },
+      "about": "Hand-drawn marks to point things out (arrows, circles, checks) and cute animated stickers. 22 in all.",
+      "words": {
+        "about": {
+          "en": "Hand-drawn marks to point things out (arrows, circles, checks) and cute animated stickers. 22 in all."
+        },
+        "source": "en",
+        "authored": {
+          "name": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "about": [],
+          "section:0": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:1": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ]
+        },
+        "machine": {
+          "name": [],
+          "about": [],
+          "section:0": [],
+          "section:1": []
+        },
+        "from": "2b6bfd4128c7a7b4eac168305e98dfeec4539076a51ea3fe6834da3c9dee6b5d"
+      },
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "2f496671a831fec5ae8fef243f8d7f99a83010e9516ede4a7e5cdf1e55f48c3d",
+      "count": 22,
+      "cats": [
+        "sticker"
+      ],
+      "at": "2026-11-24T23:53:40.179Z",
+      "shard": {
+        "sha256": "a1af4accc950f092efb34a9d4dbe304ccada3786553947322ecb5e90b899aa70",
+        "bytes": 27094
+      }
+    },
+    {
+      "id": "riverisbuilding/templates",
+      "by": "riverisbuilding",
+      "name": {
+        "en": "Life and knowledge templates",
+        "es": "Plantillas de vida y conocimiento",
+        "ja": "暮らしと解説のテンプレート",
+        "ko": "일상과 지식 템플릿",
+        "zh-CN": "生活与知识模板"
+      },
+      "about": "Short films to fill with your own shots: life vlogs, and knowledge and promo videos. 10 in all.",
+      "words": {
+        "about": {
+          "en": "Short films to fill with your own shots: life vlogs, and knowledge and promo videos. 10 in all."
+        },
+        "source": "en",
+        "authored": {
+          "name": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "about": [],
+          "section:0": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:1": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ]
+        },
+        "machine": {
+          "name": [],
+          "about": [],
+          "section:0": [],
+          "section:1": []
+        },
+        "from": "fbed0b38d75f264cfa5fcc2f67a2613f9f7cb3b553c2e7345e9a5b82aa3ea6ec"
+      },
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "5c772deaaaa9309b76a0f7791deb9b8ec3a550121fd90da12458546ec038728f",
+      "count": 10,
+      "cats": [
+        "template"
+      ],
+      "at": "2026-11-24T23:53:51.837Z",
+      "shard": {
+        "sha256": "3e8b0bd31dd5280dffd2aa8f74be303b284cf4cd3490f79cc2041ae88697b2c5",
+        "bytes": 23988
+      }
+    },
+    {
+      "id": "riverisbuilding/sounds",
+      "by": "riverisbuilding",
+      "name": {
+        "en": "Everyday sound effects",
+        "es": "Efectos de sonido cotidianos",
+        "ja": "定番の効果音",
+        "ko": "자주 쓰는 효과음",
+        "zh-CN": "常用音效"
+      },
+      "about": "Whooshes and hits, clicks and alerts, everyday and comic sounds, and ambience, all CC0 from BigSoundBank, Freesound and Kenney. 42 in all.",
+      "words": {
+        "about": {
+          "en": "Whooshes and hits, clicks and alerts, everyday and comic sounds, and ambience, all CC0 from BigSoundBank, Freesound and Kenney. 42 in all."
+        },
+        "source": "en",
+        "authored": {
+          "name": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "about": [],
+          "section:0": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:1": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:2": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:3": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ]
+        },
+        "machine": {
+          "name": [],
+          "about": [],
+          "section:0": [],
+          "section:1": [],
+          "section:2": [],
+          "section:3": []
+        },
+        "from": "06ac81711ca27e17e72cafa45dc6c706701393c567105268c020aba5444ade94"
+      },
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "5642188c821b76b4ec2614acda661d7fab28cef2ba76773757c4ce113b564ac7",
+      "count": 42,
+      "cats": [
+        "sound"
+      ],
+      "at": "2026-11-24T23:53:26.637Z",
+      "shard": {
+        "sha256": "28842d627c04b89ab5bdc3c0cf1c907e3effc75d6ad91f160b23740299724fd8",
+        "bytes": 47514
+      }
+    },
+    {
+      "id": "riverisbuilding/transitions",
+      "by": "riverisbuilding",
+      "name": {
+        "en": "Light and motion transitions",
+        "es": "Transiciones de luz y movimiento",
+        "ja": "光と動きのトランジション",
+        "ko": "빛과 모션 트랜지션",
+        "zh-CN": "光影与动感转场"
+      },
+      "about": "Transitions of light (bokeh, flares, leaks, flashes) and of motion (whips, zooms, slices, ink). 19 in all.",
+      "words": {
+        "about": {
+          "en": "Transitions of light (bokeh, flares, leaks, flashes) and of motion (whips, zooms, slices, ink). 19 in all."
+        },
+        "source": "en",
+        "authored": {
+          "name": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "about": [],
+          "section:0": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:1": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ]
+        },
+        "machine": {
+          "name": [],
+          "about": [],
+          "section:0": [],
+          "section:1": []
+        },
+        "from": "f9cc71f832ed8a5e7edf96dc279d8aabaf901e3f2ed6b0052cf759f7b030451d"
+      },
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "d87e7a463cd5a21cd1985aa32787743287093499e5b79bcbfa227e3b6cf1930f",
+      "count": 19,
+      "cats": [
+        "transition"
+      ],
+      "at": "2026-11-24T23:54:29.379Z",
+      "shard": {
+        "sha256": "d0e66a28eea766b2103c14a090974dc7c5b01eaacf99263cf511d19399fab1d6",
+        "bytes": 28996
+      }
+    },
+    {
+      "id": "riverisbuilding/word-art",
+      "by": "riverisbuilding",
+      "name": {
+        "en": "Cinema and variety word art",
+        "es": "Texto artístico de cine y variedades",
+        "ja": "シネマとバラエティのデコ文字",
+        "ko": "시네마와 예능 꾸밈 글자",
+        "zh-CN": "电影与综艺花字"
+      },
+      "about": "Text looks for film titles and subtitles, and bright variety-show word art. 18 in all.",
+      "words": {
+        "about": {
+          "en": "Text looks for film titles and subtitles, and bright variety-show word art. 18 in all."
+        },
+        "source": "en",
+        "authored": {
+          "name": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "about": [],
+          "section:0": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ],
+          "section:1": [
+            "zh-CN",
+            "ja",
+            "ko",
+            "es"
+          ]
+        },
+        "machine": {
+          "name": [],
+          "about": [],
+          "section:0": [],
+          "section:1": []
+        },
+        "from": "105271d7ee9b081f2a4dbc82c32b268013a6855920600b2b0ab6810b887a4859"
+      },
+      "license": "CC0-1.0",
+      "version": 1,
+      "revision": "6c77ae3b0720074b1af1ee0305c96655e6e7701ce9796b28771bb09aa08e13a3",
+      "count": 18,
+      "cats": [
+        "text"
+      ],
+      "at": "2026-11-24T23:54:49.766Z",
+      "shard": {
+        "sha256": "9f37a6998c29cda5e5c0cf80c964aef7084d89f67ec4b911b53f5ee20e3d1e61",
+        "bytes": 20922
+      }
+    }
+  ],
+  "starter": [
+    "openfilm/transitions-basic",
+    "openfilm/transitions-style",
+    "openfilm/effects-mood",
+    "openfilm/effects-style",
+    "openfilm/filters-basic",
+    "openfilm/filters-style",
+    "openfilm/word-art",
+    "openfilm/text-templates",
+    "openfilm/text-motions",
+    "openfilm/stickers",
+    "openfilm/templates",
+    "openfilm/clip-motions",
+    "openfilm/covers"
+  ]
+}

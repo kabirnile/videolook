@@ -1,0 +1,51 @@
+{
+  "owner": "ganda",
+  "name": "devs-please-give-me-a-job-and-pa-9fnrh",
+  "version": 1,
+  "title": "Devs please give me a job and pay me a very low salary anything is good",
+  "about": "i want to help increase brand awareness while being paid",
+  "language": "en",
+  "tags": [],
+  "license": "CC0-1.0",
+  "body": "please reply to this specifcally so i can know since i dont alway check my other messages and add me on discord if you have tasks for me to do that i can use my ai usage for my discord is bernstine\\_83527",
+  "doc": {
+    "v": 1,
+    "blocks": [
+      {
+        "id": "760d1097-8527-447b-a6b3-ad09278c63d4",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "please reply to this specifcally so i can know since i dont alway check my other messages and add me on discord if you have tasks for me to do that i can use my ai usage for my discord is bernstine_83527",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "7960e7f3-ad1e-4192-89f1-f8ed2c52f723",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      }
+    ]
+  },
+  "type": "collab",
+  "languages": [
+    "en"
+  ],
+  "cover": "",
+  "pictures": [],
+  "at": "2026-12-01T16:03:32.567Z"
+}

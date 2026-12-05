@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-ep-red-dot-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-ep-red-dot-whapper808",
+  "name": {
+    "en": "EP ( red dot ) @whapper808",
+    "zh-CN": "EP ( red dot ) @whapper808",
+    "ja": "EP ( red dot ) @whapper808",
+    "ko": "EP ( red dot ) @whapper808",
+    "es": "EP ( red dot ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 6000,
+  "files": [
+    "community-sound-ganda-ep-red-dot-whapper808.m4a",
+    "waves/community-sound-ganda-ep-red-dot-whapper808.png"
+  ]
+}

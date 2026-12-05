@@ -1,0 +1,39 @@
+{
+  "id": "riverisbuilding/travel-diary",
+  "category": "templates",
+  "pack": "riverisbuilding/templates",
+  "itemId": "template/travel-diary",
+  "name": {
+    "en": "Travel journal",
+    "es": "Diario de viaje",
+    "ja": "旅のジャーナル",
+    "ko": "여행 저널",
+    "zh-CN": "旅行手账"
+  },
+  "about": "12 s, four slots: a passport-stamp title, map-pin place tags, light-leak flashes and a flight-route wipe between, ending on a to-be-continued card. For trip diaries.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "travel",
+    "vlog",
+    "diary",
+    "map",
+    "title",
+    "summer"
+  ],
+  "durationMs": 12000,
+  "files": [
+    "files/end-card.html",
+    "files/example-1.jpg",
+    "files/example-2.jpg",
+    "files/example-3.jpg",
+    "files/example-4.jpg",
+    "files/flash.html",
+    "files/place-tag.html",
+    "files/route.html",
+    "files/stamp-title.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/adding-the-sun",
+  "category": "music",
+  "pack": "riverisbuilding/music",
+  "itemId": "music/adding-the-sun",
+  "name": {
+    "en": "Adding the Sun",
+    "es": "Un poco de sol",
+    "ja": "太陽をひとさじ",
+    "ko": "햇살 한 스푼",
+    "zh-CN": "加点阳光"
+  },
+  "about": "A bright, easy-going track for vlogs, travel and everyday moments.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "upbeat",
+    "vlog",
+    "bright"
+  ],
+  "durationMs": 173500,
+  "files": [
+    "community-music-adding-the-sun.m4a",
+    "waves/community-music-adding-the-sun.png"
+  ]
+}

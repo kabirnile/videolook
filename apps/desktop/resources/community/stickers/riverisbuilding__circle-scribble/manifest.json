@@ -1,0 +1,27 @@
+{
+  "id": "riverisbuilding/circle-scribble",
+  "category": "stickers",
+  "pack": "riverisbuilding/stickers",
+  "itemId": "sticker/circle-scribble",
+  "name": {
+    "en": "Circle It",
+    "es": "Círculo",
+    "ja": "丸で囲む",
+    "ko": "동그라미",
+    "zh-CN": "手绘圈出"
+  },
+  "about": "A red marker circle to ring something on screen. For highlighting a detail.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "circle",
+    "highlight",
+    "handdrawn"
+  ],
+  "durationMs": 3000,
+  "files": [
+    "files/sticker.html",
+    "files/sticker.png",
+    "saved.json"
+  ]
+}

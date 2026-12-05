@@ -1,0 +1,35 @@
+{
+  "id": "riverisbuilding/quote-card",
+  "category": "templates",
+  "pack": "riverisbuilding/templates",
+  "itemId": "template/quote-card",
+  "name": {
+    "en": "Quote card",
+    "es": "Tarjeta de cita",
+    "ja": "名言カード",
+    "ko": "명언 카드",
+    "zh-CN": "金句卡片"
+  },
+  "about": "9 s, two slots that dissolve into each other under a soft vignette: two quotes that come into focus with their author, and a small signature line. For quotes and daily words.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "quote",
+    "calm",
+    "serif",
+    "inspiration",
+    "social",
+    "minimal"
+  ],
+  "durationMs": 9000,
+  "files": [
+    "files/example-1.jpg",
+    "files/example-2.jpg",
+    "files/handle.html",
+    "files/quote.html",
+    "files/scrim.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

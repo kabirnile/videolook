@@ -1,0 +1,23 @@
+{
+  "id": "riverisbuilding/whisper-soft",
+  "category": "text",
+  "pack": "riverisbuilding/word-art",
+  "itemId": "text/whisper-soft",
+  "name": {
+    "en": "Soft Whisper",
+    "es": "Susurro",
+    "ja": "ささやき",
+    "ko": "속삭임",
+    "zh-CN": "轻声细语"
+  },
+  "about": "Light lavender letters with a gentle white outline. For quiet thoughts, inner voice and cute asides.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "soft",
+    "cute",
+    "inner-voice"
+  ],
+  "durationMs": 0,
+  "files": []
+}

@@ -1,0 +1,23 @@
+{
+  "id": "riverisbuilding/sticker-label",
+  "category": "text",
+  "pack": "riverisbuilding/word-art",
+  "itemId": "text/sticker-label",
+  "name": {
+    "en": "Sticker Label",
+    "es": "Etiqueta",
+    "ja": "ステッカーラベル",
+    "ko": "스티커 라벨",
+    "zh-CN": "贴纸标签"
+  },
+  "about": "Black letters on a bright yellow rounded tag. For names, places and quick labels on screen.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "label",
+    "tag",
+    "clean"
+  ],
+  "durationMs": 0,
+  "files": []
+}

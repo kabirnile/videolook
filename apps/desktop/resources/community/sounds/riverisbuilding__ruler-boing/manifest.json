@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/ruler-boing",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/ruler-boing",
+  "name": {
+    "en": "Ruler Twang",
+    "es": "Regla vibrando",
+    "ja": "定規のビヨーン",
+    "ko": "자 튕김",
+    "zh-CN": "尺子弹响"
+  },
+  "about": "A ruler twanging on a desk, for a silly or awkward beat.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "boing",
+    "twang",
+    "funny"
+  ],
+  "durationMs": 20000,
+  "files": [
+    "community-sound-ruler-boing.m4a",
+    "waves/community-sound-ruler-boing.png"
+  ]
+}

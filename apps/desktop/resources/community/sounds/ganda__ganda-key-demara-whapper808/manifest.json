@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-key-demara-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-key-demara-whapper808",
+  "name": {
+    "en": "Key ( demara ) @whapper808",
+    "zh-CN": "Key ( demara ) @whapper808",
+    "ja": "Key ( demara ) @whapper808",
+    "ko": "Key ( demara ) @whapper808",
+    "es": "Key ( demara ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 5817,
+  "files": [
+    "community-sound-ganda-key-demara-whapper808.m4a",
+    "waves/community-sound-ganda-key-demara-whapper808.png"
+  ]
+}

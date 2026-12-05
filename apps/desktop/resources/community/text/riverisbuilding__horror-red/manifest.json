@@ -1,0 +1,23 @@
+{
+  "id": "riverisbuilding/horror-red",
+  "category": "text",
+  "pack": "riverisbuilding/word-art",
+  "itemId": "text/horror-red",
+  "name": {
+    "en": "Horror",
+    "es": "Terror",
+    "ja": "ホラー",
+    "ko": "호러",
+    "zh-CN": "惊悚血红"
+  },
+  "about": "Blood-red letters with a dark glow. For horror, thrillers and creepy reveals.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "horror",
+    "red",
+    "thriller"
+  ],
+  "durationMs": 0,
+  "files": []
+}

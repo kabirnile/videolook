@@ -1,0 +1,287 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html, body { margin: 0; background: #000; overflow: hidden }</style></head>
+<body>
+<script type="module">
+// 1:04 · World 7, the flight. The spark rides a paper plane through the sunset, towing "Higher now" on a banner; the hills
+// stand up the giant letters as they are sung. Then the plane slows over the street it started in: the camera tips down,
+// the windows come on beat by beat, and the crowd that once walked by holds up lights that spell the line.
+// It ends climbing: the last frame is the riser's first.
+import { L, W, H, ramp, ease, lerp, hash, rnd, sheet, type, pixels, spark, wash, cat, plane, night, lens } from "./kit.js";
+
+const START = 63.84, DOWN = [66.9, 67.9], UP = [71, 73];           // when the camera tips down to the street, and when the plane climbs away
+const GY = 300, BAND = 250, DROP = 230, TW = 3300, VT = 300, VH = 140, CELL = 11;   // the street in its plate; how far the tilt lifts it; speeds
+const RW = 480, RH = 92, SIZE = 1.7;                               // the banner's cloth; the plane
+const { sin, cos, PI, floor, round, ceil, min, max, atan2 } = Math;
+const [HIGHER, NOW] = L[12].map(w => w[1]), SUNG = L[12].slice(2).map(w => w[1]), SING = L[13];
+const STEPS = [SING[0][1], 68, 68.5, 69, 69.5, 70, 70.5];          // more windows on every beat of the line
+const film = lens({ glow: .7, bloom: .7, halo: .35, grain: .05, vig: .55, rain: 0, wet: 0 });
+
+/** How far the world has slid by, in seconds of full speed: over the street the plane slows to an eighth. */
+const way = T => { const [a, b] = DOWN, u = ramp(T, a, b); return min(T, a) - START + (b - a) * (u - .88 * (u ** 3 - u ** 4 / 2)) + .12 * max(0, T - b); };
+const pop = k => 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2;      // up, a little too far, and back
+const blot = (c, x, y, r, rgb, a) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); };
+
+const MID = 960 + VT * way(69.3), SHOPX = round(MID - 320);        // the crowd's words and the workshop, centred while they are sung
+const HILL = [{ cx: 1027, hw: 740, peak: 250, words: [["LOOK", 0], ["HOW", 1], ["FAR,", 2]] }, { cx: 1938, hw: 620, peak: 290, words: [["HOW", 3], ["STRONG", 4]] }];
+const crest = (h, x) => 800 - h.peak * max(0, 1 - ((x - h.cx) / h.hw) ** 2);
+const lean = (h, x) => Math.atan(2 * h.peak * (x - h.cx) / h.hw ** 2);          // the slope a letter stands on
+
+let S, R, RB, SKY, CLOUDS, WISP, TOWN, DOT, CAP;
+const WIN = [], LIGHTS = [], WORDS = [];
+
+// ---- what is built once -----------------------------------------------------------------------------------------------
+/** A bank of cloud with the sun on every crest. */
+function bank(seed, top, low) {
+  const c = sheet(W + 200, 320), bumps = [];
+  for (let x = -60; x < W + 260;) { const r = rnd(x + seed, 36, 84); bumps.push([x, 70 + r * .35, r]); x += r * 1.1; }
+  const puff = dy => { c.beginPath(); for (const [x, y, r] of bumps) { c.moveTo(x + r, y + dy); c.arc(x, y + dy, r, 0, 7); } c.rect(0, 94, W + 200, 226); c.fill(); };
+  c.fillStyle = "rgba(255,238,200,.9)"; puff(-3);
+  const g = c.createLinearGradient(0, 10, 0, 320); g.addColorStop(0, top); g.addColorStop(1, low);
+  c.fillStyle = g; puff(0);
+  return c;
+}
+
+/** One giant letter: dark against the sunset, the light catching its edge, floodlit from its foot. */
+function letter(ch, F) {
+  const w = ceil(S.measureText(ch).width) + 8, h = CAP + 44, face = sheet(w, h), out = sheet(w, h);
+  for (const [c, colour, dx, dy] of [[out, "#ffd9a8", 5, 4], [face, "#1b1440", 2, 6]]) { c.font = `${F}px Teko`; c.fillStyle = colour; c.fillText(ch, dx, CAP + dy); }
+  const g = face.createLinearGradient(0, CAP + 6, 0, 0); g.addColorStop(0, "rgba(255,150,80,.65)"); g.addColorStop(.65, "rgba(255,150,80,0)");
+  face.globalCompositeOperation = "source-atop"; face.fillStyle = g; face.fillRect(0, 0, w, h);
+  out.drawImage(face.canvas, 0, 0);
+  return out.canvas;
+}
+
+function hills() {
+  S.font = "200px Teko";
+  const F = round(200 * 900 / S.measureText("LOOK HOW FAR,").width);
+  S.font = `${F}px Teko`;
+  CAP = ceil(S.measureText("H").actualBoundingBoxAscent);
+  const gap = F * .2;
+  HILL.forEach((h, n) => {
+    const width = h.words.reduce((sum, [word]) => sum + S.measureText(word).width, 0) + gap * (h.words.length - 1);
+    let x = h.cx - width / 2;
+    h.letters = []; h.pines = [];
+    for (let px = h.cx - h.hw + 40; px < h.cx + h.hw - 40; px += rnd(px + n, 16, 46)) if (Math.abs(px - h.cx) > width / 2 + 50) h.pines.push([px, rnd(px + n + .5, 12, 30)]);
+    for (const [word, at] of h.words) {
+      [...word].forEach((ch, i) => { const w = S.measureText(ch).width; h.letters.push({ img: letter(ch, F), x, w, at: SUNG[at] + i * .035 }); x += w; });
+      x += gap;
+    }
+  });
+}
+
+/** The street from World 1, far below and wide enough to fly along: its houses, its lamps, the workshop, and the crowd. */
+function town() {
+  const c = TOWN = sheet(TW, GY + BAND);
+  c.fillStyle = "#0a0920"; c.fillRect(0, GY, TW, BAND);
+  for (let r = 0; r < 21; r++) {                                   // the crowd: heads, row behind row
+    c.fillStyle = `hsl(246,28%,${12.5 - r * .25}%)`; c.beginPath();
+    for (let i = 0; i < TW / CELL + 1; i++) { const x = (r % 2) * CELL / 2 + i * CELL + rnd(i + r * 400, -1.5, 1.5), y = GY + 16 + r * CELL; c.moveTo(x + 4.4, y); c.arc(x, y, 4.4, 0, 7); }
+    c.fill();
+  }
+  const pane = (x, y, w, h) => { c.fillStyle = "#171a3a"; c.fillRect(x, y, w, h); c.fillStyle = "rgba(150,160,230,.1)"; c.fillRect(x, y, w, h * .4); WIN.push([x, y, w, h]); };
+  for (let x = 0, b = 0; x < TW; b++) {
+    if (x === SHOPX) { atelier(c); x += 600; continue; }
+    let w = round(rnd(b * 7 + 1, 150, 290));
+    if (x < SHOPX && x + w > SHOPX - 110) w = SHOPX - x;
+    const h = round(rnd(b * 7 + 2, 120, 240)), top = GY - h, kind = floor(hash(b * 7 + 3) * 3);
+    c.fillStyle = `hsl(${rnd(b * 7 + 4, 235, 345)},${rnd(b * 7 + 5, 14, 24)}%,${rnd(b * 7 + 6, 7, 11)}%)`;
+    c.fillRect(x, top, w, h);
+    c.strokeStyle = "rgba(255,176,130,.4)"; c.lineWidth = 2; c.beginPath();              // each roof, and the last of the sun along it
+    if (kind === 0) { c.fillRect(x - 3, top - 8, w + 6, 10); c.moveTo(x - 3, top - 7); c.lineTo(x + w + 3, top - 7); }
+    if (kind === 1) { c.moveTo(x - 4, top + 1); c.lineTo(x + w / 2, top - w * .2); c.lineTo(x + w + 4, top + 1); c.fill(); }
+    if (kind === 2) { c.fillRect(x + w * .2, top - 34, 20, 34); c.fillRect(x + w * .6, top - 22, 44, 22); c.moveTo(x, top + 1); c.lineTo(x + w, top + 1); }
+    c.stroke();
+    const n = floor((w - 20) / 46), m = (w - n * 46 + 18) / 2;
+    for (let y = top + 22; y + 34 < GY - 62; y += 50) for (let i = 0; i < n; i++) pane(x + m + i * 46, y, 28, 34);
+    c.fillStyle = "#07061a"; c.fillRect(x + m, GY - 50, 26, 50);                         // a door, and shop windows beside it
+    for (let i = 1; i + 1 < n; i += 2) pane(x + m + i * 46, GY - 52, 74, 36);
+    x += w;
+  }
+  WIN.forEach((w, i) => { const o = hash(i * 7.3 + 1); w.push(o < .12 ? 0 : STEPS[min(6, floor((o - .12) / .88 * 7))], hash(i * 3.1) < .14 ? "150,200,255" : "255,205,120"); });
+  for (let x = 130; x < TW; x += 310) {                            // street lamps
+    c.fillStyle = "#05050f"; c.fillRect(x, GY - 96, 3, 96); c.fillRect(x, GY - 96, 17, 3);
+    wash(c, x + 17, GY - 91, 60, "rgba(255,190,110,.4)"); wash(c, x + 17, GY + 6, 130, "rgba(255,170,90,.22)", .16);
+    c.fillStyle = "#fff3d0"; c.beginPath(); c.arc(x + 17, GY - 91, 3.5, 0, 7); c.fill();
+  }
+}
+
+/** The workshop the spark left: plum brick, the teal front, its name in gold, and every light on. */
+function atelier(c) {
+  const x = SHOPX, top = GY - 250;
+  const lit = (x, y, w, h) => { c.fillStyle = "#ffcd78"; c.fillRect(x, y, w, h); c.fillStyle = "rgba(16,12,36,.85)"; c.fillRect(x + w / 2 - 1, y, 2, h); c.fillRect(x, y + h * .42, w, 2); };
+  c.fillStyle = "hsl(350,22%,10%)"; c.fillRect(x, top, 600, 250);
+  c.fillStyle = "rgba(0,0,0,.22)"; for (let y = top + 6; y < GY - 146; y += 8) c.fillRect(x, y, 600, 1);
+  c.fillStyle = "hsl(350,20%,7%)"; c.fillRect(x - 4, top - 10, 608, 12);
+  c.fillStyle = "rgba(255,176,130,.4)"; c.fillRect(x - 4, top - 10, 608, 2);
+  for (let i = 0; i < 5; i++) lit(x + 52 + i * 112, top + 28, 48, 62);
+  c.fillStyle = "hsl(183,44%,11%)"; c.fillRect(x + 12, GY - 140, 576, 140);
+  c.fillStyle = "hsl(183,40%,20%)"; c.fillRect(x + 6, GY - 146, 588, 8);
+  c.fillStyle = "hsl(183,46%,7%)"; c.fillRect(x + 40, GY - 132, 520, 34);
+  c.font = 'italic 25px "Libre Baskerville"'; c.letterSpacing = "10px"; c.textAlign = "center"; c.fillStyle = "#c9a24a";
+  c.fillText("ATELIER", x + 305, GY - 106); c.letterSpacing = "0px"; c.textAlign = "left";
+  const g = c.createLinearGradient(0, GY - 90, 0, GY - 12); g.addColorStop(0, "#ffd98a"); g.addColorStop(1, "#f29a3c");
+  c.fillStyle = g; c.fillRect(x + 40, GY - 90, 370, 78); c.fillRect(x + 450, GY - 94, 46, 52);     // the big pane, and the glass of the door
+  c.fillStyle = "rgba(90,45,15,.6)";                                                              // shelves and what stands on them
+  for (const y of [GY - 62, GY - 38]) { c.fillRect(x + 250, y, 152, 3); for (let i = 0; i < 9; i++) { const h = rnd(i + y, 8, 18); c.fillRect(x + 256 + i * 16, y - h, 10, h); } }
+  for (const lx of [x + 110, x + 200, x + 320]) { c.fillStyle = "rgba(90,45,15,.6)"; c.fillRect(lx, GY - 90, 1.5, 14); c.fillStyle = "#fffbe8"; c.beginPath(); c.arc(lx, GY - 73, 4.5, 0, 7); c.fill(); }
+  c.save(); c.translate(x + 84, GY - 13); c.scale(.42, .42); cat(c, 0, 0, 0, 0); c.restore();     // the cat, still in the window
+  c.fillStyle = "hsl(183,40%,20%)"; for (const mx of [x + 40, x + 163, x + 287, x + 407]) c.fillRect(mx, GY - 90, 3, 78);
+  c.fillRect(x + 40, GY - 90, 370, 3); c.fillRect(x + 36, GY - 13, 378, 5);
+  c.fillStyle = "hsl(183,44%,7%)"; c.fillRect(x + 440, GY - 104, 10, 104); c.fillRect(x + 496, GY - 104, 10, 104); c.fillRect(x + 440, GY - 104, 66, 10); c.fillRect(x + 440, GY - 42, 66, 42);
+  lit(x + 526, GY - 90, 44, 56);
+  for (const lx of [x + 170, x + 440]) { wash(c, lx, GY - 126, 70, "rgba(255,190,110,.45)"); c.fillStyle = "#fff3d0"; c.beginPath(); c.arc(lx, GY - 138, 3.5, 0, 7); c.fill(); }
+  wash(c, x + 230, GY + 8, 320, "rgba(255,170,90,.3)", .14);                                      // its light across the street
+}
+
+/** The lights the crowd holds up: one for every square of the line's letters, and a few that just came along. */
+function lights() {
+  const soft = Object.assign(document.createElement("canvas"), { width: 60, height: 7 }).getContext("2d", { willReadFrequently: true });
+  soft.fillStyle = "#fff";
+  [[0, 5, 0], [5, 8, 92]].forEach(([a, b, dy]) => {
+    const words = SING.slice(a, b);
+    let x = MID - (words.reduce((n, w) => n + w[0].length * 6 + 6, 0) - 7) * CELL / 2;
+    for (const [word, at] of words) {
+      soft.clearRect(0, 0, 60, 7); pixels(soft, word, 0, 0);
+      const d = soft.getImageData(0, 0, 60, 7).data;
+      for (let i = 0; i < 420; i++) if (d[i * 4 + 3]) LIGHTS.push([x + (i % 60) * CELL, GY + 34 + dy + floor(i / 60) * CELL, at + rnd(LIGHTS.length, 0, .14), hash(LIGHTS.length + .5), 30]);
+      x += (word.length + 1) * 6 * CELL;
+    }
+  });
+  for (let i = 0; i < 320; i++) {
+    const x = rnd(i * 3 + 900, 1000, TW), y = GY + 16 + floor(rnd(i * 3 + 901, 0, 21)) * CELL;
+    if (Math.abs(x - MID) > 840 || y < GY + 24 || y > GY + 204) LIGHTS.push([x, y, rnd(i * 3 + 902, 67.6, 70.6), hash(i + .25), 17]);
+  }
+}
+
+function build() {
+  S = sheet(); R = sheet(RW, RH); RB = sheet(RW, 180);
+  SKY = sheet(W, 2120); night(SKY);                                // the night above, the sunset below; the climb slides up it
+  const g = SKY.createLinearGradient(0, 1080, 0, 2120);
+  for (const [y, colour] of [[0, "#1b1450"], [160, "#4a3080"], [300, "#a2507f"], [400, "#f08a48"], [480, "#ffcf8a"], [1040, "#ffdca0"]]) g.addColorStop(y / 1040, colour);
+  SKY.fillStyle = g; SKY.fillRect(0, 1080, W, 1040);
+  blot(SKY, 1380, 1640, 430, "255,236,190", .9);
+  SKY.fillStyle = "#fff8e4"; SKY.beginPath(); SKY.arc(1380, 1640, 44, 0, 7); SKY.fill();
+  CLOUDS = [bank(0, "#ffc08a", "#b8648a"), bank(77, "#c9708c", "#6a4080")];
+  WISP = sheet(640, 150);
+  for (let i = 0; i < 7; i++) blot(WISP, 110 + i * 70, 75 + rnd(i, -18, 18), rnd(i + 9, 50, 74), "255,236,224", .17);
+  DOT = sheet(48, 48);
+  const d = DOT.createRadialGradient(24, 24, 0, 24, 24, 24);
+  d.addColorStop(0, "#fff8e0"); d.addColorStop(.2, "rgba(255,214,140,.9)"); d.addColorStop(.45, "rgba(255,170,80,.22)"); d.addColorStop(1, "rgba(255,150,60,0)");
+  DOT.fillStyle = d; DOT.fillRect(0, 0, 48, 48);
+  hills(); town(); lights();
+  R.font = "84px Teko";                                            // where each letter of the banner sits, and when it lands
+  let x = 46 + (RW - 60 - R.measureText("HIGHER NOW").width) / 2;
+  [["HIGHER", HIGHER], ["NOW", NOW]].forEach(([word, at]) => { [...word].forEach((ch, i) => { const w = R.measureText(ch).width; WORDS.push([ch, x + w / 2, at + i * .045]); x += w; }); x += R.measureText(" ").width; });
+}
+
+// ---- every frame ----------------------------------------------------------------------------------------------------
+/** The banner: its cloth with the words that have landed, then the wind through it. */
+function banner(T) {
+  R.canvas.width = RW; RB.canvas.width = RW;                       // fresh sheets every frame
+  R.fillStyle = "#ffd84a"; R.beginPath(); R.moveTo(0, 3); R.lineTo(RW, 3); R.lineTo(RW, RH - 3); R.lineTo(0, RH - 3); R.lineTo(30, RH / 2); R.fill();
+  R.strokeStyle = "#e3a21c"; R.lineWidth = 3; R.setLineDash([11, 8]);
+  R.beginPath(); R.moveTo(14, 13); R.lineTo(RW - 12, 13); R.moveTo(14, RH - 13); R.lineTo(RW - 12, RH - 13); R.stroke();
+  R.fillStyle = "#6a4a22"; R.fillRect(RW - 8, 0, 8, RH);
+  R.font = "84px Teko"; R.fillStyle = "#3a2a6a"; R.textAlign = "center";
+  for (const [ch, x, at] of WORDS) {
+    const k = ramp(T, at, at + .16); if (!k) continue;
+    R.save(); R.translate(x, RH / 2); R.scale(pop(k), pop(k)); R.fillText(ch, 0, 23); R.restore();
+  }
+  R.globalCompositeOperation = "source-atop";
+  for (let x = 0; x < RW; x += 2) {
+    const u = RW - x, ph = u * .02 - T * 9, slope = cos(ph);
+    R.fillStyle = slope > 0 ? `rgba(70,25,0,${.2 * slope})` : `rgba(255,255,255,${-.22 * slope})`; R.fillRect(x, 0, 2, RH);
+    RB.drawImage(R.canvas, x, 0, 2, RH, x, 44 + (4 + 22 * u / RW) * sin(ph), 2, RH);
+  }
+}
+
+function draw(T) {
+  const t = T - START, tk = ease(ramp(T, ...DOWN)), k = ease(ramp(T, ...UP)), rise = 1500 * k ** 1.5, go = way(T), air = go + .35 * t;
+  S.setTransform(1, 0, 0, 1, 0, 0); S.globalAlpha = 1; S.globalCompositeOperation = "source-over";
+
+  S.drawImage(SKY.canvas, 0, round(lerp(1000 + 30 * tk, 0, k)), W, H, 0, 0, W, H);
+  CLOUDS.forEach((c, i) => S.drawImage(c.canvas, -round(go * [14, 26][i]), round([500, 575][i] - DROP * [.22, .28][i] * tk + rise * .5)));
+
+  const rx = go * 60, ry = -DROP * .35 * tk + rise * .6;           // the far range
+  let g = S.createLinearGradient(0, 640 + ry, 0, 830 + ry); g.addColorStop(0, "#5d3b7e"); g.addColorStop(1, "#2c1d58");
+  S.fillStyle = g; S.beginPath(); S.moveTo(0, H);
+  for (let x = 0; x <= W; x += 16) S.lineTo(x, 716 - 52 * sin((x + rx) / 210 + .5) - 26 * sin((x + rx) / 83 + 2) - 10 * sin((x + rx) / 31) + ry);
+  S.lineTo(W, H); S.fill();
+
+  const hx = go * VH, hy = -DROP * .5 * tk + rise * .75;           // the hills, and the letters that stand up on them
+  S.fillStyle = "#130e33"; S.fillRect(0, 800 + hy, W, H);
+  for (const h of HILL) {
+    for (const l of h.letters) {
+      const up = ramp(T, l.at, l.at + .24); if (!up) continue;
+      const x = l.x + l.w / 2;
+      S.save(); S.translate(x - hx, crest(h, x) + hy); S.rotate(lean(h, x));
+      S.drawImage(l.img, -l.w / 2 - 2, (CAP + 30) * (1 - pop(up)) - CAP - 2); S.restore();
+    }
+    S.fillStyle = "#1c1548";                                       // pines along the skyline
+    for (const [x, s] of h.pines) { const y = crest(h, x) + hy + 3; S.beginPath(); S.moveTo(x - hx - s * .32, y); S.lineTo(x - hx, y - s); S.lineTo(x - hx + s * .32, y); S.fill(); }
+    g = S.createLinearGradient(0, 800 - h.peak + hy, 0, 800 + hy); g.addColorStop(0, "#2b2060"); g.addColorStop(1, "#130e33");
+    S.fillStyle = g; S.beginPath(); S.moveTo(h.cx - h.hw - hx, H + 800);
+    for (let x = h.cx - h.hw; x <= h.cx + h.hw; x += 20) S.lineTo(x - hx, crest(h, x) + hy);
+    S.lineTo(h.cx + h.hw - hx, H + 800); S.fill();
+    S.strokeStyle = "rgba(255,176,120,.55)"; S.lineWidth = 2; S.beginPath();
+    for (let x = h.cx - h.hw; x <= h.cx + h.hw; x += 20) S.lineTo(x - hx, crest(h, x) + hy);
+    S.stroke();
+    for (const l of h.letters) { const up = ramp(T, l.at, l.at + .24); if (up) wash(S, l.x + l.w / 2 - hx, crest(h, l.x + l.w / 2) + hy + 4, 46, `rgba(255,160,90,${.3 * up})`, .7); }
+  }
+  g = S.createLinearGradient(0, 650 + hy, 0, 890 + hy);            // the evening haze in the valley
+  g.addColorStop(0, "rgba(255,150,110,0)"); g.addColorStop(.6, "rgba(255,150,110,.22)"); g.addColorStop(1, "rgba(255,150,110,0)");
+  S.fillStyle = g; S.fillRect(0, 650 + hy, W, 240);
+
+  const tx = round(VT * go), ty = round(H - GY - DROP * tk + rise), beat = T < STEPS[0] ? 0 : 1 - T * 2 % 1;   // the street
+  if (ty < H) {
+    S.drawImage(TOWN.canvas, tx, 0, W, GY + BAND, 0, ty, W, GY + BAND);
+    for (const [x, y, w, h, on, rgb] of WIN) {
+      const sx = x - tx; if (T < on || sx < -80 || sx > W) continue;
+      const flash = on ? 1 - ramp(T, on, on + .25) : 0;
+      S.fillStyle = `rgba(${rgb},${.8 + .2 * beat})`; S.fillRect(sx, y + ty, w, h);
+      if (flash) { S.fillStyle = `rgba(255,255,255,${.7 * flash})`; S.fillRect(sx - 2, y + ty - 2, w + 4, h + 4); }
+      S.fillStyle = "rgba(16,12,36,.85)"; S.fillRect(sx + w / 2 - 1, y + ty, 2, h); S.fillRect(sx, y + ty + h * .42, w, 2);
+    }
+    S.globalCompositeOperation = "lighter";
+    for (const [x, y, on, seed, size] of LIGHTS) {
+      if (T < on) continue;
+      const sx = x - tx + 3.5 * sin(PI * T + y * .02);            // the whole street sways with the bar
+      S.globalAlpha = min(1, (.75 + .25 * sin(T * 9 + seed * 50)) * (2 - ramp(T, on, on + .22)));
+      S.drawImage(DOT.canvas, sx - size / 2, y + ty - size / 2, size, size);
+    }
+    S.globalAlpha = 1; S.globalCompositeOperation = "source-over";
+  }
+
+  S.strokeStyle = "#fff"; S.lineWidth = 1.5; S.globalAlpha = .13 * (1 - .7 * tk) * (1 - k);          // the air going by
+  for (let i = 0; i < 16; i++) {
+    const v = rnd(i * 3, 500, 1100), x = W + 200 - (air * v + rnd(i * 3 + 1, 0, 3000)) % (W + 600), y = rnd(i * 3 + 2, 40, 700);
+    S.beginPath(); S.moveTo(x, y); S.lineTo(x + v * .1, y); S.stroke();
+  }
+  S.globalAlpha = 1;
+
+  const fx = lerp(lerp(640, 940, ramp(T, START, UP[0])), 960, k), fy = lerp(290 - 40 * tk + 40 * sin(t * 1.4), 560, k);
+  const a = lerp(atan2(56 * cos(t * 1.4), 420), -PI / 2, k), tail = [fx - 30 * SIZE * cos(a), fy - 30 * SIZE * sin(a)];
+  const free = max(0, T - DOWN[0]), held = 1 - ramp(free, .2, .55);                                  // over the street it lets the banner go
+  if (held) {
+    banner(T);
+    const lx = tail[0] - 60 - 800 * free * free, ly = tail[1] + 6 + 120 * free * free;
+    if (!free) { S.strokeStyle = "rgba(255,244,230,.75)"; S.lineWidth = 1.5; S.beginPath(); for (const dy of [-36, 36]) { S.moveTo(tail[0], tail[1]); S.lineTo(lx - 4, ly + dy + 4 * sin(-T * 9)); } S.stroke(); }
+    S.save(); S.globalAlpha = held; S.translate(lx, ly); S.scale(1 - .3 * ramp(free, 0, .55), 1 - .3 * ramp(free, 0, .55)); S.drawImage(RB.canvas, -RW, -90); S.restore();
+  }
+  const dust = ramp(T, 67.1, 67.6);                                // then it trails light instead
+  if (dust) for (let i = 1; i < 16; i++) {
+    const d = 40 + i * 20, n = i + floor(T * 12) * 17;
+    wash(S, fx - cos(a) * d + rnd(n, -4, 4), fy - sin(a) * d + rnd(n + .5, -4, 4), 11 - i * .5, `rgba(255,205,130,${.5 * dust * (1 - i / 16)})`);
+  }
+  plane(S, fx, fy, a, SIZE);
+  spark(S, fx + 25 * SIZE * sin(a), fy - 25 * SIZE * cos(a), 9, T);   // riding it, just above the wing
+  [[90, 300], [420, 1500]].forEach(([y, off]) => S.drawImage(WISP.canvas, W + 200 - (air * 400 + off) % (W + 1700), y + rise));   // cloud between us and it
+
+  film(T, S, null, { expo: 1 + .35 * (1 - ramp(T, START, START + .3)) });
+}
+
+const teko = new FontFace("Teko", "url(assets/fonts/Teko-Bold.ttf)").load().then(f => document.fonts.add(f));
+window.film = { duration: 9.16, ready: Promise.all([type(), teko]).then(() => { build(); draw(START); }), frame: t => draw(START + t) };
+</script>
+</body></html>

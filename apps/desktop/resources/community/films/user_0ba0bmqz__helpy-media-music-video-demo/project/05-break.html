@@ -1,0 +1,261 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html, body { margin: 0; background: #000; overflow: hidden }</style></head>
+<body>
+<script type="module">
+// 0:40 · the break, from the rider's seat. Through the windscreen and under gates of light, straight into the sun.
+// On every bar line the picture loses resolution, and on the last one the camera pulls back: it was the screen of an
+// arcade cabinet all along. The spark, the one thing that never loses its shape, drops out of the screen onto the
+// start button, and the screen asks for it: "Press". World 5 answers with "start".
+import { L, W, H, ramp, ease, lerp, rnd, sheet, type, spark, wash, pixels, lens } from "./kit.js";
+
+const START = 40.6, HZ = 520, EYE = 560;                          // the horizon, and how far under it the road passes below us
+const CY = "#35ecff", MG = "#ff4fd8", YL = "#ffe14f", VI = "#7a5cff", NIGHT = "#12062b", GLASS = "#2a1848";
+const RGB = ["53,236,255", "255,79,216", "122,92,255"];           // the gates take turns
+const { sin, PI, floor, max, min, exp, round, abs } = Math;
+const PRESS = L[8][0], BACK = 46;                                 // the word with its time, and the bar line the camera pulls back on
+const STEPS = [[46, 24], [44, 12], [42, 6], [START, 1]];          // from each bar line on: how many screen pixels one of the picture's takes
+const SCREEN = [480, 130, 960, 540], BUTTON = [960, 778];         // the cabinet's screen and its start button
+
+const film = lens({ glow: 1.4, bloom: .8, halo: .25, grain: .05, vig: .6, shade: [.92, .95, 1.12], light: [1.05, 1, 1.04] });
+
+const poly = (pts, p = new Path2D()) => { pts.forEach(([x, y], i) => i ? p.lineTo(x, y) : p.moveTo(x, y)); return p; };
+const px = (wx, d) => 960 + wx / d, py = (h, d) => HZ + (EYE - h) / d;   // where a point wx beside the road, h above it and d away is seen
+
+/** A neon tube along a path: the dark glass, and as far as it is lit its colour, its glow and a hot core. */
+function tube(c, p, colour, w, lit = 1) {
+  c.save(); c.lineCap = c.lineJoin = "round";
+  c.strokeStyle = GLASS; c.lineWidth = w; c.stroke(p);
+  if (lit > 0) {
+    c.globalAlpha *= lit;
+    c.shadowColor = colour; c.shadowBlur = w * 4; c.strokeStyle = colour; c.stroke(p);
+    c.shadowBlur = 0; c.strokeStyle = "rgba(255,255,255,.8)"; c.lineWidth = w * .34; c.stroke(p);
+  }
+  c.restore();
+}
+/** The rider's own shapes: night, with a violet edge. */
+const edged = (c, p, w) => { c.strokeStyle = VI; c.lineWidth = w; c.stroke(p); c.strokeStyle = NIGHT; c.lineWidth = w - 7; c.stroke(p); };
+/** Fewer colours: a pixel keeps its hue, and its brightness is rounded to one of `levels` steps. */
+function crush(c, levels) {
+  const d = c.getImageData(0, 0, c.canvas.width, c.canvas.height), a = d.data, q = 255 / (levels - 1);
+  for (let i = 0; i < a.length; i += 4) {
+    const m = max(a[i], a[i + 1], a[i + 2]), k = m && round(m / q) * q / m;
+    a[i] *= k; a[i + 1] *= k; a[i + 2] *= k;
+  }
+  c.putImageData(d, 0, 0);
+}
+/** A sheet the processor draws, not the graphics card: only then do its pixels read back the same on every run. */
+const soft = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h }).getContext("2d", { willReadFrequently: true });
+
+// ---- what is built once -----------------------------------------------------------------------------------------------
+let SKY, SUN, MOUNT, CAB, CRT, P, LOW, S, SHIELD, GLARE, NOSE, BAR;
+
+function build() {
+  P = soft(W, H); LOW = soft(80, 45); S = sheet();
+
+  SKY = sheet(W, HZ);
+  let g = SKY.createLinearGradient(0, 0, 0, HZ);
+  g.addColorStop(0, "#090118"); g.addColorStop(.6, "#2b0a55"); g.addColorStop(.9, "#7a1d78"); g.addColorStop(1, "#b8377f");
+  SKY.fillStyle = g; SKY.fillRect(0, 0, W, HZ);
+  for (let i = 0; i < 110; i++) { const r = rnd(i + .5, 1, 2.6); SKY.fillStyle = `rgba(255,255,255,${rnd(i, .2, .9)})`; SKY.fillRect(rnd(i + .1) * W, rnd(i + .2) ** 1.5 * 340, r, r); }
+
+  SUN = sheet(1000, 500);                                          // the half sun, cut into bands; it is drawn larger and larger
+  g = SUN.createLinearGradient(0, 0, 0, 500); g.addColorStop(0, "#ffd866"); g.addColorStop(.55, "#ff7a3d"); g.addColorStop(1, "#ff2d95");
+  SUN.fillStyle = g; SUN.beginPath(); SUN.arc(500, 500, 492, PI, 0); SUN.fill();
+  SUN.globalCompositeOperation = "destination-out";
+  for (let i = 0, y = 190; y < 500; i++, y += 56) SUN.fillRect(0, y, 1000, 8 + i * 5);
+
+  MOUNT = sheet(W, HZ);                                            // wire mountains either side of the road
+  for (const m of [[[-40, 520], [90, 430], [200, 468], [330, 350], [470, 440], [560, 480], [640, 520]], [[1290, 520], [1380, 470], [1470, 492], [1610, 372], [1720, 440], [1830, 400], [1960, 520]]]) {
+    const p = poly(m);
+    MOUNT.fillStyle = "#12032b"; MOUNT.fill(p);
+    MOUNT.strokeStyle = "rgba(255,79,216,.3)"; MOUNT.lineWidth = 1.5; MOUNT.beginPath();
+    for (let i = 1; i < m.length - 1; i++) {
+      MOUNT.moveTo(...m[i]); MOUNT.lineTo(m[i][0] + (i % 2 ? 90 : -70), HZ);
+      if (m[i + 2]) { MOUNT.moveTo(...m[i]); MOUNT.lineTo(...m[i + 2]); }
+    }
+    MOUNT.stroke();
+    tube(MOUNT, p, MG, 3);
+  }
+
+  SHIELD = new Path2D(); SHIELD.moveTo(600, 1000); SHIELD.bezierCurveTo(630, 730, 800, 650, 960, 650); SHIELD.bezierCurveTo(1120, 650, 1290, 730, 1320, 1000);
+  GLARE = new Path2D(); GLARE.moveTo(690, 880); GLARE.quadraticCurveTo(730, 740, 880, 700);
+  NOSE = new Path2D(); NOSE.moveTo(840, 960); NOSE.quadraticCurveTo(880, 800, 960, 792); NOSE.quadraticCurveTo(1040, 800, 1080, 960);
+  BAR = poly([[530, 960], [760, 938], [960, 932], [1160, 938], [1390, 960]]);
+
+  CRT = sheet(SCREEN[2], SCREEN[3]);                               // what the tube lays over its picture: lines, dark corners, a shine
+  CRT.fillStyle = "rgba(0,0,0,.3)";
+  for (let y = 0; y < SCREEN[3]; y += 4) CRT.fillRect(0, y, SCREEN[2], 2);
+  g = CRT.createRadialGradient(480, 270, 200, 480, 270, 620); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.6)");
+  CRT.fillStyle = g; CRT.fillRect(0, 0, SCREEN[2], SCREEN[3]);
+  CRT.fillStyle = "rgba(255,255,255,.055)"; CRT.fill(poly([[40, 0], [420, 0], [150, 540], [0, 540], [0, 120]]));
+
+  cabinet(CAB = sheet());
+}
+
+/** The arcade, and the cabinet in the middle of it, with its screen still dark. */
+function cabinet(c) {
+  let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0b0518"); g.addColorStop(1, "#190a33");
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  wash(c, 960, 400, 1100, "rgba(122,92,255,.2)");
+  [[40, RGB[0]], [1880, RGB[1]]].forEach(([x, rgb]) => {           // the machines next to it, playing to themselves
+    c.fillStyle = "#0e0720"; c.fillRect(x - 250, 70, 500, H);
+    wash(c, x, 330, 420, `rgba(${rgb},.16)`);
+    g = c.createLinearGradient(0, 180, 0, 480); g.addColorStop(0, `rgba(${rgb},.34)`); g.addColorStop(1, "rgba(122,92,255,.1)");
+    c.fillStyle = g; c.fillRect(x - 190, 180, 380, 300);
+    c.fillStyle = "#150a2e"; c.fill(poly([[x - 250, 560], [x + 250, 560], [x + 280, 660], [x - 280, 660]]));
+  });
+
+  c.fillStyle = "#120828"; c.fillRect(400, 0, 1120, H);            // the body
+  for (const x of [400, 1520]) tube(c, poly([[x, -20], [x, H + 20]]), MG, 4);
+  g = c.createLinearGradient(0, 24, 0, 114); g.addColorStop(0, "#3a1466"); g.addColorStop(1, "#8a2584");   // the marquee: the road it plays
+  c.fillStyle = g; c.fillRect(440, 24, 1040, 90);
+  c.save(); c.beginPath(); c.rect(440, 24, 1040, 90); c.clip();
+  c.drawImage(SUN.canvas, 960 - 84, 114 - 84, 168, 84);
+  c.strokeStyle = "rgba(53,236,255,.7)"; c.lineWidth = 2; c.beginPath();
+  for (let n = -9; n <= 9; n++) if (abs(n) > 1) { c.moveTo(960 + n * 12, 62); c.lineTo(960 + n * 150, 114); }
+  c.stroke(); c.restore();
+  tube(c, poly([[440, 24], [1480, 24], [1480, 114], [440, 114], [440, 24]]), CY, 3);
+
+  c.fillStyle = "#05020c"; c.fillRect(440, 116, 1040, 574);        // the bezel, and the glass
+  c.fillStyle = "#000"; c.beginPath(); c.roundRect(SCREEN[0] - 6, SCREEN[1] - 6, SCREEN[2] + 12, SCREEN[3] + 12, 32); c.fill();
+  c.strokeStyle = "rgba(122,92,255,.35)"; c.lineWidth = 2; c.stroke();
+
+  g = c.createLinearGradient(0, 690, 0, 860); g.addColorStop(0, "#160a30"); g.addColorStop(1, "#2a1454");   // the panel
+  c.fillStyle = g; c.fill(poly([[440, 690], [1480, 690], [1540, 860], [380, 860]]));
+  c.fillStyle = "#0a0418"; c.fillRect(380, 860, 1160, 220);
+  tube(c, poly([[380, 860], [1540, 860]]), VI, 4);
+  c.strokeStyle = GLASS; c.lineWidth = 3; c.strokeRect(850, 905, 220, 190);                               // the coin door
+  for (const x of [896, 998]) { c.save(); c.shadowColor = "#ff5a6e"; c.shadowBlur = 16; c.fillStyle = "#ff5a6e"; c.fillRect(x, 940, 26, 58); c.restore(); c.fillStyle = "#3a0c18"; c.fillRect(x + 10, 950, 6, 38); }
+
+  c.fillStyle = "#07020f"; c.beginPath(); c.ellipse(700, 792, 50, 20, 0, 0, 7); c.fill();                // the stick
+  c.lineCap = "round"; c.strokeStyle = "#8a84a8"; c.lineWidth = 9; c.beginPath(); c.moveTo(700, 790); c.lineTo(690, 730); c.stroke();
+  g = c.createRadialGradient(682, 706, 2, 689, 714, 24); g.addColorStop(0, "#ff9aa6"); g.addColorStop(.4, "#ff4a62"); g.addColorStop(1, "#8a1030");
+  c.fillStyle = g; c.beginPath(); c.arc(689, 714, 23, 0, 7); c.fill();
+  [[1170, 770, CY], [1250, 802, MG], [1330, 770, YL]].forEach(([x, y, col]) => {                           // three buttons
+    c.fillStyle = "#07020f"; c.beginPath(); c.ellipse(x, y + 5, 31, 17, 0, 0, 7); c.fill();
+    c.globalAlpha = .75; c.fillStyle = col; c.beginPath(); c.ellipse(x, y, 25, 13, 0, 0, 7); c.fill(); c.globalAlpha = 1;
+  });
+  c.fillStyle = "#07020f"; c.beginPath(); c.ellipse(BUTTON[0], BUTTON[1] + 6, 62, 32, 0, 0, 7); c.fill();   // and the one that starts the game, unlit
+  c.fillStyle = "#3a2a5c"; c.beginPath(); c.ellipse(...BUTTON, 52, 26, 0, 0, 7); c.fill();
+  c.strokeStyle = "rgba(255,255,255,.25)"; c.lineWidth = 2; c.beginPath(); c.ellipse(...BUTTON, 52, 26, 0, 0, 7); c.stroke();
+}
+
+// ---- the ride, as the rider sees it -------------------------------------------------------------------------------------
+function ride(c, T, [dx, dy]) {
+  const u = T - START, p = 2 * u + .25 * u * u, f = p % 1, r = lerp(200, 470, (u / 7.4) ** 2);   // p: grid rows gone by, faster and faster
+  c.setTransform(1, 0, 0, 1, 0, 0); c.lineCap = "butt"; c.lineJoin = "miter";
+  c.drawImage(SKY.canvas, 0, 0);
+  wash(c, 960, HZ, r * 2.2, "rgba(255,60,150,.3)");
+  c.drawImage(SUN.canvas, 960 - r, HZ - r, 2 * r, r);
+  c.drawImage(MOUNT.canvas, 0, 0);
+  c.fillStyle = "#0a0318"; c.fillRect(0, HZ, W, H - HZ);
+  let g = c.createLinearGradient(0, HZ - 14, 0, HZ + 16);
+  g.addColorStop(0, "rgba(255,155,230,0)"); g.addColorStop(.42, "#ffb4ec"); g.addColorStop(.72, "#ff7ad6"); g.addColorStop(1, "rgba(255,122,214,0)");
+  c.fillStyle = g; c.fillRect(0, HZ - 14, W, 30);
+
+  const grid = new Path2D();                                       // the grid: its rows come at us
+  for (let n = 1; n < 26; n++) for (const s of [-1, 1]) { const wx = s * (700 + 480 * n); grid.moveTo(px(wx, 14), py(0, 14)); grid.lineTo(px(wx, .4), py(0, .4)); }
+  for (let j = 1; j < 10; j++) { const y = py(0, j - f); grid.moveTo(0, y); grid.lineTo(W, y); }
+  g = c.createLinearGradient(0, HZ, 0, H);
+  g.addColorStop(0, "rgba(53,236,255,0)"); g.addColorStop(.1, "rgba(53,236,255,.1)"); g.addColorStop(.25, "rgba(53,236,255,.7)"); g.addColorStop(1, CY);
+  c.save(); c.shadowColor = CY; c.shadowBlur = 10; c.strokeStyle = g; c.lineWidth = 2.5; c.stroke(grid); c.restore();
+
+  const road = poly([[px(-700, 14), py(0, 14)], [px(700, 14), py(0, 14)], [px(700, .4), py(0, .4)], [px(-700, .4), py(0, .4)]]);
+  c.fillStyle = "rgba(9,3,24,.88)"; c.fill(road);
+  c.save(); c.clip(road); wash(c, 960, HZ, 560, "rgba(255,120,110,.3)"); c.restore();                      // the sun lies on the road
+  for (const s of [-1, 1]) { tube(c, poly([[px(s * 700, 14), py(0, 14)], [px(s * 700, 3), py(0, 3)]]), MG, 2.5); tube(c, poly([[px(s * 700, 3), py(0, 3)], [px(s * 700, .9), py(0, .9)]]), MG, 6); }
+  c.save(); c.shadowColor = YL; c.shadowBlur = 14; c.fillStyle = "#ffe9a8";
+  for (let j = 1; j < 12; j++) {                                   // the centre line
+    const a = j - f, b = max(a - .45, .5);
+    if (a < .55) continue;
+    c.globalAlpha = 1 - ramp(a, 6, 11);
+    c.fill(poly([[px(-12, a), py(0, a)], [px(12, a), py(0, a)], [px(12, b), py(0, b)], [px(-12, b), py(0, b)]]));
+  }
+  c.restore();
+
+  for (let j = 7; j > 0; j--) {                                    // gates of light over the road, every second row
+    const d = 2 * j - p % 2;
+    if (d < .6) continue;
+    c.globalAlpha = 1 - ramp(d, 9, 14);
+    tube(c, poly([[px(-900, d), py(0, d)], [px(-900, d), py(1500, d)], [px(900, d), py(1500, d)], [px(900, d), py(0, d)]]), `rgb(${RGB[(floor(p / 2) + j) % 3]})`, max(1.5, min(12, 16 / d)));
+  }
+  c.globalAlpha = 1;
+  const over = max(0, 1 - abs(1.1 - p % 2) / .3);                  // as one passes overhead its colour falls on us
+  if (over) wash(c, 960, 0, 1300, `rgba(${RGB[(floor(p / 2) + 1) % 3]},${.24 * over})`, .6);
+
+  c.translate(dx, dy);                                             // the bike under us, never quite still
+  wash(c, 960, 690, 460, "rgba(255,190,110,.2)", .3);              // the lamp's light on the road ahead
+  c.lineCap = c.lineJoin = "round";
+  c.fillStyle = "rgba(122,92,255,.1)"; c.fill(SHIELD); tube(c, SHIELD, VI, 5);
+  c.strokeStyle = "rgba(255,255,255,.16)"; c.lineWidth = 9; c.stroke(GLARE);
+  c.fillStyle = "#0b0420"; c.fill(NOSE); tube(c, NOSE, MG, 4);
+  edged(c, BAR, 30);
+  c.fillStyle = NIGHT; c.strokeStyle = VI; c.lineWidth = 3.5; c.beginPath(); c.ellipse(960, 1020, 130, 96, 0, 0, 7); c.fill(); c.stroke();   // the dial: how fast
+  const dial = (to, q = new Path2D()) => (q.arc(960, 1010, 74, PI * 1.1, PI * (1.1 + .8 * to)), q);
+  tube(c, dial(1), CY, 7, 0); tube(c, dial((2 + .5 * u) / 5.7), CY, 7);
+  for (const s of [-1, 1]) {
+    c.save(); c.translate(960, 0); c.scale(s, 1);
+    c.strokeStyle = GLASS; c.lineWidth = 7; c.stroke(poly([[-430, 968], [-585, 815]]));                    // a mirror: the city we left
+    c.save(); c.translate(-615, 780); c.rotate(-.18);
+    const m = new Path2D(); m.ellipse(0, 0, 78, 46, 0, 0, 7);
+    g = c.createLinearGradient(0, -46, 0, 46); g.addColorStop(0, "#2b0a55"); g.addColorStop(.55, "#8a2584"); g.addColorStop(.6, "#12062b"); g.addColorStop(1, "#090118");
+    c.fillStyle = g; c.fill(m);
+    for (let i = 0; i < 9; i++) { c.fillStyle = i % 2 ? MG : CY; c.fillRect(rnd(i + s, -52, 52), rnd(i + .4, -6, 4), 4, 4); }
+    tube(c, m, CY, 3.5);
+    c.restore();
+    edged(c, poly([[-470, 978], [-640, 1110]]), 86);               // an arm, and its glove on the grip
+    edged(c, poly([[-520, 972], [-415, 958]]), 58);
+    c.restore();
+  }
+}
+
+function draw(T) {
+  const u = T - START, [at, n] = STEPS.find(([at]) => T >= at) ?? STEPS[3], sway = [10 * sin(u * 1.7), 4 * sin(u * 2 * PI)];
+  ride(P, T, sway);
+  let src = P.canvas;
+  if (n > 1) {                                                     // the same picture in fewer, bigger pixels
+    LOW.canvas.width = W / n; LOW.canvas.height = H / n;
+    LOW.imageSmoothingQuality = "high"; LOW.drawImage(P.canvas, 0, 0, W / n, H / n);
+    if (n > 6) crush(LOW, n > 12 ? 5 : 7);
+    if (T >= PRESS[1] - .1) {                                      // the screen dims and asks: "Press", blinking with the beat
+      LOW.fillStyle = `rgba(6,2,16,${.6 * ramp(T, PRESS[1] - .1, PRESS[1])})`; LOW.fillRect(0, 0, 80, 45);
+      if (T >= PRESS[1] && (T - PRESS[1]) % .5 < .32) { LOW.fillStyle = MG; pixels(LOW, PRESS[0], 12, 16, 2); LOW.fillStyle = "#fff"; pixels(LOW, PRESS[0], 11, 15, 2); }
+    }
+    src = LOW.canvas;
+  }
+
+  S.setTransform(1, 0, 0, 1, 0, 0); S.imageSmoothingEnabled = false;
+  if (T < BACK) {
+    if (n > 1 && T - at < .12) {                                   // a step lands: for three frames the picture tears
+      S.fillStyle = "#000"; S.fillRect(0, 0, W, H);
+      for (let i = 0; i < 9; i++) S.drawImage(src, 0, i * src.height / 9, src.width, src.height / 9, rnd(floor(T * 24) * 9 + i, -70, 70), i * 120, W, 120);
+    } else S.drawImage(src, 0, 0, W, H);
+    spark(S, 960 + sway[0], 780 + sway[1], 9, T);                  // the lamp
+  } else {
+    const z = 2 - ease(ramp(T, BACK, BACK + .7)), k = ramp(T, 46.7, 47.1), lit = ramp(T, 47.08, 47.16), beat = 1 - 2 * T % 1;
+    S.setTransform(z, 0, 0, z, 960 * (1 - z), 260 * (1 - z));      // pulled back from the screen, which filled the frame
+    S.imageSmoothingEnabled = true; S.drawImage(CAB.canvas, 0, 0); S.imageSmoothingEnabled = false;
+    S.save(); S.beginPath(); S.roundRect(...SCREEN, 28); S.clip();
+    S.drawImage(src, ...SCREEN); S.drawImage(CRT.canvas, SCREEN[0], SCREEN[1]);
+    S.restore();
+    wash(S, 960, 700, 520, "rgba(150,90,255,.1)", .4);             // the screen's light on the panel
+    if (lit) {                                                     // the spark has landed: the button is alight
+      S.fillStyle = `rgba(255,216,138,${lit * (.55 + .45 * beat)})`; S.beginPath(); S.ellipse(BUTTON[0], BUTTON[1], 46, 22, 0, 0, 7); S.fill();
+      wash(S, ...BUTTON, 280, `rgba(255,170,80,${.3 * lit * (.5 + .5 * beat)})`, .5);
+    }
+    const sx = 960 + sway[0] / 2, sy = 520 + sway[1] / 2;          // it hops out of the picture and drops onto the button
+    spark(S, lerp(sx, BUTTON[0], k), lerp(sy, BUTTON[1] - 8, k * k) - 70 * sin(PI * k), 4.5 + 1.5 * k, T);
+  }
+
+  const hit = max(exp(-12 * u), ...STEPS.slice(0, 3).map(([at]) => T < at ? 0 : exp(-14 * (T - at))));
+  film(T, S, null, { expo: 1 + .7 * hit });
+}
+
+window.film = {
+  duration: 7.4,
+  ready: type().then(() => { build(); draw(START); }),
+  frame: t => draw(START + t),
+};
+</script>
+</body></html>

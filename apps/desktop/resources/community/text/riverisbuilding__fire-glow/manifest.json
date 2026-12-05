@@ -1,0 +1,23 @@
+{
+  "id": "riverisbuilding/fire-glow",
+  "category": "text",
+  "pack": "riverisbuilding/word-art",
+  "itemId": "text/fire-glow",
+  "name": {
+    "en": "Fire Glow",
+    "es": "Brillo de fuego",
+    "ja": "ファイアグロウ",
+    "ko": "불꽃 글로우",
+    "zh-CN": "火焰描边"
+  },
+  "about": "White letters wrapped in an orange-red glow, hot and loud. For hype moments, sport and challenges.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "variety",
+    "hot",
+    "glow"
+  ],
+  "durationMs": 0,
+  "files": []
+}

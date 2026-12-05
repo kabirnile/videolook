@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S31 标志</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S31 标志（原片 1422–1441 帧）：白底正中的 OpenAI 标志，转着落定，然后停住。
+// 技法：
+//   描出来的形状 shape.js shape('data/S31-logo.json')：原片最后一帧描成矢量路径（8 个轮廓），宽 250 px，中心 (961, 540)
+//   落定         settleAt(f)（f = 0 是原片 1421）：从转了 14.2°、0.935 大小 ease-out 转回 0°、1.0，用 14 帧，然后停住
+import { stage, frameOf, PAPER } from './lib/core.js';
+import { shape, settleAt } from './lib/shape.js';
+
+const FIRST = 1422, LAST = 1441;
+const MARK = 1421;                      // 落定的第 0 帧（原片，S30 的最后一帧）
+
+const s = stage();
+let mark;
+const ready = shape('data/S31-logo.json').then((m) => { mark = m; });
+
+window.film = {
+  duration: (LAST - FIRST + 1) / 24,
+  ready,
+  frame(t) {
+    const k = FIRST + Math.min(frameOf(t), LAST - FIRST);
+    const [scale, turn] = settleAt(k - MARK);
+    mark.draw(s.begin(PAPER), { scale, turn });
+  },
+};
+</script>
+</body>
+</html>

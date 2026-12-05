@@ -1,0 +1,222 @@
+{
+  "version": 2,
+  "kind": "group",
+  "clips": [
+    {
+      "track": 0,
+      "at": 0.3,
+      "clip": {
+        "src": "stamp-title.html",
+        "time": [
+          0,
+          2.7
+        ],
+        "size": {
+          "w": 1400,
+          "h": 800
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.5,\"y\":0.5,\"fit\":0.66}",
+          "data-props": "[{\"name\":\"Title\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Day\",\"type\":\"text\",\"at\":\".t2\"},{\"name\":\"Stamp\",\"type\":\"text\",\"at\":\".t3\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "Summer Journal"
+          },
+          {
+            "at": ".t2",
+            "text": "DAY 01 · THE COAST"
+          },
+          {
+            "at": ".t3",
+            "text": "TRAVEL DIARY"
+          }
+        ]
+      }
+    },
+    {
+      "track": 0,
+      "at": 3.6,
+      "clip": {
+        "src": "place-tag.html",
+        "time": [
+          0,
+          2.3
+        ],
+        "size": {
+          "w": 1200,
+          "h": 300
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.3,\"y\":0.84,\"fit\":0.24}",
+          "data-props": "[{\"name\":\"Place\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Note\",\"type\":\"text\",\"at\":\".t2\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "Alpine Lake Trail"
+          },
+          {
+            "at": ".t2",
+            "text": "DAY 03 · 46.5° N"
+          }
+        ]
+      }
+    },
+    {
+      "track": 0,
+      "at": 6.6,
+      "clip": {
+        "src": "place-tag.html",
+        "time": [
+          0,
+          2.3
+        ],
+        "size": {
+          "w": 1200,
+          "h": 300
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.3,\"y\":0.84,\"fit\":0.24}",
+          "data-props": "[{\"name\":\"Place\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Note\",\"type\":\"text\",\"at\":\".t2\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "Old Town at Dusk"
+          },
+          {
+            "at": ".t2",
+            "text": "DAY 05 · EVENING WALK"
+          }
+        ]
+      }
+    },
+    {
+      "track": 0,
+      "at": 9.5,
+      "clip": {
+        "src": "end-card.html",
+        "time": [
+          0,
+          2.5
+        ],
+        "size": {
+          "w": 1500,
+          "h": 600
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.5,\"y\":0.5,\"fit\":0.48}",
+          "data-props": "[{\"name\":\"Line\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Next stop\",\"type\":\"text\",\"at\":\".t2\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "To be continued…"
+          },
+          {
+            "at": ".t2",
+            "text": "NEXT STOP · KYOTO"
+          },
+          {
+            "fade": [
+              0,
+              0.4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 2.8,
+      "clip": {
+        "src": "flash.html",
+        "time": [
+          0,
+          0.8
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 5.75,
+      "clip": {
+        "src": "route.html",
+        "time": [
+          0,
+          0.9
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 8.8,
+      "clip": {
+        "src": "flash.html",
+        "time": [
+          0,
+          0.8
+        ]
+      }
+    },
+    {
+      "track": 3,
+      "at": 0,
+      "clip": {
+        "src": "example-1.jpg",
+        "time": [
+          0,
+          3.2
+        ],
+        "style": "object-fit: cover"
+      }
+    },
+    {
+      "track": 3,
+      "at": 3.2,
+      "clip": {
+        "src": "example-2.jpg",
+        "time": [
+          0,
+          3
+        ],
+        "style": "object-fit: cover"
+      }
+    },
+    {
+      "track": 3,
+      "at": 6.2,
+      "clip": {
+        "src": "example-3.jpg",
+        "time": [
+          0,
+          3
+        ],
+        "style": "object-fit: cover"
+      }
+    },
+    {
+      "track": 3,
+      "at": 9.2,
+      "clip": {
+        "src": "example-4.jpg",
+        "time": [
+          0,
+          2.8
+        ],
+        "style": "object-fit: cover",
+        "overrides": [
+          {
+            "fade": [
+              0,
+              0.5
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "durationMs": 12000
+}

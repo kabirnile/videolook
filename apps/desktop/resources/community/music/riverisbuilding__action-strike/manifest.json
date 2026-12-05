@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/action-strike",
+  "category": "music",
+  "pack": "riverisbuilding/music",
+  "itemId": "music/action-strike",
+  "name": {
+    "en": "Action Strike",
+    "es": "Ataque de acción",
+    "ja": "アクション・ストライク",
+    "ko": "액션 스트라이크",
+    "zh-CN": "行动出击"
+  },
+  "about": "A driving action track for sport, games and fast edits.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "action",
+    "driving",
+    "intense"
+  ],
+  "durationMs": 133604,
+  "files": [
+    "community-music-action-strike.m4a",
+    "waves/community-music-action-strike.png"
+  ]
+}

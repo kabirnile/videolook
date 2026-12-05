@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/heartbeat",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/heartbeat",
+  "name": {
+    "en": "Heartbeat",
+    "es": "Latido",
+    "ja": "心臓の鼓動",
+    "ko": "심장 박동",
+    "zh-CN": "心跳"
+  },
+  "about": "A steady heartbeat for suspense, fear or a close moment.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "heartbeat",
+    "tension",
+    "body"
+  ],
+  "durationMs": 8600,
+  "files": [
+    "community-sound-heartbeat.m4a",
+    "waves/community-sound-heartbeat.png"
+  ]
+}

@@ -1,0 +1,157 @@
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("../assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("../assets/fonts/NotoSerifSC-VF.ttf") format("truetype");
+  font-weight: 200 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("../assets/fonts/Geist.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+/* ---- one type scale, one colour grammar, one motion language ---- */
+:root {
+  /* colour: two accents (data only), five neutrals (everything else) */
+  --navy-900: #050B14;
+  --navy-800: #091422;
+  --navy-700: #0D1E33;
+  --navy-600: #14304C;
+  --warm: #F3D8AC;
+  --warm-2: #E8B77A;
+  --paper: #F2EDE3;
+  --paper-2: #E6DECE;
+  --ink: #1A1E24;
+  --ink-2: #3C4249;
+  --sub: #565B62;
+  --faint: #7A766D;
+  --hair: #D8D0BF;
+  /* data colours — they mean A / B / C, nothing else */
+  --blue: #2F5F8E;
+  --blue-2: #5C8BB6;
+  --orange: #CE4E2B;
+  --slate: #4B5057;
+  /* on dark */
+  --ink-light: #F2EDE3;
+  --sub-light: #A9B6C6;
+
+  /* type scale — every size in the film is one of these */
+  --t-kicker: 20px;
+  --t-label: 24px;
+  --t-body: 30px;
+  --t-lead: 40px;
+  --t-h3: 44px;
+  --t-h2: 64px;
+  --t-h1: 88px;
+  --t-stat: 120px;
+  --t-hero: 152px;
+
+  --lh-tight: 1.18;
+  --lh-body: 1.7;
+
+  /* spacing: 8px baseline, 120px outer margin, 12 columns of 1680 */
+  --space: 8px;
+  --margin: 120px;
+  --content: 1680px;
+
+  /* motion: Premium — one out curve, one in-out curve, 0.4s base unit */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: transparent;
+}
+
+body {
+  font-family: "Noto Sans SC", sans-serif;
+  color: var(--ink);
+  font-feature-settings: "palt" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+
+canvas.bg {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  display: block;
+}
+
+.abs { position: absolute; }
+
+.serif { font-family: "Noto Serif SC", serif; }
+.mono { font-family: "Geist", "Noto Sans SC", sans-serif; font-feature-settings: "tnum" 1; }
+
+.kicker {
+  font-size: var(--t-kicker);
+  letter-spacing: 0.14em;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--sub);
+}
+
+.hair { background: var(--hair); height: 1px; }
+
+/* ---- the paper plate, shared so every light shot is the same material ---- */
+
+.paper {
+  position: absolute;
+  inset: 0;
+  background-color: var(--paper);
+  background-image: radial-gradient(120% 92% at 28% -4%, #F9F4EA 0%, #F2EDE3 44%, #E8E1D1 100%);
+  background-position: 0% 0%;
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: .3;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.2'/></svg>");
+}
+
+/* ---- the header, the same on light and dark shots, light-on-dark variant ---- */
+
+.hdr {
+  position: absolute;
+  left: var(--margin);
+  right: var(--margin);
+  top: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.hdr .kicker { color: var(--sub); }
+.hdr.on-dark .kicker { color: var(--sub-light); }
+.hdr-rule {
+  position: absolute;
+  left: var(--margin);
+  top: 104px;
+  width: var(--content);
+  height: 1px;
+  background: var(--hair);
+}
+.hdr-rule.on-dark { background: rgba(214, 228, 244, .26); }

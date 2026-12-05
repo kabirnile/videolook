@@ -1,0 +1,25 @@
+{
+  "version": "0.3.0",
+  "kind": "style",
+  "icon": "layers",
+  "category": "picture",
+  "difficulty": 1,
+  "ease": 5,
+  "cost": "free",
+  "requires": [
+    "film"
+  ],
+  "title": {
+    "zh-CN": "相框出场",
+    "en": "Photo frames"
+  },
+  "summary": {
+    "zh-CN": "斜放的奶油色相框和它的出场音一起出现：人身边是短音，拼贴是呼啸加落地快门。",
+    "en": "Tilted cream frames and their entrance sounds, together: a short tone beside a person, a whoosh and a shutter in a collage."
+  },
+  "details": {
+    "zh-CN": "适合：口播旁边要相框、拍立得、斜着拼几张实拍的时候。\n一次出场是一张相框加上它那一声。人身边：相框滑入，同时按顺序用 price、moq、lead、quality、inspection。拼贴：主画面换时呼啸 whoosh-short，旁边相框落地时快门 camera-shutter。没有对应画面的格子留空。",
+    "en": "Best for: a talking-head shot that needs polaroid frames of real footage beside the person.\nWhat it does: one entrance is a tilted cream frame plus its sound. Beside a person the frame slides in on price, moq, lead, quality, then inspection. In a collage the picture change is a whoosh and each side frame lands on a shutter. A slot with no picture stays empty."
+  },
+  "cover": "openfilm-cover-1667bd6e-ee75-4f38-93ff-eb82faad87fe.png"
+}

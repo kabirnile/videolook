@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/clock-tick",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/clock-tick",
+  "name": {
+    "en": "Clock Ticking",
+    "es": "Reloj",
+    "ja": "時計の音",
+    "ko": "시계 째깍",
+    "zh-CN": "钟表滴答"
+  },
+  "about": "A clock ticking, for waiting, a deadline or time passing.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "clock",
+    "tick",
+    "time"
+  ],
+  "durationMs": 8300,
+  "files": [
+    "community-sound-clock-tick.m4a",
+    "waves/community-sound-clock-tick.png"
+  ]
+}

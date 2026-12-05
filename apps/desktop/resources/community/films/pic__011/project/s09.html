@@ -1,0 +1,148 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<link rel="stylesheet" href="lib/base.css">
+<style>
+  body { background:#F2EDE3; }
+  .k { font-size:var(--t-kicker); letter-spacing:.14em; color:var(--sub); font-weight:500; line-height:1; }
+  .ttl { font-family:"Noto Serif SC"; font-weight:600; font-size:var(--t-h2); color:var(--ink); letter-spacing:.02em; line-height:1.2; }
+  .num { font-family:"Geist"; font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
+  .stat { font-size:var(--t-label); color:var(--ink-2); letter-spacing:.02em; }
+  .plab { font-family:"Noto Serif SC"; font-weight:600; font-size:var(--t-lead); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="paper"></div>
+  <div class="grain"></div>
+
+  <div class="rule" style="left:120px; top:104px; width:1680px; opacity:0" id="rule"></div>
+  <div class="k" style="position:absolute; left:120px; top:70px" id="k1">实验 02 · 结果</div>
+  <div class="k" style="position:absolute; right:120px; top:70px; text-align:right" id="k2">同一批顾客，两种排法</div>
+
+  <div class="ttl" id="ttl" style="position:absolute; left:120px; top:136px; width:800px; opacity:0">独立排队，和一条队</div>
+
+  <div style="position:absolute; right:120px; top:146px; text-align:right; opacity:0" id="gainbox">
+    <div class="stat" style="font-size:20px; color:var(--sub); letter-spacing:.14em">平均等待</div>
+    <div class="num" id="gain" style="font-size:var(--t-h1); line-height:1.05; color:var(--orange); opacity:0">−0%</div>
+  </div>
+
+  <div style="position:absolute; left:120px; top:300px; width:760px">
+    <div class="plab" style="color:var(--blue)">各自排队</div>
+    <div style="margin-top:10px; display:flex; align-items:flex-end; gap:14px">
+      <div class="num" id="m1" style="font-size:var(--t-stat); line-height:1; color:var(--ink)">0.00</div>
+      <div class="stat" style="padding-bottom:16px">分钟 / 人</div>
+    </div>
+  </div>
+
+  <div style="position:absolute; left:1040px; top:300px; width:760px">
+    <div class="plab" style="color:var(--orange)">哪空去哪</div>
+    <div style="margin-top:10px; display:flex; align-items:flex-end; gap:14px">
+      <div class="num" id="m2" style="font-size:var(--t-stat); line-height:1; color:var(--ink)">0.00</div>
+      <div class="stat" style="padding-bottom:16px">分钟 / 人</div>
+    </div>
+  </div>
+
+  <canvas id="cv" width="1920" height="1080" style="position:absolute; inset:0"></canvas>
+
+  <div class="stat" id="s1" style="position:absolute; left:120px; top:824px; opacity:0">P90 · 3.6 分钟　　等了 3 分钟以上 · 14%</div>
+  <div class="stat" id="s2" style="position:absolute; left:1040px; top:824px; opacity:0">P90 · 2.6 分钟　　等了 3 分钟以上 · 6.5%</div>
+
+  <div class="stat" id="note" style="position:absolute; left:120px; top:864px; color:var(--faint); font-size:20px; letter-spacing:.02em; opacity:0">
+    简化模型：3 个窗口 · 顾客选最短的一队 · 泊松到达 2.4 人/分 · 平均服务 1.0 分 · 2800 位顾客 · 固定随机种子
+  </div>
+</div>
+<script type="module">
+import { fontsReady, S, io, lerp, easeOut, clamp01, rise, yIn, breath } from "./lib/util.js";
+
+const ctx = document.getElementById("cv").getContext("2d");
+const BINS = [0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10,10.5,11,11.5,12];
+const HI = [1400,285,255,211,149,109,93,82,61,59,28,25,17,7,10,2,4,3,0,0,0,0,0,0];
+const HS = [1480,336,262,258,153,129,79,52,23,16,6,3,3,0,0,0,0,0,0,0,0,0,0,0];
+const MAX = 1480;
+const PW = 720, PH = 232;
+const PX = [120, 1040];
+const PY = 744;
+
+function hist(x0, counts, col, t0, now, hiTail) {
+  const bw = PW / counts.length;
+  const grow = easeOut(S(now, t0, t0 + 1.05));
+  for (let i = 0; i < counts.length; i++) {
+    const u = easeOut(clamp01((grow - i * 0.018) / 0.75));
+    const h = (counts[i] / MAX) * PH * u;
+    if (h < 0.4) continue;
+    const tail = BINS[i] >= 3;
+    ctx.fillStyle = (hiTail && tail) ? "rgba(34,69,106,0.95)" : col;
+    ctx.fillRect(x0 + i * bw, PY - h, bw - 2.4, h);
+  }
+  // baseline
+  ctx.fillStyle = "rgba(42,46,51,0.55)";
+  ctx.fillRect(x0, PY + 0.5, PW, 1);
+  // x labels
+  ctx.fillStyle = "rgba(88,92,98,0.92)";
+  ctx.font = "500 18px Geist";
+  for (const v of [0, 3, 6, 9, 12]) {
+    const x = x0 + (v / 12) * PW;
+    ctx.fillText(v === 12 ? "12 分" : String(v), x - (v === 12 ? 22 : 4), PY + 25);
+  }
+  ctx.fillStyle = "rgba(88,92,98,0.88)";
+  ctx.font = "400 18px 'Noto Sans SC'";
+  ctx.fillText("每人等待时长", x0, PY + 52);
+}
+
+function meanLine(x0, mean, col, t0, now) {
+  const u = easeOut(S(now, t0, t0 + 0.8));
+  if (u <= 0) return;
+  const x = x0 + (Math.min(mean, 12) / 12) * PW;
+  ctx.strokeStyle = col;
+  ctx.lineWidth = 1.6;
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(x, PY + 4); ctx.lineTo(x, PY - PH * 0.92 * u); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = col;
+  ctx.font = "500 18px 'Noto Sans SC'";
+  ctx.fillText("平均", x + 8, PY - PH * 0.92 * u + 4);
+}
+
+function frame(t) {
+  ctx.clearRect(0, 0, 1920, 1080);
+
+  document.getElementById("k1").style.opacity = 1;
+  document.getElementById("k2").style.opacity = 1;
+  document.getElementById("rule").style.opacity = 1;
+  const ttl = document.getElementById("ttl");
+  ttl.style.opacity = 1;
+
+  document.querySelector(".paper").style.backgroundPosition =
+    `${(-1.7 - 1.1 * breath(t, 18)).toFixed(2)}% ${(-1.0 * breath(t, 24)).toFixed(2)}%`;
+
+  const cu = easeOut(S(t, 0.30, 1.00));
+  document.getElementById("m1").textContent = (1.200 * cu).toFixed(2);
+  document.getElementById("m2").textContent = (0.894 * cu).toFixed(2);
+  const g = rise(t, 1.42, 0);
+  const gain = document.getElementById("gain");
+  gain.style.opacity = g;
+  gain.textContent = "−" + (25.5 * g).toFixed(1) + "%";
+  const gb = document.getElementById("gainbox");
+  gb.style.opacity = rise(t, 1.36, 0);
+  gb.style.transform = yIn(rise(t, 1.36, 0), 14);
+
+  const b1 = S(t, 1.15, 2.3), b2 = S(t, 1.35, 2.5);
+  if (b1 > 0) hist(PX[0], HI, "rgba(47,95,142,0.78)", 1.15, t, S(t, 4.9, 5.6) > 0.5);
+  if (b2 > 0) hist(PX[1], HS, "rgba(206,78,43,0.82)", 1.35, t, false);
+  meanLine(PX[0], 1.200, "#2F5F8E", 2.6, t);
+  meanLine(PX[1], 0.894, "#CE4E2B", 2.7, t);
+
+  document.getElementById("s1").style.opacity = rise(t, 3.38, 0);
+  document.getElementById("s2").style.opacity = rise(t, 3.38, 1);
+  const nu = rise(t, 4.2, 0);
+  document.getElementById("note").style.opacity = nu * 0.95;
+  document.getElementById("note").style.transform = yIn(nu, 10);
+}
+
+window.film = { frame, duration: 7.9, ready: fontsReady() };
+</script>
+</body>
+</html>

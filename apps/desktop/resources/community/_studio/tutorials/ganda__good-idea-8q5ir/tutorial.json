@@ -1,0 +1,40 @@
+{
+  "owner": "ganda",
+  "name": "good-idea-8q5ir",
+  "version": 1,
+  "title": "good idea",
+  "about": "Something i was thinking about is a feature that makes it so the user can get ai to look at all its projects and then make a txt list of all the videos already made so no repeat videos are made",
+  "language": "en",
+  "tags": [],
+  "license": "CC0-1.0",
+  "body": "Something i was thinking about is a feature that makes it so the user can get ai to look at all its projects and then make a txt list of all the videos already made so no repeat videos are made",
+  "doc": {
+    "v": 1,
+    "blocks": [
+      {
+        "id": "f3da04aa-c245-4dde-afa6-c0c304e10aae",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "Something i was thinking about is a feature that makes it so the user can get ai to look at all its projects and then make a txt list of all the videos already made so no repeat videos are made",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "type": "discussion",
+  "languages": [
+    "en"
+  ],
+  "cover": "",
+  "pictures": [],
+  "at": "2026-12-01T21:09:09.643Z"
+}

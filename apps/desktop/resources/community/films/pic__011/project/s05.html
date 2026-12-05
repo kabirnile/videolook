@@ -1,0 +1,159 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<link rel="stylesheet" href="lib/base.css">
+<style>
+  body { background:#F2EDE3; }
+  .k { font-size:var(--t-kicker); letter-spacing:.14em; color:var(--sub); font-weight:500; line-height:1; }
+  .rule { position:absolute; background:var(--hair); height:1px; }
+  .ser { font-family:"Noto Serif SC"; font-weight:600; color:var(--ink); letter-spacing:.02em; }
+  .col { position:absolute; bottom:260px; width:148px; border-radius:2px 2px 0 0; }
+  .clab { position:absolute; font-family:"Noto Serif SC"; font-weight:600; font-size:var(--t-h3); }
+  .frac { position:absolute; font-family:"Geist"; font-size:var(--t-label); color:var(--sub); }
+  .big { font-family:"Geist"; font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="paper"></div>
+  <div class="grain"></div>
+  <div class="rule" style="left:120px; top:104px; width:1680px"></div>
+  <div class="k" style="position:absolute; left:120px; top:70px">实验 01 · 读法</div>
+  <div class="k" style="position:absolute; right:120px; top:70px">一万次里，谁先动</div>
+
+  <svg width="1920" height="1080" style="position:absolute; inset:0">
+    <g id="brk"></g>
+  </svg>
+
+  <div id="cols" style="position:absolute; inset:0"></div>
+
+  <div id="t1" class="ser" style="position:absolute; left:840px; top:248px; width:920px; font-size:var(--t-body); font-weight:400; color:var(--sub); letter-spacing:.04em; opacity:0">
+    听起来，换过去好像更有希望。
+  </div>
+  <div id="t2" class="ser" style="position:absolute; left:840px; top:304px; width:920px; font-size:var(--t-h1); line-height:1.18; opacity:0">
+    先别急。
+  </div>
+  <div id="t3" class="ser" style="position:absolute; left:840px; top:452px; width:920px; font-size:var(--t-lead); line-height:1.65; font-weight:500; opacity:0">
+    三分之二，说的是<b style="font-weight:700; color:var(--ink)">另外两条</b>里，<br>至少有一条先动。
+  </div>
+  <div id="t4" class="ser" style="position:absolute; left:840px; top:620px; width:920px; font-size:var(--t-lead); line-height:1.65; font-weight:500; opacity:0">
+    不是<b style="font-weight:700; color:var(--ink)">随便挑一条</b>，就能更快。
+  </div>
+  <div id="frac1" class="big" style="position:absolute; left:840px; top:730px; font-size:var(--t-stat); color:var(--ink); opacity:0">1/3</div>
+</div>
+<script type="module">
+import { fontsReady, S, clamp01, easeOut, io, lerp, easeIn, rise, yIn, breath, el } from "./lib/util.js";
+
+const L = [
+  { id: "A", c: "var(--blue)", x: 120 },
+  { id: "B", c: "var(--orange)", x: 298 },
+  { id: "C", c: "var(--slate)", x: 476 },
+];
+const colsEl = document.getElementById("cols");
+const cols = L.map((l, i) => {
+  const c = document.createElement("div");
+  c.className = "col";
+  c.style.background = l.c;
+  c.style.left = l.x + "px";
+  colsEl.appendChild(c);
+  const lab = document.createElement("div");
+  lab.className = "clab";
+  lab.textContent = l.id;
+  lab.style.color = l.c;
+  lab.style.left = (l.x + 8) + "px";
+  colsEl.appendChild(lab);
+  const f = document.createElement("div");
+  f.className = "frac";
+  f.textContent = "1/3";
+  f.style.left = (l.x + 8) + "px";
+  colsEl.appendChild(f);
+  return { c, lab, f };
+});
+
+const t1 = document.getElementById("t1");
+const t2 = document.getElementById("t2");
+const t3 = document.getElementById("t3");
+const t4 = document.getElementById("t4");
+const frac1 = document.getElementById("frac1");
+const brk = document.getElementById("brk");
+
+const TOP = 260; // css bottom for columns
+
+function frame(t) {
+  // columns rise: one gesture, 70ms between them, not a metronome
+  const grow = io(S(t, 0, 0.48));
+  // the pick of one lane
+  const pick = io(S(t, 6.15, 7.15));
+  // bracket appears with the correction
+  const bshow = easeOut(S(t, 3.4, 4.15));
+
+  document.querySelector(".paper").style.backgroundPosition =
+    `${(-1.8 - 1.1 * breath(t, 17)).toFixed(2)}% ${(-1.2 * breath(t, 23)).toFixed(2)}%`;
+
+  L.forEach((l, i) => {
+    const o = cols[i];
+    const isPicked = i === 1;
+    const gapAt = [0, 0.055, 0.13][i];
+    const h = 470 * clamp01((grow - gapAt) / 0.72);
+    const lift = isPicked ? pick * 54 : 0;
+    o.c.style.height = Math.max(0, h) + "px";
+    o.c.style.bottom = (TOP + lift) + "px";
+    o.c.style.opacity = (1 - (isPicked ? 0 : pick * 0.62));
+    o.c.style.transform = `scaleX(${isPicked ? 1 + 0.06 * pick : 1})`;
+    o.lab.style.bottom = (TOP - 56 + lift) + "px";
+    o.lab.style.opacity = grow * (1 - (isPicked ? 0 : pick * 0.55));
+    o.f.style.bottom = (TOP - 92 + lift) + "px";
+    o.f.style.opacity = grow * (1 - (isPicked ? 0 : pick * 0.55));
+  });
+
+  // the argument arrives as three beats, and the old line steps back
+  t1.style.opacity = 1 - easeIn(S(t, 2.55, 2.85));
+
+  const t2u = rise(t, 2.28, 0);
+  t2.style.opacity = t2u;
+  t2.style.transform = yIn(t2u, 22);
+
+  const t3u = rise(t, 3.95, 0);
+  t3.style.opacity = t3u * (1 - 0.55 * easeIn(S(t, 6.0, 6.35)));
+  t3.style.transform = yIn(t3u, 16);
+
+  const t4u = rise(t, 6.52, 0);
+  t4.style.opacity = t4u;
+  t4.style.transform = yIn(t4u, 16);
+
+  const f1 = rise(t, 7.2, 0);
+  frac1.style.opacity = f1;
+  frac1.style.transform = yIn(f1, 18);
+
+  brk.innerHTML = "";
+  if (bshow > 0.01) {
+    const x0 = L[1].x - 12, x1 = L[2].x + 148 + 12;
+    const y = 302;
+    const ns = "http://www.w3.org/2000/svg";
+    const p = document.createElementNS(ns, "path");
+    const mid = lerp(x0, x1, 0.5);
+    const half = (x1 - x0) / 2 * bshow;
+    p.setAttribute("d", `M${mid - half} ${y} H${mid + half} M${x0} ${y} V${y + 10} M${x1} ${y} V${y + 10}`);
+    p.setAttribute("stroke", "#2A2E33");
+    p.setAttribute("stroke-width", 2);
+    p.setAttribute("fill", "none");
+    p.setAttribute("opacity", bshow);
+    brk.appendChild(p);
+    const tx = document.createElementNS(ns, "text");
+    tx.setAttribute("x", mid);
+    tx.setAttribute("y", y - 24);    tx.setAttribute("text-anchor", "middle");
+    tx.setAttribute("font-family", "Geist");
+    tx.setAttribute("font-size", "44");
+    tx.setAttribute("fill", "#1A1E24");
+    tx.setAttribute("opacity", bshow);
+    tx.textContent = "2/3";
+    brk.appendChild(tx);
+  }
+}
+
+window.film = { frame, duration: 9.1, ready: fontsReady() };
+</script>
+</body>
+</html>

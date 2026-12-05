@@ -1,0 +1,31 @@
+{
+  "id": "riverisbuilding/dip-to-black",
+  "category": "transitions",
+  "pack": "riverisbuilding/transitions",
+  "itemId": "transition/dip-to-black",
+  "name": {
+    "en": "Dip to Black",
+    "es": "Fundido a negro",
+    "ja": "暗転",
+    "ko": "블랙 전환",
+    "zh-CN": "闪黑"
+  },
+  "about": "The edges darken first, then the frame dips to black over the cut and opens again from the middle. For a pause, a change of time or place.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "black",
+    "fade",
+    "dip",
+    "vignette",
+    "calm",
+    "transition"
+  ],
+  "durationMs": 1000,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

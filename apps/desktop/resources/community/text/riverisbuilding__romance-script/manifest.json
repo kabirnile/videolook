@@ -1,0 +1,23 @@
+{
+  "id": "riverisbuilding/romance-script",
+  "category": "text",
+  "pack": "riverisbuilding/word-art",
+  "itemId": "text/romance-script",
+  "name": {
+    "en": "Romance",
+    "es": "Romance",
+    "ja": "ロマンス",
+    "ko": "로맨스",
+    "zh-CN": "浪漫柔光"
+  },
+  "about": "Soft pink serif with a warm glow. For love stories, weddings and gentle moments.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "romance",
+    "soft",
+    "wedding"
+  ],
+  "durationMs": 0,
+  "files": []
+}

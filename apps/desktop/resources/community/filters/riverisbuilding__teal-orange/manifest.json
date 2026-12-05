@@ -1,0 +1,25 @@
+{
+  "id": "riverisbuilding/teal-orange",
+  "category": "filters",
+  "pack": "riverisbuilding/filters",
+  "itemId": "filter/teal-orange",
+  "name": {
+    "en": "Teal & Orange",
+    "es": "Verde azulado y naranja",
+    "ja": "ティール＆オレンジ",
+    "ko": "틸 앤 오렌지",
+    "zh-CN": "青橙大片"
+  },
+  "about": "Warm skin and highlights against teal shadows, the blockbuster look. For trailers, travel and action.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "cinematic",
+    "teal-orange",
+    "blockbuster"
+  ],
+  "durationMs": 0,
+  "files": [
+    "sample.jpg"
+  ]
+}

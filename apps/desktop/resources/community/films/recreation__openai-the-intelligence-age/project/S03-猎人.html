@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S03 猎人</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S03 猎人（原片 150–221 帧，6.25–9.2 秒）：两个猎人，像素画，一个像素一个点，白纸黑点。
+// 技法：
+//   部件合拢 assemble()（ASSEMBLE，量的）：开头 3 帧（150–152）接着 S02 的合拢，点落定成矛手
+//   像素画   sheet('data/S03-hunters')：手绘逐帧动画（左边蹲伏、跳，右边举矛、投掷），每帧一张 100×62 格；
+//            网格横 20.40、竖 18.74，点 r 8.25；每帧带自己的网格：153–171 帧从 1.69 倍拉回 1 倍，之后横着跟拍
+import { stage, dots, frameOf, INK, PAPER } from './lib/core.js';
+import { sheet } from './lib/sprite.js';
+import { assemble } from './lib/flight.js';
+
+// 第 147 帧 S02 分裂完的八个点 [x, y, r]（量的）
+const CELLS = [[750.4, 410.8, 43.8], [1100.8, 410.7, 41.3], [900.4, 457.2, 43.6], [1166.0, 505.8, 47.2],
+  [863.8, 632.3, 42.9], [1049.3, 689.0, 44.1], [711.0, 740.7, 46.1], [1185.2, 745.3, 46.4]];
+
+// 合拢后这八个点各自变成矛手的哪一颗：它们在 153 帧被跟到的位置（量的）
+const FOLLOW = [[827, 586], [999, 585], [896, 649], [1102, 585], [896, 680], [930, 712], [896, 744], [930, 743]];
+
+const s = stage();
+let art, arrive;
+const ready = sheet('data/S03-hunters').then((sp) => { art = sp; arrive = assemble(sp.dots(0), { seeds: CELLS, follow: FOLLOW, cx: 1040, split: 640 }); });
+
+window.film = {
+  duration: 72 / 24,
+  ready,
+  frame(t) {
+    const k = frameOf(t), ctx = s.begin(PAPER);
+    dots(ctx, k < 3 ? arrive(3 + k) : art.dots(k - 3), INK);
+  },
+};
+</script>
+</body>
+</html>

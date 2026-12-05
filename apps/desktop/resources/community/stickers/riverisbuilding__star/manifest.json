@@ -1,0 +1,27 @@
+{
+  "id": "riverisbuilding/star",
+  "category": "stickers",
+  "pack": "riverisbuilding/stickers",
+  "itemId": "sticker/star",
+  "name": {
+    "en": "Smiling Star",
+    "es": "Estrella sonriente",
+    "ja": "にっこり星",
+    "ko": "웃는 별",
+    "zh-CN": "微笑星星"
+  },
+  "about": "A smiling yellow star with rosy cheeks. For praise, highlights and good news.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "star",
+    "cute",
+    "praise"
+  ],
+  "durationMs": 3000,
+  "files": [
+    "files/sticker.html",
+    "files/sticker.png",
+    "saved.json"
+  ]
+}

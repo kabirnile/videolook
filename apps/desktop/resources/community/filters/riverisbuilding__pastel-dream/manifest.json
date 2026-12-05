@@ -1,0 +1,25 @@
+{
+  "id": "riverisbuilding/pastel-dream",
+  "category": "filters",
+  "pack": "riverisbuilding/filters",
+  "itemId": "filter/pastel-dream",
+  "name": {
+    "en": "Pastel Dream",
+    "es": "Sueño pastel",
+    "ja": "パステルドリーム",
+    "ko": "파스텔 드림",
+    "zh-CN": "粉彩梦境"
+  },
+  "about": "Soft pastel colour with lifted blacks and a rosy touch. For dreamy, cute and romantic edits.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "pastel",
+    "dreamy",
+    "soft"
+  ],
+  "durationMs": 0,
+  "files": [
+    "sample.jpg"
+  ]
+}

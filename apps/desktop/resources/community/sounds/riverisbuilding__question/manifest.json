@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/question",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/question",
+  "name": {
+    "en": "Question",
+    "es": "Pregunta",
+    "ja": "疑問",
+    "ko": "물음",
+    "zh-CN": "疑问"
+  },
+  "about": "A curious little tone for a question or a moment of doubt.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "question",
+    "curious",
+    "ui"
+  ],
+  "durationMs": 338,
+  "files": [
+    "community-sound-question.m4a",
+    "waves/community-sound-question.png"
+  ]
+}

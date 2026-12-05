@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/page-turn",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/page-turn",
+  "name": {
+    "en": "Page Turn",
+    "es": "Pasar página",
+    "ja": "ページめくり",
+    "ko": "페이지 넘김",
+    "zh-CN": "翻页"
+  },
+  "about": "A big page turning, for a book, a chapter or the next part.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "page",
+    "paper",
+    "book"
+  ],
+  "durationMs": 1745,
+  "files": [
+    "community-sound-page-turn.m4a",
+    "waves/community-sound-page-turn.png"
+  ]
+}

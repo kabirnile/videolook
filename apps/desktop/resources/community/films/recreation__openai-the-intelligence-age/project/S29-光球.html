@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S29 光球</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S29 光球（原片 1326–1370 帧）：白底正中 ChatGPT 的光球，全片唯一的颜色。长到 r 180 后停住，云在里面慢慢飘。
+// 技法：
+//   光球     orb.js orb(ctx, f)（f = 0 是原片 1324）：上半浅青、中线以下深蓝的天空，中线上方一条软白云带（分形噪声毛边）
+//   长大     orbRadius(f)：ease-out 长到 r 180.35（原片 1350）后停住
+//   云       先凹成 V（1336），再慢慢平成波纹
+import { stage, frameOf, PAPER } from './lib/core.js';
+import { orb } from './lib/orb.js';
+
+const FIRST = 1326, LAST = 1370;
+const ORB = 1324;                       // 光球的第 0 帧（原片）
+
+const s = stage();
+
+window.film = {
+  duration: (LAST - FIRST + 1) / 24,
+  frame(t) {
+    const k = FIRST + Math.min(frameOf(t), LAST - FIRST);
+    orb(s.begin(PAPER), k - ORB);
+  },
+};
+</script>
+</body>
+</html>

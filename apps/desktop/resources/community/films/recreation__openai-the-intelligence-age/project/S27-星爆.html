@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S27 星爆</title>
+<link rel="stylesheet" href="lib/page.css">
+<style>
+  #line {
+    position: absolute; left: 8px; top: 535px; width: 1905px; margin: -25px 0 0; text-align: center;
+    font: 400 50.7px/50px "SF Pro Text", -apple-system, "Helvetica Neue", sans-serif; letter-spacing: 0.79px;
+    -webkit-text-stroke: 0.8px #fff;
+    color: #fff; white-space: nowrap; opacity: 0; transform-origin: 944.5px 25px;
+  }
+</style>
+</head>
+<body>
+<canvas></canvas>
+<p id="line">All progress has a starting point.</p>
+<script type="module">
+// S27 星爆（原片 1200–1271 帧）：镜头穿过一条点的隧道，白点黑底：一条条点线先是波浪，拉直成星爆，再散成星。
+// 全片唯一的一句话在正中出来："All progress has a starting point."
+// 技法：
+//   隧道     space.js tunnel(k)：28 条点线，同一条线上 1/距离等差、半径 = a·距离；每帧 0.3 步加速到 0.6；开头摆成波浪
+//   散成星   leftStars(k)：线留下的星（1236 起），慢慢往外漂
+//   那句话   DOM 文字，白色（SF Pro 400，0.8 px 白描边补墨量）：type.js LINE 淡入淡出（从原片 1207 算起），approach() 靠近
+import { stage, frameOf, dots, keys, ease, INK, PAPER } from './lib/core.js';
+import { tunnel, leftStars } from './lib/space.js';
+import { LINE, approach } from './lib/type.js';
+
+const FIRST = 1200, LAST = 1271;
+const LINE_FROM = 1207;                 // 那句话的第 0 帧（原片）
+const line = document.getElementById('line');
+
+const s = stage();
+
+window.film = {
+  duration: (LAST - FIRST + 1) / 24,
+  ready: document.fonts.ready,
+  frame(t) {
+    const k = FIRST + Math.min(frameOf(t), LAST - FIRST);
+    dots(s.begin(INK), [...tunnel(k), ...leftStars(k)], PAPER);
+    line.style.opacity = keys(LINE, k - LINE_FROM, ease.linear);
+    line.style.transform = `scale(${approach(k - LINE_FROM)})`;
+  },
+};
+</script>
+</body>
+</html>

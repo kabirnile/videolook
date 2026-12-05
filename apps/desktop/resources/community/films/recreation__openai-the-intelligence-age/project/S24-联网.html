@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S24 联网</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S24 联网（原片 1038–1085 帧）：一个用点画的电脑窗口，白点黑底：标题栏，左边转着的地球，右边的电脑。两者之间的连接
+// 从电脑往地球每 10 帧亮一个点。最后一帧已经是芯片（S25）的第一帧。
+// 技法：
+//   点阵屏   screen()：横 12.13、竖 12.05 px（不是正方），第一个点 (6.04, 2.25)
+//   网点     halftone()：点的面积 = 像素的亮度；窗口、地球、电脑是原片的美术，每个点一个值（data/S24-net.png），strip() 取帧
+//   连接点   每 10 帧亮一个 2×2 的点块（r 5.95，trace.js 的 R），比屏错开半格，一下子全亮
+//   芯片     最后一帧：trace.js board('data/S25-chip.json') 已经亮的点
+import { stage, frameOf, dots, INK, PAPER } from './lib/core.js';
+import { strip, stripInk } from './lib/footage.js';
+import { screen, halftone } from './lib/screen.js';
+import { board, R } from './lib/trace.js';
+
+const FIRST = 1038, LAST = 1085;
+// 连接点：[点块中心 x, 哪帧亮]，间距约 65.6 px；都在 y 539.5
+const LINK = [[1060.6, 1048], [996.0, 1058], [930.2, 1068], [864.6, 1078]];
+const LINK_Y = 539.5;
+// 连接走的那条带（屏的格子 i 66–92、j 43–46）由连接点自己画，素材在这里不印
+const BAND = { i: [66, 92], j: [43, 46] };
+
+const s = stage();
+let tape, meta, scr, chip;
+const ready = (async () => {
+  meta = await (await fetch('data/S24-net.json')).json();
+  tape = await strip('data/S24-net.png', { count: meta.frames.length, w: meta.w, h: meta.h, cols: meta.cols });
+  const full = screen({ sx: meta.sx, sy: meta.sy, x0: meta.x0, y0: meta.y0 });
+  const inBand = ([, , i, j]) => i >= BAND.i[0] && i <= BAND.i[1] && j >= BAND.j[0] && j <= BAND.j[1];
+  scr = { ...full, cells: full.cells.filter((c) => !inBand(c)) };
+  chip = await board('data/S25-chip.json');
+})();
+
+window.film = {
+  duration: (LAST - FIRST + 1) / 24,
+  ready,
+  frame(t) {
+    const k = FIRST + Math.min(frameOf(t), LAST - FIRST);
+    const ctx = s.begin(INK);
+    if (k === LAST) return dots(ctx, chip.dots(k), PAPER);
+    const list = halftone(scr, stripInk(tape.frame(meta.frames.indexOf(k)), meta));
+    const dx = meta.sx / 2, dy = meta.sy / 2;
+    for (const [x, on] of LINK) {
+      if (k < on) continue;
+      for (const ox of [-dx, dx]) for (const oy of [-dy, dy]) list.push([x + ox, LINK_Y + oy, R]);
+    }
+    dots(ctx, list, PAPER);
+  },
+};
+</script>
+</body>
+</html>

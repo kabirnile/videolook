@@ -1,0 +1,31 @@
+{
+  "id": "riverisbuilding/ink-reveal",
+  "category": "transitions",
+  "pack": "riverisbuilding/transitions",
+  "itemId": "transition/ink-reveal",
+  "name": {
+    "en": "Ink Reveal",
+    "es": "Revelado de tinta",
+    "ja": "墨のにじみ",
+    "ko": "잉크 번짐",
+    "zh-CN": "水墨晕染"
+  },
+  "about": "Drops of ink bloom with soft, feathered edges and run together into black over the cut, then thin away to reveal the next shot. For artistic, calm or Eastern-style edits.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "ink",
+    "bloom",
+    "organic",
+    "artistic",
+    "eastern",
+    "transition"
+  ],
+  "durationMs": 1200,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

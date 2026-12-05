@@ -1,0 +1,56 @@
+{
+  "owner": "ganda",
+  "name": "who-wants-to-team-up-internation-grlze",
+  "version": 1,
+  "title": "WHO WANTS TO TEAM UP INTERNATIONALLY",
+  "about": "plan to unite and everyone becomes rich",
+  "language": "en",
+  "tags": [],
+  "license": "CC0-1.0",
+  "body": "guys we need to organize as a community and figure out how to help each other out, doing stuff like making collaborator posts on youtube and so on hit me on x [https://x.com/synergyvod](https://x.com/synergyvod) lets work",
+  "doc": {
+    "v": 1,
+    "blocks": [
+      {
+        "id": "331942f4-4a88-4e3e-a1f2-f5f0db681d17",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "guys we need to organize as a community and figure out how to help each other out, doing stuff like making collaborator posts on youtube and so on hit me on x ",
+            "type": "text",
+            "styles": {}
+          },
+          {
+            "href": "https://x.com/synergyvod",
+            "type": "link",
+            "content": [
+              {
+                "text": "https://x.com/synergyvod",
+                "type": "text",
+                "styles": {}
+              }
+            ]
+          },
+          {
+            "text": " lets work",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  "type": "making-of",
+  "languages": [
+    "en"
+  ],
+  "cover": "./cover.jpg",
+  "pictures": [],
+  "at": "2026-11-30T05:32:05.824Z"
+}

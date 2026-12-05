@@ -1,0 +1,249 @@
+{
+  "version": 2,
+  "kind": "group",
+  "clips": [
+    {
+      "track": 0,
+      "at": 2.6,
+      "clip": {
+        "src": "rank.html",
+        "time": [
+          0,
+          2.7
+        ],
+        "size": {
+          "w": 1400,
+          "h": 520
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.33,\"y\":0.79,\"fit\":0.3}",
+          "data-props": "[{\"name\":\"Place\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Rank\",\"type\":\"text\",\"at\":\".t2\"},{\"name\":\"Why\",\"type\":\"text\",\"at\":\".t3\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "North Loft Café"
+          },
+          {
+            "at": ".t2",
+            "text": "3"
+          },
+          {
+            "at": ".t3",
+            "text": "best for working"
+          },
+          {
+            "fade": [
+              0,
+              0.25
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "track": 0,
+      "at": 6,
+      "clip": {
+        "src": "rank.html",
+        "time": [
+          0,
+          2.9
+        ],
+        "size": {
+          "w": 1400,
+          "h": 520
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.33,\"y\":0.79,\"fit\":0.3}",
+          "data-props": "[{\"name\":\"Place\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Rank\",\"type\":\"text\",\"at\":\".t2\"},{\"name\":\"Why\",\"type\":\"text\",\"at\":\".t3\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "The Green Room"
+          },
+          {
+            "at": ".t2",
+            "text": "2"
+          },
+          {
+            "at": ".t3",
+            "text": "sunniest window seats"
+          },
+          {
+            "fade": [
+              0,
+              0.25
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "track": 0,
+      "at": 9.6,
+      "clip": {
+        "src": "rank.html",
+        "time": [
+          0,
+          3.4
+        ],
+        "size": {
+          "w": 1400,
+          "h": 520
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.33,\"y\":0.79,\"fit\":0.3}",
+          "data-props": "[{\"name\":\"Place\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Rank\",\"type\":\"text\",\"at\":\".t2\"},{\"name\":\"Why\",\"type\":\"text\",\"at\":\".t3\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "Paper & Bean"
+          },
+          {
+            "at": ".t2",
+            "text": "1"
+          },
+          {
+            "at": ".t3",
+            "text": "books, lamps, the best flat white"
+          },
+          {
+            "fade": [
+              0,
+              0.4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 0,
+      "clip": {
+        "src": "title-card.html",
+        "time": [
+          0,
+          2.5
+        ],
+        "attrs": {
+          "data-props": "[{\"name\":\"Topic\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Line\",\"type\":\"text\",\"at\":\".t2\"},{\"name\":\"Headline\",\"type\":\"text\",\"at\":\".t3\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "Cozy Cafés in Town"
+          },
+          {
+            "at": ".t2",
+            "text": "COUNTDOWN · MY PICKS"
+          },
+          {
+            "at": ".t3",
+            "text": "TOP 3"
+          }
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 5.25,
+      "clip": {
+        "src": "shutter.html",
+        "time": [
+          0,
+          0.7
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 8.85,
+      "clip": {
+        "src": "shutter.html",
+        "time": [
+          0,
+          0.7
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 9.9,
+      "clip": {
+        "src": "crown.html",
+        "time": [
+          0,
+          3.1
+        ],
+        "size": {
+          "w": 700,
+          "h": 700
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.82,\"y\":0.27,\"fit\":0.38}",
+          "data-props": "[{\"name\":\"Tag\",\"type\":\"text\",\"at\":\".t1\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "MY PICK"
+          },
+          {
+            "fade": [
+              0,
+              0.4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "track": 3,
+      "at": 0,
+      "clip": {
+        "src": "example-1.jpg",
+        "time": [
+          0,
+          5.6
+        ],
+        "style": "object-fit: cover"
+      }
+    },
+    {
+      "track": 3,
+      "at": 5.6,
+      "clip": {
+        "src": "example-2.jpg",
+        "time": [
+          0,
+          3.6
+        ],
+        "style": "object-fit: cover"
+      }
+    },
+    {
+      "track": 3,
+      "at": 9.2,
+      "clip": {
+        "src": "example-3.jpg",
+        "time": [
+          0,
+          3.8
+        ],
+        "style": "object-fit: cover",
+        "overrides": [
+          {
+            "fade": [
+              0,
+              0.5
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "durationMs": 13000
+}

@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/idea",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/idea",
+  "name": {
+    "en": "Idea",
+    "es": "Idea",
+    "ja": "ひらめき",
+    "ko": "아이디어",
+    "zh-CN": "灵感"
+  },
+  "about": "A bright chime for an idea, a tip or a key point.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "idea",
+    "chime",
+    "tip"
+  ],
+  "durationMs": 2606,
+  "files": [
+    "community-sound-idea.m4a",
+    "waves/community-sound-idea.png"
+  ]
+}

@@ -1,0 +1,291 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html, body { margin: 0; background: #000; overflow: hidden }</style></head>
+<body>
+<script type="module">
+// 0:24 · World 3, ink. The pencil's last blot runs into water and becomes a river; the spark is the red seal on a paper boat.
+// One breath of mist, one brush stroke that turns out to be a mountain, and a river that forks where the story has to choose.
+// The first frame sits on World 2's last one: the blot at (960, 732) on the same paper.
+import { L, W, H, clamp, ramp, ease, lerp, hash, rnd, sheet, type, script, trace, lens } from "./kit.js";
+
+const START = 23.5, INK = "18,18,26", SPEED = 144, XF = 960 + SPEED * (29.78 - START);   // the boat reaches the fork on "road"
+const FONT = px => `italic ${px}px "Libre Baskerville"`;
+const { sin, cos, PI, hypot, floor, max, min, exp, atan2 } = Math;
+
+// ---- a brush's marks ----------------------------------------------------------------------------------------------
+/** Strokes with their total length: anything trace() can draw a part of. */
+const measure = strokes => ({ strokes, len: strokes.reduce((s, q) => s + q.slice(1).reduce((a, b, i) => a + hypot(b[0] - q[i][0], b[1] - q[i][1]), 0), 0) });
+/** A slanted brush tip: thick on the way down, thin on the way up. */
+const nib = (c, word, k, x, y, w, a = .92) => {
+  c.strokeStyle = `rgba(${INK},${a})`; c.lineWidth = w * .46;
+  for (let i = -1.5; i < 2; i++) trace(c, word, k, x + i * w * .33, y - i * w * .33);
+};
+/** A loaded brush along a path: a wet core that thins as the ink runs out, dry bristles at its edges. */
+function brush(c, path, k, w, n, x, y) {
+  c.strokeStyle = `rgba(${INK},.92)`;
+  for (let j = 0; j < 3; j++) { c.lineWidth = w * (.4 + .3 * j); trace(c, path, min(k, 1 - .27 * j), x, y); }
+  c.lineWidth = w * .1;
+  for (let b = 0; b < 8; b++) {
+    const o = (b / 7 - .5) * w * 1.3;
+    c.strokeStyle = `rgba(${INK},${rnd(n + b, .3, .75)})`;
+    c.setLineDash([rnd(n + b * 3, 14, 60), rnd(n + b * 5, 20, 90), rnd(n + b * 7, 8, 40), rnd(n + b * 11, 16, 60)]);
+    trace(c, path, k, x + o * .4, y + o);
+  }
+  c.setLineDash([]);
+}
+/** Ink sinking into wet paper: the ridge line again and again, each lower and fainter. k: how far it has run. */
+function body(c, ridge, x, y, dark, k, n) {
+  c.lineWidth = 50;
+  for (let j = 0; j < n * k; j++) {
+    c.strokeStyle = `rgba(${INK},${dark * .17 * (1 - j / n) ** 1.5 * min(1, n * k - j)})`;
+    trace(c, ridge, 1, x, y + 22 + j * 12);
+  }
+}
+/** Bare paper left in the ink: mist, drifting. */
+function mist(c, T, n, y0, y1, seed, a) {
+  c.globalCompositeOperation = "destination-out";
+  for (let i = 0; i < n; i++) {
+    const r = rnd(seed + i, 260, 520), x = (rnd(seed + i * 3 + 1, 0, W + 2 * r) + T * rnd(seed + i * 5 + 2, 14, 40)) % (W + 2 * r) - r, s = c.createRadialGradient(0, 0, 0, 0, 0, r);
+    s.addColorStop(0, `rgba(0,0,0,${a})`); s.addColorStop(1, "rgba(0,0,0,0)");
+    c.save(); c.translate(x, rnd(seed + i * 7 + 3, y0, y1)); c.scale(1, .22); c.fillStyle = s; c.fillRect(-r, -r, 2 * r, 2 * r); c.restore();
+  }
+  c.globalCompositeOperation = "source-over";
+}
+/** A skyline through key points, never ruled. */
+const ridge = (keys, n) => {
+  const pts = [];
+  for (let i = 1; i < keys.length; i++) {
+    const [ax, ay] = keys[i - 1], [bx, by] = keys[i];
+    for (let x = ax; x < bx; x += 12) pts.push([x, lerp(ay, by, (x - ax) / (bx - ax)) + 7 * sin(x / 31 + n) + 4 * sin(x / 11 + n * 2) + 5 * (hash(x + n) - .5)]);
+  }
+  return measure([[...pts, keys.at(-1)]]);
+};
+// Words in the brush's handwriting, side by side or (lh) one under the other; z: how far away the layer they are on is.
+const write = (row, from, to, x, y, size, z, out = 99, lh = 0) => L[row].slice(from, to).map(([text, at], i, all) => {
+  const w = script(text, size), here = [x, y];
+  lh ? y += lh : x += w.width + .378 * size;
+  return { ...w, x: here[0], y: here[1], at, end: at + clamp((all[i + 1]?.[1] ?? at + .4) - at - .02, .1, .42), size, z, out };
+});
+
+// ---- the river: one water, then two ---------------------------------------------------------------------------------
+const ry = x => 732 + 9 * sin((x - 960) / 240);
+const fu = x => max(0, x - XF) / 520, sat = x => 1 - exp(-1.1 * fu(x));
+const course = x => x < XF ? ry(x) : ry(XF) - 170 * sat(x);                    // the road it takes: up, toward the mountains
+const ARMS = [                                                                  // [centre line, half width, from x, to x]
+  [ry, () => 44, -3000, XF + 10],
+  [course, x => lerp(44, 13, sat(x)), XF, XF + 1250],
+  [x => ry(XF) + 300 * fu(x) ** 1.4, x => lerp(44, 120, min(1, fu(x) / 1.2)), XF, XF + 1250],
+];
+const camAt = T => 1000 * ease(ramp(T, 23.8, 31.6));
+// The water runs ahead of the boat, waits at the fork while the story makes up its mind, then splits.
+const frontAt = T => 1010 + 290 * ramp(T, START, 24.3) + (XF - 1360) * ramp(T, 24.3, 27.9) + 40 * ramp(T, 27.9, 28.94) + 580 * ramp(T, 28.94, 29.7) + 690 * ramp(T, 29.7, 31.45);
+function boatAt(T) {                                                            // where it is, how it bobs, its heading, its size
+  const x = 960 + SPEED * (T - START) + 190 * (max(0, T - 29.78) / 1.67) ** 2;  // sure of its road, it picks up speed
+  return [x, course(x) + 3.5 * sin(T * 2.6), atan2(course(x + 30) - course(x - 30), 60) + .03 * sin(T * 1.9 + 1), lerp(1, .6, sat(x))];
+}
+/** One arm of the river between a and b (the wet ends, rounded), added to the current path. */
+function band(c, [yf, hf, x0, x1], a, b, cam) {
+  const from = max(x0, a, cam - 60), to = min(x1, b, cam + W + 60), top = [], bot = [];
+  if (to <= from) return;
+  for (let x = from; ; x = min(x + 18, to)) {
+    const h = max(0, hf(x) * min(1, Math.sqrt(max(0, b - x) / 120), Math.sqrt(max(0, x - a) / 120)) + 1.5 * sin(x / 23));
+    top.push([x - cam, yf(x) - h]); bot.unshift([x - cam, yf(x) + h * 1.08]);
+    if (x >= to) break;
+  }
+  c.moveTo(...top[0]); for (const q of [...top, ...bot]) c.lineTo(...q);
+  c.closePath();
+}
+
+// ---- the paper boat and its seal ------------------------------------------------------------------------------------
+const HULL = [[-92, -40], [-40, 5], [40, 5], [92, -40], [-92, -40]], SAIL = [[-36, -40], [0, -98], [36, -40]];
+const BOAT = measure([HULL, SAIL, [[0, -98], [0, -40]], [[-58, -12], [58, -12]]]);
+function boat(c, x, y, s, tilt, k) {                                            // k: how much of it is folded yet
+  const shape = (col, pts) => { c.fillStyle = col; c.beginPath(); pts.forEach(([a, b]) => c.lineTo(a, b)); c.closePath(); c.fill(); };
+  c.save(); c.translate(x, y); c.rotate(tilt); c.scale(s, s);
+  c.globalAlpha = k; shape("#f8f5ea", SAIL); shape("#f8f5ea", HULL);
+  shape("rgba(70,78,96,.2)", [[0, -98], [36, -40], [0, -40]]); shape("rgba(70,78,96,.14)", [[-58, -12], [58, -12], [40, 5], [-40, 5]]);
+  c.globalAlpha = 1; c.strokeStyle = `rgba(${INK},.9)`; c.lineWidth = 3; trace(c, BOAT, k);
+  c.restore();
+}
+/** The spark here: a red seal with a star cut into it, still giving off its warm light (the kit's spark is light, which paper swallows). */
+function seal(c, x, y, s, T) {
+  const halo = c.createRadialGradient(x, y, 0, x, y, s * 3.2), form = ease(ramp(T, START, START + .22));
+  halo.addColorStop(0, "rgba(255,130,40,.6)"); halo.addColorStop(.4, "rgba(255,130,40,.2)"); halo.addColorStop(1, "rgba(255,130,40,0)");
+  c.fillStyle = halo; c.fillRect(x - s * 3.2, y - s * 3.2, s * 6.4, s * 6.4);
+  c.save(); c.translate(x, y); c.rotate(-.1 + .05 * sin(T * 2.3));
+  c.strokeStyle = "rgba(255,150,40,.8)"; c.lineWidth = s * .07; c.beginPath();
+  for (let i = 0; i < 4; i++) { const a = PI / 4 + i * PI / 2, l = s * (1.15 + .25 * sin(T * 8 + i * 2)); c.moveTo(0, 0); c.lineTo(cos(a) * l, sin(a) * l); }
+  c.stroke();
+  c.fillStyle = "#cf2a1c"; c.beginPath(); c.roundRect(-s / 2 * form, -s / 2 * form, s * form, s * form, s * .12 * form); c.fill();
+  c.strokeStyle = "rgba(255,232,200,.8)"; c.lineWidth = s * .05; c.strokeRect(-s * .36 * form, -s * .36 * form, s * .72 * form, s * .72 * form);
+  const r = s * .3 * (1 + .14 * sin(T * 9));
+  c.rotate(.2 * sin(T * 1.7)); c.fillStyle = "#fff6dc"; c.beginPath();
+  for (let i = 0; i < 8; i++) { const a = i * PI / 4, q = i % 2 ? r * .3 : r; c.lineTo(cos(a) * q, sin(a) * q); }
+  c.closePath(); c.fill(); c.restore();
+}
+
+// ---- the page -------------------------------------------------------------------------------------------------------
+let paper, grain, g, w, p, film, RIDGE, FAR, BREATH, words;
+
+function build() {
+  RIDGE = ridge([[1060, 612], [1230, 500], [1390, 372], [1560, 236], [1650, 318], [1780, 402], [1900, 332], [2010, 420], [2140, 540], [2270, 622]], 1);   // the one brush stroke
+  FAR = [[330, 470, 300, .5, 40], [820, 400, 330, .55, 55], [1290, 320, 380, .7, 80], [1800, 290, 420, .62, 70], [2300, 360, 400, .5, 50]]               // peak x, y, half width, how dark, how far it rises
+    .map(([x, y, hw, dark, lift], i) => ({ ...ridge([[x - hw, 600], [x - hw * .45, lerp(600, y, .62)], [x, y], [x + hw * .5, lerp(600, y, .55)], [x + hw, 600]], i + 3), dark, lift }));
+  words = [...write(4, 2, 4, 300, 520, 150, .45, 27.4), ...write(4, 4, 7, 1000, 150, 96, .45),                 // One brush. · The mountains wake.
+    ...write(5, 0, 3, 590, 320, 90, .45, 99, 96), ...write(5, 3, 7, 930, 280, 90, .45, 99, 96)];               // Your story knows · which road to take. (down the bank)
+  let bx = 150;
+  BREATH = L[4].slice(0, 2).map(([text, at]) => {                                // One breath. — said, not written
+    const c = sheet(760, 300), here = bx;
+    c.font = FONT(124); c.letterSpacing = "10px"; c.fillStyle = `rgb(${INK})`;
+    bx += c.measureText(text).width + 56;
+    c.filter = "blur(9px)"; c.globalAlpha = .75; c.fillText(text, 60, 200);
+    c.filter = "blur(1.2px)"; c.globalAlpha = .5; c.fillText(text, 60, 200);
+    return { c, at, x: here - 60, y: 100 };
+  });
+  paper = sheet();
+  { const c = paper; c.fillStyle = "#e9e4d6"; c.fillRect(0, 0, W, H);          // the same sheet World 2 was drawn on
+    for (let i = 0; i < 14; i++) {
+      const x = 300 + 1320 * hash(i * 7), y = H * hash(i * 7 + 1), r = 120 + 160 * hash(i * 7 + 2), col = i % 3 ? "70,72,84" : "255,252,240", s = c.createRadialGradient(x, y, 0, x, y, r);
+      s.addColorStop(0, `rgba(${col},.04)`); s.addColorStop(1, `rgba(${col},0)`); c.fillStyle = s; c.fillRect(x - r, y - r, 2 * r, 2 * r);
+    }
+    for (let i = 0; i < 7000; i++) { c.fillStyle = hash(i * 3 + 2) < .5 ? "rgba(60,56,48,.05)" : "rgba(255,255,250,.09)"; c.fillRect(W * hash(i * 3), H * hash(i * 3 + 1), 1 + 2 * hash(i * 3 + 5), 1 + hash(i * 3 + 7)); }
+    c.strokeStyle = "rgba(90,84,70,.06)"; c.lineWidth = 1;
+    for (let i = 0; i < 500; i++) {
+      const x = W * hash(i * 11 + .5), y = H * hash(i * 11 + 1.5), a = 6.3 * hash(i * 11 + 2.5), l = 8 + 22 * hash(i * 11 + 3.5);
+      c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + l * cos(a) + 5, y + l * sin(a) - 4, x + 2 * l * cos(a), y + 2 * l * sin(a)); c.stroke();
+    }
+  }
+  const half = sheet(W / 2, H / 2), im = half.createImageData(W / 2, H / 2);     // where the paper's grain keeps the ink thin
+  for (let i = 0; i < im.data.length / 4; i++) { const v = hash(i * .731 + 11); im.data[i * 4 + 3] = v > .5 ? (v - .5) * 150 : 0; }
+  half.putImageData(im, 0, 0);
+  grain = sheet(); grain.drawImage(half.canvas, 0, 0, W, H);
+  g = sheet(); w = sheet(); p = sheet();
+  film = lens({ glow: 0, bloom: .3, halo: .15, grain: .05, vig: .38, rain: 0, wet: 0, expo: 1.24 });
+}
+
+function draw(T) {
+  const cam = camAt(T), roll = floor(cam) % W, mid = -.45 * cam, far = -.2 * cam;
+  const front = frontAt(T), back = 910 - 2700 * ease(ramp(T, START, 24.1)), [bx, by, tilt, bs] = boatAt(T);
+  const pop = x => 1 + 2.4 * (x - 1) ** 3 + 1.4 * (x - 1) ** 2, wake = (i, by) => by * (1 - pop(ramp(T, 26.97 + i * .1, 27.55 + i * .1)));   // "wake": each peak sits low until it rises, a little too far, and settles
+  p.drawImage(paper.canvas, -roll, 0); p.drawImage(paper.canvas, W - roll, 0);
+  g.canvas.width = W; g.fillStyle = "rgba(0,0,0,.004)"; g.fillRect(0, 0, 1, 1); g.lineCap = g.lineJoin = "round";    // all the ink, on one layer
+
+  const gone = 1 - ramp(T, 26.5, 27.4);                                          // "One breath." — a cloud of it, the words inside
+  if (gone > 0) {
+    for (let i = 0; i < 6; i++) {
+      const k = ease(ramp(T, 23.57 + i * .05, 24.6 + i * .05)), r = rnd(i + 40, 240, 420) * (.5 + .5 * k), s = g.createRadialGradient(0, 0, 0, 0, 0, r);
+      s.addColorStop(0, `rgba(${INK},${.1 * k * gone})`); s.addColorStop(1, `rgba(${INK},0)`);
+      g.save(); g.translate(230 + i * 140 + 26 * (T - START) + far, 250 + rnd(i + 50, -50, 50)); g.scale(1, .5); g.fillStyle = s; g.fillRect(-r, -r, 2 * r, 2 * r); g.restore();
+    }
+    for (const b of BREATH) {
+      const k = ramp(T, b.at, b.at + .45), s = lerp(.9, 1, ease(k)) + .06 * (1 - gone) + .012 * (T - b.at);
+      if (k <= 0) continue;
+      g.save(); g.translate(b.x + 380 + far + 10 * (T - b.at), b.y + 150 - 5 * (T - b.at)); g.scale(s, s); g.globalAlpha = .62 * k * gone; g.drawImage(b.c.canvas, -380, -150); g.restore();
+    }
+  }
+
+  FAR.forEach((m, i) => {                                                        // "The mountains": far ones first, pale
+    const t = 25.9 + i * .13, y = wake(i + 1, m.lift);
+    body(g, m, far, y, m.dark, ramp(T, t + .15, t + 1), 14);
+    g.strokeStyle = `rgba(${INK},${.5 * m.dark})`; g.lineWidth = 3; g.setLineDash([90, 14, 40, 22]); trace(g, m, ramp(T, t, t + .4), far, y); g.setLineDash([]);
+  });
+  mist(g, T, 5, 380, 540, 100, .8 - .45 * ramp(T, 26.9, 28.2));
+  const lift = wake(0, 60), stroke = ramp(T, 24.93, 25.42), top = RIDGE.strokes[0];
+  body(g, RIDGE, mid, lift, 1, ramp(T, 25.3, 26.5), 26);                         // the stroke bleeds down: it was a mountain all along
+  for (let i = 0; i < 46; i++) {                                                 // dry strokes down its slopes
+    const j = floor(rnd(i * 7, 4, top.length - 4)), d = rnd(i * 7 + 1, 14, 170), side = top[j + 3][1] > top[j - 3][1] ? 1 : -1, l = rnd(i * 7 + 2, 30, 90), a = ramp(T, 25.4 + d / 260, 25.9 + d / 260) * rnd(i * 7 + 3, .12, .34);
+    if (a <= 0) continue;
+    g.strokeStyle = `rgba(${INK},${a})`; g.lineWidth = rnd(i * 7 + 4, 2, 5);
+    g.beginPath(); g.moveTo(top[j][0] + mid + side * d * .25, top[j][1] + lift + d); g.lineTo(top[j][0] + mid + side * (d * .25 + l * .45), top[j][1] + lift + d + l); g.stroke();
+  }
+  if (stroke > 0) brush(g, RIDGE, stroke, 24, 7, mid, lift);                     // "One brush."
+  g.globalCompositeOperation = "destination-out";                                // every mountain stands in mist
+  const foot = g.createLinearGradient(0, 500, 0, 660); foot.addColorStop(0, "rgba(0,0,0,0)"); foot.addColorStop(1, "#000");
+  g.fillStyle = foot; g.fillRect(0, 500, W, H - 500); g.globalCompositeOperation = "source-over";
+  mist(g, T, 4, 520, 620, 200, .7 - .4 * ramp(T, 26.9, 28.2));
+
+  const fly = T - 26.97;                                                         // woken, the birds leave the peak
+  if (fly > 0) {
+    g.strokeStyle = `rgba(${INK},.85)`; g.lineWidth = 2.4;
+    for (let i = 0; i < 7; i++) {
+      const a = rnd(i + 70, -2.6, -.5), v = rnd(i + 80, 90, 210), x = 1560 + mid + cos(a) * v * fly + 40 * rnd(i + 90, -1, 1), y = 300 + sin(a) * v * fly * .6 + 12 * sin(fly * 3 + i), s = rnd(i + 95, 9, 16), f = .35 + .5 * sin(T * 13 + i * 2);
+      g.globalAlpha = ramp(fly, 0, .15) * (1 - ramp(fly, 2.6, 3.6));
+      g.beginPath(); g.moveTo(x - s, y - s * f); g.quadraticCurveTo(x - s * .4, y - s * .2 * f - 2, x, y); g.quadraticCurveTo(x + s * .4, y - s * .2 * f - 2, x + s, y - s * f); g.stroke();
+    }
+    g.globalAlpha = 1;
+  }
+  for (const o of words) {
+    const k = ramp(T, o.at, o.end), a = 1 - ramp(T, o.out - .25, o.out);
+    if (k > 0 && a > 0) nib(g, o, k, o.x - o.z * cam, o.y, o.size * .042, .92 * a);
+  }
+
+  w.canvas.width = W; w.fillStyle = "rgba(0,0,0,.004)"; w.fillRect(0, 0, 1, 1); w.lineCap = w.lineJoin = "round";    // the water: one wash, darker where it dries at the edge
+  const river = new Path2D(); for (const arm of ARMS) band(river, arm, back, front, cam);
+  w.strokeStyle = "rgba(24,30,42,.7)"; w.lineWidth = 6; w.setLineDash([150, 26, 60, 44, 230, 36]); w.stroke(river); w.setLineDash([]);   // its dry edge; the fill hides the half that falls inside
+  w.fillStyle = "#3f4f5a"; w.fill(river);
+  w.save(); w.clip(river); w.filter = "blur(15px)"; w.fillStyle = "#b4c6cb"; w.fill(river); w.restore();   // lighter where it lies deep
+  w.globalCompositeOperation = "source-atop";
+  w.strokeStyle = "rgba(30,40,54,.55)"; w.lineWidth = 1.8; w.beginPath();
+  for (let i = 0; i < 150; i++) {                                                // ripples, carried along
+    const x = (rnd(i * 3, 0, 4600) + 24 * T) % 4600 - 500, arm = ARMS[x < XF ? 0 : 1 + i % 2], l = rnd(i * 3 + 1, 24, 80), y = arm[0](x) + rnd(i * 3 + 2, -.7, .7) * arm[1](x);
+    if (x > front - 60 || x < back + 60 || x - cam < -100 || x - cam > W + 100) continue;
+    w.moveTo(x - cam, y); w.quadraticCurveTo(x - cam + l / 2, y - 3, x - cam + l, y);
+  }
+  w.stroke();
+  const afloat = ramp(T, START + .3, START + .9);
+  w.save(); w.translate(bx - cam, by); w.rotate(tilt); w.scale(bs, bs); w.globalAlpha = afloat;
+  w.fillStyle = "rgba(22,26,38,.4)"; w.beginPath(); w.ellipse(0, 12, 84, 10, 0, 0, 7); w.fill();                      // the boat's shadow, the seal's red in it, and its wake
+  w.fillStyle = "rgba(207,42,28,.35)"; w.beginPath(); w.ellipse(0, 27, 13, 5, 0, 0, 7); w.fill();
+  w.strokeStyle = "rgba(250,248,240,.75)"; w.lineWidth = 2.2; w.beginPath();
+  for (let j = 1; j < 6; j++) for (const side of [-1, 1]) { const x = -78 - j * 34 - 14 * ((T * 1.5) % 1), y = side * (6 + j * 4.5) + 4; w.moveTo(x, y); w.lineTo(x - 22, y + side * 1.5); }
+  w.stroke(); w.restore(); w.globalCompositeOperation = "source-over";
+  g.globalCompositeOperation = "destination-out"; g.drawImage(w.canvas, 0, 0);
+  g.globalCompositeOperation = "source-over"; g.globalAlpha = .78; g.drawImage(w.canvas, 0, 0); g.globalAlpha = 1;
+
+  const x0 = max(back + 80, cam - 40);                                           // the near bank, dry-brushed, and grass on both
+  g.strokeStyle = `rgba(${INK},.5)`; g.lineWidth = 4.5; g.setLineDash([70, 26, 130, 40, 30, 60]); g.lineDashOffset = x0; g.beginPath();
+  for (let x = x0; x < min(front - 90, XF - 40, cam + W + 40); x += 30) g.lineTo(x - cam, ry(x) + 55 + 2 * sin(x / 40));
+  g.stroke(); g.setLineDash([]); g.lineDashOffset = 0;
+  g.strokeStyle = `rgba(${INK},.75)`; g.lineWidth = 2.2; g.beginPath();
+  for (let i = 0; i < 34; i++) {
+    const x = -300 + i * 71 + rnd(i + 300, 0, 40), y = ry(x) + (i % 3 ? -50 : 62), k = ease(ramp(front - x, 40, 220)) * ramp(x - back, 0, 100);
+    if (k < .05 || x > XF - 90 || x - cam < -40 || x - cam > W + 40) continue;
+    for (let j = -2; j <= 2; j++) { g.moveTo(x - cam + j * 4, y); g.quadraticCurveTo(x - cam + j * 6, y - 12 * k, x - cam + j * lerp(4, 11, k) + 3 * k * sin(T * 1.6 + i), y - k * rnd(i * 5 + j + 310, 14, 30)); }
+  }
+  g.stroke();
+
+  if (back > -80) {                                                              // World 2's road, in ink, until the water takes it
+    g.save(); g.beginPath(); g.rect(0, 0, back + 60 - cam, H); g.clip();
+    g.strokeStyle = "rgba(16,16,24,.94)"; g.lineWidth = 6; g.beginPath(); g.moveTo(-20 - cam, 772); g.bezierCurveTo(300 - cam, 800, 700 - cam, 800, 960 - cam, 732); g.stroke(); g.restore();
+  }
+  const thin = ramp(T, START, 24.6);                                             // World 2's blot, thinning into the water
+  if (thin < 1) for (let j = 0; j < 6; j++) {
+    const r0 = 74 * (.5 + .5 * hash(j * 3)), r = r0 * (1 + 1.5 * ease(thin)), x = 960 - cam + (hash(j * 3 + 1) - .5) * r0 * 1.2, y = 732 + (hash(j * 3 + 2) - .3) * r0 * .8, s = g.createRadialGradient(x, y, r * .2, x, y, r);
+    s.addColorStop(0, `rgba(16,16,24,${.8 * (1 - thin) ** 1.6})`); s.addColorStop(1, "rgba(16,16,24,0)"); g.fillStyle = s; g.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+  for (let i = 0; i < 9; i++) {                                                  // reeds, close to us
+    const X = 100 + i * 430 + rnd(i + 200, 0, 170) - 1.5 * cam, grow = ease(ramp(T, START + .3 + i * .06, START + 1.1 + i * .06));
+    if (X < -260 || X > W + 260 || !grow) continue;
+    for (let j = 0; j < 8; j++) {
+      const x = X + j * 17 + rnd(i * 9 + j, -8, 8), lean = rnd(i * 9 + j + .5, -70, 110) + 9 * sin(T * 1.2 + i + j * .7), tip = rnd(i * 9 + j + .7, 850, 1000);
+      g.lineWidth = rnd(i * 9 + j + .3, 2.5, 6); g.strokeStyle = `rgba(${INK},${rnd(i * 9 + j + .9, .55, .9)})`;
+      g.beginPath(); g.moveTo(x, H + 20); g.quadraticCurveTo(x + lean * .15, lerp(H + 20, tip + 60, grow), x + lean * grow, lerp(H + 20, tip, grow)); g.stroke();
+    }
+  }
+  g.globalCompositeOperation = "destination-out"; g.drawImage(grain.canvas, -roll, 0); g.drawImage(grain.canvas, W - roll, 0); g.globalCompositeOperation = "source-over";
+  p.drawImage(g.canvas, 0, 0);
+
+  const fold = ramp(T, START, START + .45), up = ease(fold) * 64 * bs;           // the boat folds itself around the spark, which rises to be its seal
+  p.lineCap = p.lineJoin = "round";
+  boat(p, bx - cam, by, bs, tilt, fold);
+  seal(p, bx - cam + up * sin(tilt), by - up * cos(tilt), 36 * bs, T);
+  film(T, p);
+}
+
+window.film = {
+  duration: 7.95,
+  ready: type().then(() => { build(); draw(START); }),
+  frame: t => draw(START + t),
+};
+</script>
+</body></html>

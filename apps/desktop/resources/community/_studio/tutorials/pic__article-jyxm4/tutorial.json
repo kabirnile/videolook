@@ -1,0 +1,2897 @@
+{
+  "owner": "pic",
+  "name": "article-jyxm4",
+  "version": 1,
+  "title": "从一道群聊题目到一支 AI 视频",
+  "about": "项目 011 实战记录，写给第一次尝试借助 AI 完整制作视频的人",
+  "language": "zh-CN",
+  "tags": [
+    "VideoLook",
+    "AI视频创作",
+    "代码生成视频",
+    "动态可视化",
+    "科普短片",
+    "AI",
+    "Agent",
+    "DeepSeek"
+  ],
+  "license": "CC-BY-4.0",
+  "body": "排队的时候，你有没有觉得旁边那队总走得更快？你刚站好，它动了；你刚换过去，原来那条又动了。这个生活里常见的小烦恼，现在成了我在 VideoLook 社区分享的第一支完整视频：87.6 秒，10 个镜头，23 句旁白。\n\n这篇文章不打算讲排队论，也不是 VideoLook 的功能说明书。我想分享的是这支片子怎么做出来：从群聊里的一道题目开始，我先和网页版 ChatGPT 讨论创意、方案、整理提示词；再在 VideoLook 中新建项目，配置好相应的 AI 模型和服务；下达提示词后，具体的制作执行基本交给 AI 自主完成。第一版出来后，我再看片、提修改意见，让 AI 经过多轮调整，最终形成现在的版本。\n\n[011\\_为什么你总觉得隔壁那条队伍走得更快？](https://deducia.com)\n\n图 1｜项目 011 最终版画面。  \n\n### **一、认识 VideoLook**\n\nVideoLook 是这次视频制作所使用的创作环境。它提供项目结构、视频制作流程，以及 Studio 预览和编辑功能，也能接入不同的智能体和媒体服务。\n\n可以简单理解为：VideoLook 就像一间办公室和生产车间，既提供制作场地、工作规范和流程，也有自己的智能体。你也可以让它接入 Codex、DeepSeek Harness 等其他智能体。它们就像负责具体工作的打工人，负责理解任务、调用工具并完成制作。ChatGPT、Gemini、DeepSeek 等 AI 模型则是大脑，为智能体提供理解、推理和决策能力。服务中的音效、音乐、配音等设置，则是供应商，为视频提供各种必要的素材。\n\n### **二、开始之前：模型和媒体服务**\n\n正式开工前，我先在 VideoLook 和 CodeBuddy 里选好模型，并检查、配置好本次项目可能用到的配音、配乐和音效等媒体服务。这里有两类东西要分清：前者负责思考和执行，后者负责生成声音或画面，它们的额度不一定通用。\n\n#### **智能体和 AI 大模型**\n\n这次我在 CodeBuddy 中选择的是 DeepSeek-V4.1-Flash，思考强度设为“高”。它负责理解提示词、分析问题，并驱动智能体完成制作任务。\n\n![](pictures/55d7fa97dc0f9cf91daac100476489fb00cdb4fa6074bd7ce7ab1e21fd07d4fd.jpg)\n\n图 2｜本次制作使用的模型与思考强度。\n\n#### **配音、配乐和音效服务**\n\nVideoLook 的服务设置入口在左下角账号菜单：**设置 → 服务**。可以在这里为不同媒体任务选择模型或连接服务。\n\n![](pictures/daeffb3293f56722d126662f262da1553cb3636cc9340a6f9af4aa65dd313f48.jpg)\n\n图 3｜VideoLook 的媒体服务设置页面。\n\n这次制作前，我检查了可能用到的配音、配乐和音效服务，并根据需要准备了相应配置：\n\n| 用途 | 选择的服务 | 011 实际使用情况 |\n| --- | --- | --- |\n| 配音 | Cartesia Sonic 3.6（VideoLook 内置服务） | 生成 23 句旁白，最终使用 Jing 音色 |\n| 配乐 | 豆包 Seed-Audio 1.0 | 生成整支视频的配乐 |\n| 音效 | 豆包 Seed-Audio 1.0 | 设置中选择了该服务，但最终 DeepSeek 选择使用的是 VideoLook 自带的 CC0 音效库 |\n| 图片、视频生成 | 本次未启用 | 本片没有使用图片或视频生成模型 |\n\n这里有个容易忽略的地方：**配置了某项服务，不代表最后一定会用到；最后没用，也不代表开始前可以不检查。** 任务交给智能体后，它会根据制作需要选择资源。提前把可能用到的服务准备好，避免做到一半才发现无法调用。\n\n额度也要分开看。智能体中的积分或额度，取决于 AI 模型接入的平台；VideoLook 内置媒体服务则要看 VideoLook 账户额度；如果设置的是第三方服务，还要看各自的账户和计费规则。你使用的 Codex 积分够，不等于在配音、配乐、音效等环节也能跑得通。\n\nVideoLook 账户余额可以从**左下角账号 → 设置 → 服务 → VideoLook 已连接 → 查看账户**查看。这次制作中途确实遇到过积分不足，具体情况放在后面的制作过程里说。\n\n#### **这次的画面怎么做**\n\n项目 011 的画面全部由 DeepSeek 通过代码绘制，没有使用图片或视频生成模型，也没有使用现成的图片、视频素材。这只是本次项目的选择，并不意味着 VideoLook 只能用代码做画面。  \n\n### **三、创意和提示词：先讨论，再交给智能体**\n\n拿到群聊里的题目后，我没有马上把题目交给 VideoLook，而是先在 ChatGPT 网页版里讨论：这个题目怎么讲更有意思？观众为什么愿意看？画面怎样避免做成一份动态 PPT？旁白又该怎么说才自然？\n\n#### **从一个熟悉的烦恼开始**\n\n我们最后选择从一个很多人都有过的体验开始：\n\n**《为什么你总觉得隔壁那排队伍走得更快？》**\n\n它比直接讲排队论更容易让人产生兴趣。观众先想到自己的经历，再跟着视频看背后的原因。\n\n![](pictures/9cbef2b0902f5b96b678cd41cc6b8cd4652ea08f914ac3d537f80fde154f631a.jpg)\n\n图 4｜从群聊题目出发，先找到观众熟悉的生活切口。\n\n![](pictures/c41fd3f9df4c98468a326a3f37d49e44399294dd6708b870cac2b4af646502f0.jpg)\n\n图 5｜最后确定以“为什么总觉得隔壁更快”为主题。\n\n#### **确定视觉方向和旁白**\n\n视觉上，我们希望开场有电影场景的空间感，中段用清楚的信息设计呈现两个模拟实验，结尾再用俯视视角展示蛇形共享队列。整体要有节奏和变化，不要像幻灯片一样一页页切换，也不需要为了显得科技感而堆装饰。\n\n![](pictures/efc1c965c2a2c63f5435be5e531fab0749db77a2a5a08ba82194013b944f66b2.jpg)\n\n图 6｜先确定整支片子的气质和画面语言。\n\n旁白也经过了几轮比较。ChatGPT 给出了多个不同版本，我最后选了一个中间版本，并按自己的表达习惯手动修改。\n\n#### **把讨论结果变成提示词**\n\n选题、视觉方向和旁白确定后，我要求 ChatGPT 把它们整理成一份在 VideoLook 中制作视频的完整提示词。\n\n![](pictures/b2004ee60b6e7f73ec48d75b5631b82a46ca3ab2fff4205b189e4b9a67a5ef94.jpg)\n\n图 7｜网页版讨论形成创作方向，最后整理成制作提示词。\n\n提示词交代了成片规格、艺术方向、旁白、实验规则、声音要求和验收标准。不能出错的内容尽量说清楚，例如数据必须来自真实模拟、旁白不能擅自改写、字幕要跟随最终配音；至于镜头怎么构图、动画怎么设计，则没有全部写死。\n\n我的体会是，提示词不是越长越好。该明确的边界要明确，也要给 DeepSeek 留出创作空间。  \n\n### **四、把任务交给 VideoLook：五轮制作与修改**\n\n在 VideoLook 中建好项目 011 后，我没有自己拆镜头、写动画或操作时间轴，而是完全交由 CodeBuddy 和 DeepSeek 自主决策，自行完成全部制作。在查看日志时，我发现，VideoLook 会提示 DeepSeek 先运行 openfilm，阅读工作说明，并按任务使用相应技能。这样做是为了让它按照 VideoLook 的项目方式工作，而不只是随意生成一堆视频文件导致在预览中无法实时查看。\n\n![](pictures/19d4c60790e3ccdb0f3cf96622a86c2d9361df26809be36ad0b2c8611bd273ea.jpg)\n\n图 8｜制作时主要通过对话交代目标、查看预览和提出反馈。\n\n第一轮耗时一小时零一分，DeepSeek 自己完成了旁白分句和配音、音色试听、排队模拟实验、镜头设计、动画制作、时间轴安排、混音和渲染。它试听了 Feng、Yu-Hsin、Jing 三种音色，最后选用 Jing；第一版做成了 13 个镜头、23 句旁白，后来改到最终版合并为 10 个镜头，总时长仍为 87.6 秒。\n\n#### **第一版：先把片子完整做出来**\n\n第一版已经是一支完整视频，但我从头到尾看完后，发现几个明显问题：浅色纸面上的白字幕几乎看不清；有两页画面连续停留六秒，显得很僵；声音也需要调整。\n\n![](pictures/8fb1fb624e48a089910949ae6ad097e409c15601650f0731f3ac97385c9584db.jpg)\n\n图 9｜第一版已经完整成片，但字幕和部分画面节奏还需要调整。\n\n#### **第二、三轮：修改字幕、声音和画面节奏**\n\n第二轮，我把问题集中反馈给 DeepSeek：浅色背景上的字幕要调整，整体混音需要处理，两页停留太久的画面也要增加变化。DeepSeek 据此修改字幕轨、混音和画面动画。\n\n![](pictures/2d1a0d9f90aab843878a88952f796aa6be69a1207e41497a84800e2aaf623654.jpg)\n\n图 10｜浅色背景上的白字幕改为深色字，提升可读性。\n\n第二轮执行到后面时，系统提示下一次请求需要 7 个 VideoLook 积分，而账户当时只有 6 个，这次请求因此无法继续。随后进入第三轮，我回复“继续”，DeepSeek 接着处理尚未完成的工作。\n\n![](pictures/76651d2037497547a59d5687b029f925b605160cb1b2f2f0423fa8dd447387c8.jpg)\n\n图 11｜积分不足时的提示。\n\n#### **第四轮：发现队列模拟不合理**\n\n第四轮修改时，我发现左边三个窗口中，最左侧的队伍比另外两条长很多。我把这个现象告诉 DeepSeek：\n\n对比段：左边的三个窗口，最左边的窗口长时间人数显著多于另外两个。这在真实世界中完全不合理。\n\n问题出在第一版采用了提示词里写明的“随机分配”：新顾客随机进入三条独立队伍，结果可能让某一条队伍长期积压。DeepSeek 随后把规则改成“顾客选择当前人数最少的一队”，平票时再随机选择，并重新运行模拟、更新数据和画面。\n\n![](pictures/53b9b3b85e69130310dc787907227fe53c31ce3cf77d238a4846951cfda73d7b.jpg)\n\n图 12｜我指出画面中的异常，DeepSeek 再检查背后的模拟规则。\n\n![](pictures/0855cabd864109ce02e69d96f990de35fb1814f73887892cda56bbb4864fa5cd.jpg)\n\n图 13｜从随机分配改为选择最短队后的画面对比。\n\n这次修改也改变了实验结果：第一版随机分配时，独立队列平均等待约 2.80 分钟，共享队列约 0.76 分钟；改成选择最短队后，最终模拟分别约为 1.20 分钟和 0.89 分钟。两版的分配规则和到达率都变了，因此不能把它们当成同一实验的前后成绩。它们只是各自简化模型下的结果，不代表现实排队的普遍结论。\n\n对我来说，这轮修改最重要的经验是数据、规则和画面必须一致。规则变了，就要重新模拟，画面里的数字也要随之更新。\n\n#### **第五轮：修正预览和人物方向**\n\n第五轮，我在预览里发现似乎有两层字幕，另外 S01、S02、S06、S07 几个镜头里的人物行走方向也反了。我要求 DeepSeek 核实。检查后，它确认双字幕是预览中的字幕轨显示问题，最终视频并没有同时烧录两条字幕；人物方向则确实需要修正。随后它调整了相关镜头和字幕轨，再次渲染。\n\n![](pictures/3f7ebc820d7ec0019403acd0fe1afdc0aef91e97896aebed6c5ce4f9894cedae.jpg)\n\n图 14｜不确定原因时，也可以先把观察到的问题交给 AI 核实。\n\n#### **这次制作里，几方是怎样分工**\n\n| 参与方 | 负责什么 |\n| --- | --- |\n| 我 | 提出目标、创意讨论、确定旁白和提示词；配置服务；看片、发现问题、决定修改方向 |\n| VideoLook | 提供项目环境、制作框架、工作规范、Studio 预览与编辑，以及媒体服务接入 |\n| CodeBuddy | 作为接入的智能体工作入口，承接任务并调用工具，在项目中执行制作和修改 |\n| DeepSeek | 为智能体提供理解、推理和任务规划能力 |\n| 媒体服务 | 按需生成配音、配乐等内容；本片的音效则取自 VideoLook 自带音效库 |\n\n简单说，VideoLook 提供制作环境和规则，CodeBuddy 里的智能体负责动手执行，DeepSeek 提供背后的模型能力；我负责方向和验收。\n\n![](pictures/afb76202884dfa503e7d1a7023644eb73e11c9917ab49af3d15b3b168d486836.jpg)\n\n图 15｜最终版关键画面总览。完整观感还要结合视频播放判断。  \n\n### **五、从项目 011、012、013 看提示词和审美**\n\n这个排队选题，我还做过两版：项目 012 和 013。三个项目的提示词和执行过程并不完全相同，所以不能当作严格的对照实验。这里只说我看片后的直观感受。\n\n- **011 整体最均衡。** 冷调大厅的场景感与暖色信息设计形成两个视觉世界，镜头、旁白和数据的配合比较完整。部分字幕和画面节奏的问题，是后来通过反馈修改的。\n\n- **012 结构完整，但连续看容易显得平。** 信息组织比较清楚，不过部分页面主要依靠大色块和留白支撑，中段变化少了些，容易让人想到动态 PPT。\n\n![](pictures/ffe02522c374b5b30e7cbc2adb3ec3ae5c0ae06dda14f19626ab2d6ec0d02e19.jpg)\n\n图 16｜012 的开场与实验画面。\n\n![](pictures/a11d8767990682eee9ee0a4c380e1ab224de0396bbf99671a799777a29baa58c.jpg)\n\n图 17｜012 的队列对比页。\n\n- **013 单帧更有个性，但不够易读。** 开场、记忆段和结尾的画面辨识度较高，但整体偏暗，字号偏小，还有文字重叠，数据解释也不够充分。\n\n![](pictures/0e75dc5f8b75b3d417cbec3c8f2d41c01f628137bda04435436bf32eb215c25e.jpg)\n\n图 18｜013 的开场与记忆段画面。\n\n![](pictures/d3ca30f13798b4370b184cc25a3e3c22fbf01f78cb8b15dcba14085286c247d0.jpg)\n\n图 19｜013 的队列对比页。\n\n这三次尝试让我感觉，提示词写得越长，成片不一定越好。写得太细，可能限制 AI 发挥；写得太少，又容易让它误解重点。哪些内容必须说清楚，哪些地方可以留给 AI 自行创作，需要在实际项目里慢慢拿捏。\n\n还有一点：AI 并不总能理解人说的“好看”。它能听懂“电影感”“高级”“有质感”，但做出来的画面未必真的耐看。创作者还是得自己看片、比较，指出具体问题。因此，除了模型的执行能力，视觉判断和创作能力同样会影响最终作品的上限。  \n\n### **六、给第一次用 VideoLook 的你**\n\n**先把任务分开。** 创意讨论、正式制作、软件配置和故障排查不一定要挤在同一个会话里。每次对话尽量围绕一个明确目标；要接着旧任务做，先让 AI 总结进度和待办。\n\n**不懂就问 AI。** 不知道怎么设置、服务怎么接入、提示词怎么写，或者遇到报错，都可以把截图、报错原文和预期结果交给 AI，让它帮你解释或排查。\n\n**把能检查的要求说清楚。** 时长、画幅、字幕、声音、数据和交付格式尽量明确；镜头怎么设计、动画怎么表现，则不必每一步都规定死。\n\n**一定要自己看成片。** 代码运行成功、文件生成完整，不代表视频就好看。第一版只是开始，看片后发现问题，再把具体现象和原因告诉 AI。  \n\n### **七、最后：这支片子就停在这里**\n\n011 从群聊里的一道题目开始，经过网页版ChatGPT讨论、提示词整理，再交给 VideoLook 制作和修改，最后成了一支 87.6 秒的视频。它当然不是一支完美的作品。即使到了最终版，我仍然能挑出非常多可以继续改进的地方。\n\n但我决定不再继续让 AI 完善，也绝不自己动手修改成片。就让它停在这里，作为我学习用 AI 制作视频的一份记录。以后回头看，可能会觉得今天的作品还有些粗糙；没关系，这就是当时真实的水平。\n\n这篇文章本身也是一次 AI 协作：项目过程复盘、文章方案、截图整理、正文撰写和审稿，绝大部分工作都是豆包和 ChatGPT 协助完成的。\n\n如果你刚开始用 VideoLook，也不必期待第一次就做出完美作品。先把想法说清楚，交给合适的 AI 去做，再认真看它交回来的结果。创作可以交给 AI ，最后的判断还是要留在自己手里。",
+  "doc": {
+    "v": 1,
+    "blocks": [
+      {
+        "id": "2603e7ce-0bed-4bc6-b0bc-3053448c574a",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "排队的时候，你有没有觉得旁边那队总走得更快？你刚站好，它动了；你刚换过去，原来那条又动了。这个生活里常见的小烦恼，现在成了我在 VideoLook 社区分享的第一支完整视频：87.6 秒，10 个镜头，23 句旁白。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "d4859ea1-151c-42f4-970d-a79f42214218",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这篇文章不打算讲排队论，也不是 VideoLook 的功能说明书。我想分享的是这支片子怎么做出来：从",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          },
+          {
+            "text": "群聊",
+            "type": "text",
+            "styles": {}
+          },
+          {
+            "text": "里的一道题目开始，我先和网页版 ChatGPT 讨论创意、方案、整理提示词；再在 VideoLook 中新建项目，配置好相应的 AI 模型和服务；下达提示词后，具体的制作执行基本交给 AI 自主完成。第一版出来后，我再看片、提修改意见，让 AI 经过多轮调整，最终形成现在的版本。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "639382a3-3059-40c8-b1da-601abb3bb635",
+        "type": "film",
+        "props": {
+          "film": "pic.011",
+          "title": "011_为什么你总觉得隔壁那条队伍走得更快？"
+        },
+        "children": []
+      },
+      {
+        "id": "4929893e-8104-4eab-9057-98a486b104ae",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "图 1｜项目 011 最终版画面。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(119, 119, 119)"
+            }
+          },
+          {
+            "text": " ",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "a921edad-0c14-4c7d-a0fc-021df953a828",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "一、认识 VideoLook",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(17, 17, 17)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "5cc52839-5168-43ef-a8bd-631661a63991",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "VideoLook 是这次视频制作所使用的创作环境。它提供项目结构、视频制作流程，以及 Studio 预览和编辑功能，也能接入不同的智能体和媒体服务。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "b9829cb4-79ef-4c0e-9c1d-7f8d619cbf64",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "可以简单理解为：VideoLook 就像一间办公室和生产车间，既提供制作场地、工作规范和流程，也有自己的智能体。你也可以让它接入 Codex、DeepSeek Harness 等其他智能体。它们就像负责具体工作的打工人，负责理解任务、调用工具并完成制作。ChatGPT、Gemini、DeepSeek 等 AI 模型则是大脑，为智能体提供理解、推理和决策能力。服务中的音效、音乐、配音等设置，则是供应商，为视频提供各种必要的素材。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "e782c247-b67c-41f4-b193-47859e35a5c9",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "二、开始之前：模型和媒体服务",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(17, 17, 17)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "ae0cfd94-7b8f-44dc-b31f-d1264803d7a1",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "正式开工前，我先在 VideoLook 和 CodeBuddy 里选好模型，并检查、配置好本次项目可能用到的配音、配乐和音效等媒体服务。这里有两类东西要分清：前者负责思考和执行，后者负责生成声音或画面，它们的额度不一定通用。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "41ea99a4-9e11-4b19-b1e1-6931a7e01cd0",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "智能体和 AI 大模型",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "28d3250f-4fa2-4bf7-b25e-3a3a8b953ffd",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这次我在 CodeBuddy 中选择的是 DeepSeek-V4.1-Flash，思考强度设为“高”。它负责理解提示词、分析问题，并驱动智能体完成制作任务。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "eb01865a-4ee0-4e6d-b473-ecf7a7298ff0",
+        "type": "image",
+        "props": {
+          "url": "pictures/55d7fa97dc0f9cf91daac100476489fb00cdb4fa6074bd7ce7ab1e21fd07d4fd.jpg",
+          "name": "image.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "f8557eb8-234d-4b9a-a70c-23afe14abef7",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "图 2｜本次制作使用的模型与思考强度。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(119, 119, 119)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "0753bca0-dedf-44e9-adf1-b34931972ca2",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "配音、配乐和音效服务",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "3aeac138-0b50-4416-9949-b66599c7f6da",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "VideoLook 的服务设置入口在左下角账号菜单：",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          },
+          {
+            "text": "设置 → 服务",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          },
+          {
+            "text": "。可以在这里为不同媒体任务选择模型或连接服务。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "82680cdb-7f7f-4baa-b494-94f56022739f",
+        "type": "image",
+        "props": {
+          "url": "pictures/daeffb3293f56722d126662f262da1553cb3636cc9340a6f9af4aa65dd313f48.jpg",
+          "name": "image.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "0c828e42-c9cb-4aa9-8d73-c4ff71110221",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "图 3｜VideoLook 的媒体服务设置页面。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(119, 119, 119)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "157b889b-47c5-450b-a5f5-ac607f96f37d",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "cff35102-c041-4a0d-a94e-d8ff349289f2",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这次制作前，我检查了可能用到的配音、配乐和音效服务，并根据需要准备了相应配置：",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "159f0d09-9274-454c-aec1-cbdff3bae8ea",
+        "type": "table",
+        "props": {
+          "textColor": "default"
+        },
+        "content": {
+          "rows": [
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "rgb(242, 242, 242)"
+                  },
+                  "content": [
+                    {
+                      "text": "用途",
+                      "type": "text",
+                      "styles": {
+                        "bold": true,
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "rgb(242, 242, 242)"
+                  },
+                  "content": [
+                    {
+                      "text": "选择的服务",
+                      "type": "text",
+                      "styles": {
+                        "bold": true,
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "rgb(242, 242, 242)"
+                  },
+                  "content": [
+                    {
+                      "text": "011 实际使用情况",
+                      "type": "text",
+                      "styles": {
+                        "bold": true,
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "配音",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "Cartesia Sonic 3.6（VideoLook 内置服务）",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "生成 23 句旁白，最终使用 Jing 音色",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "配乐",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "豆包 Seed-Audio 1.0",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "生成整支视频的配乐",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "音效",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "豆包 Seed-Audio 1.0",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "设置中选择了该服务，但最终 DeepSeek 选择使用的是 VideoLook 自带的 CC0 音效库",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "图片、视频生成",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "本次未启用",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "本片没有使用图片或视频生成模型",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "tableContent",
+          "columnWidths": [
+            129,
+            null,
+            null
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "f7cd5f38-6417-41bd-90e6-c245eeacd52d",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这里有个容易忽略的地方：",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          },
+          {
+            "text": "配置了某项服务，不代表最后一定会用到；最后没用，也不代表开始前可以不检查。",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          },
+          {
+            "text": " 任务交给智能体后，它会根据制作需要选择资源。提前把可能用到的服务准备好，避免做到一半才发现无法调用。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "454da17d-58ac-4941-b233-922cf7da8b27",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "额度也要分开看。智能体中的积分或额度，取决于 AI 模型接入的平台；VideoLook 内置媒体服务则要看 VideoLook 账户额度；如果设置的是第三方服务，还要看各自的账户和计费规则。你使用的 Codex 积分够，不等于在配音、配乐、音效等环节也能跑得通。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "f86501ba-fa45-4589-b8d5-1fd91cd30456",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "VideoLook 账户余额可以从",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          },
+          {
+            "text": "左下角账号 → 设置 → 服务 → VideoLook 已连接 → 查看账户",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          },
+          {
+            "text": "查看。这次制作中途确实遇到过积分不足，具体情况放在后面的制作过程里说。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "9dae96fd-da03-4d10-95ee-60f79c5f4586",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这次的画面怎么做",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "3722a009-c918-40fe-a3c5-d252ef32e93d",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "项目 011 的画面全部由 DeepSeek 通过代码绘制，没有使用图片或视频生成模型，也没有使用现成的图片、视频素材。这只是本次项目的选择，并不意味着 VideoLook 只能用代码做画面。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          },
+          {
+            "text": " ",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "bada7d51-54c8-440e-b680-e0406c757879",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "三、创意和提示词：先讨论，再交给智能体",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(17, 17, 17)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "91dda62c-ccf8-4ff1-9ec3-22182b0a2673",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "拿到群聊里的题目后，我没有马上把题目交给 VideoLook，而是先在 ChatGPT 网页版里讨论：这个题目怎么讲更有意思？观众为什么愿意看？画面怎样避免做成一份动态 PPT？旁白又该怎么说才自然？",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "988348a4-8f59-47ca-9159-85ac48d4dcd0",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "从一个熟悉的烦恼开始",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "634aaf72-d36a-47e0-8467-9a297c08a462",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "我们最后选择从一个很多人都有过的体验开始：",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "3f56c5f4-967c-4db3-9e1d-daa5c9bad15f",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "《为什么你总觉得隔壁那排队伍走得更快？》",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "15078423-9e07-4290-a4fb-c0c0d705959f",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "bb9668a0-3757-47c0-86cf-33efe8fa012b",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "它比直接讲排队论更容易让人产生兴趣。观众先想到自己的经历，再跟着视频看背后的原因。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "6e219520-ede7-4ebb-8e6e-2c674df49c48",
+        "type": "image",
+        "props": {
+          "url": "pictures/9cbef2b0902f5b96b678cd41cc6b8cd4652ea08f914ac3d537f80fde154f631a.jpg",
+          "name": "image.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "cad06295-7f1b-4132-a68b-aae0bac3a37e",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "图 4｜从群聊题目出发，先找到观众熟悉的生活切口。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(119, 119, 119)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "827ced64-c3a6-441c-aeb4-c883aeb5546b",
+        "type": "image",
+        "props": {
+          "url": "pictures/c41fd3f9df4c98468a326a3f37d49e44399294dd6708b870cac2b4af646502f0.jpg",
+          "name": "image.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "bfd0110e-5619-405f-b964-a83693caf068",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "图 5｜最后确定以“为什么总觉得隔壁更快”为主题。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(119, 119, 119)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "46a3a6fb-cc34-4bf9-8d0f-7b88f2c6d4cc",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "确定视觉方向和旁白",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "0e905ad6-b864-4115-9a3c-b51fc83c7f27",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "视觉上，我们希望开场有电影场景的空间感，中段用清楚的信息设计呈现两个模拟实验，结尾再用俯视视角展示蛇形共享队列。整体要有节奏和变化，不要像幻灯片一样一页页切换，也不需要为了显得科技感而堆装饰。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "0154c981-ad50-437c-9b98-6f9816723a4c",
+        "type": "image",
+        "props": {
+          "url": "pictures/efc1c965c2a2c63f5435be5e531fab0749db77a2a5a08ba82194013b944f66b2.jpg",
+          "name": "image.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "c8ee2ad9-1149-4e3a-af77-2f076f3988f4",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "图 6｜先确定整支片子的气质和画面语言。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(119, 119, 119)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "a0cccaac-ad74-4585-9db4-c7610627add3",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "45706a54-1f69-40fa-b39b-55e0de59c810",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "旁白也经过了几轮比较。ChatGPT 给出了多个不同版本，我最后选了一个中间版本，并按自己的表达习惯手动修改。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "2989c726-6991-47d9-9c84-729159db27da",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "把讨论结果变成提示词",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "09e78b54-0691-4582-b203-db5c1a5cbc10",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "选题、视觉方向和旁白确定后，我要求 ChatGPT 把它们整理成一份在 VideoLook 中制作视频的完整提示词。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "f27b6ad8-95cf-4058-b05e-52d2177e0b79",
+        "type": "image",
+        "props": {
+          "url": "pictures/b2004ee60b6e7f73ec48d75b5631b82a46ca3ab2fff4205b189e4b9a67a5ef94.jpg",
+          "name": "image.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "7cfd6b78-8ce7-4cd0-a72d-7a35b049bebe",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "图 7｜网页版讨论形成创作方向，最后整理成制作提示词。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(119, 119, 119)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "a71bc1f8-90be-4a17-95ce-1d31bd64b0c8",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "ddba32b0-6bee-4231-a5b8-b90b2432691d",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "提示词交代了成片规格、艺术方向、旁白、实验规则、声音要求和验收标准。不能出错的内容尽量说清楚，例如数据必须来自真实模拟、旁白不能擅自改写、字幕要跟随最终配音；至于镜头怎么构图、动画怎么设计，则没有全部写死。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "3dd34896-a7eb-435c-85be-d9dc8680ac00",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "我的体会是，提示词不是越长越好。该明确的边界要明确，也要给 DeepSeek 留出创作空间。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          },
+          {
+            "text": " ",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "bd83fe8d-1457-43b4-9713-2d78bda7c74e",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "四、把任务交给 VideoLook：五轮制作与修改",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(17, 17, 17)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "b55964b6-e917-4fde-b880-35137a76bbec",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "在 VideoLook 中建好项目 011 后，我没有自己拆镜头、写动画或操作时间轴，而是完全交由 CodeBuddy 和 DeepSeek 自主决策，自行完成全部制作。在查看日志时，我发现，VideoLook 会提示 DeepSeek 先运行 ",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          },
+          {
+            "text": "openfilm",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(40, 40, 40)",
+              "backgroundColor": "rgb(242, 242, 242)"
+            }
+          },
+          {
+            "text": "，阅读工作说明，并按任务使用相应技能。这样做是为了让它按照 VideoLook 的项目方式工作，而不只是随意生成一堆视频文件导致在预览中无法实时查看。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "41932c50-0cbc-4dac-bb58-1891cf1b558e",
+        "type": "image",
+        "props": {
+          "url": "pictures/19d4c60790e3ccdb0f3cf96622a86c2d9361df26809be36ad0b2c8611bd273ea.jpg",
+          "name": "image.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "0c1b4044-0b7a-44a6-bf86-ffa643062a96",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "图 8｜制作时主要通过对话交代目标、查看预览和提出反馈。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(119, 119, 119)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "1359fe95-3816-4788-8b7f-a393f215ae9d",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "a56b1c34-51a5-4d3f-957c-a848abb3a801",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "第一轮耗时一小时零一分，DeepSeek 自己完成了旁白分句和配音、音色试听、排队模拟实验、镜头设计、动画制作、时间轴安排、混音和渲染。它试听了 Feng、Yu-Hsin、Jing 三种音色，最后选用 Jing；第一版做成了 13 个镜头、23 句旁白，后来改到最终版合并为 10 个镜头，总时长仍为 87.6 秒。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "4e160025-1cd3-4313-9103-5e06cd045f59",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "第一版：先把片子完整做出来",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "6a6881c4-6750-4f3d-8aa5-5e7cb31ba454",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "第一版已经是一支完整视频，但我从头到尾看完后，发现几个明显问题：浅色纸面上的白字幕几乎看不清；有两页画面连续停留六秒，显得很僵；声音也需要调整。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "89e65fd8-0580-48b5-bbe6-0aac9fd498e1",
+        "type": "image",
+        "props": {
+          "url": "pictures/8fb1fb624e48a089910949ae6ad097e409c15601650f0731f3ac97385c9584db.jpg",
+          "name": "image.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "1f9c9ca6-1eb3-4871-a286-19028b64faeb",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "图 9｜第一版已经完整成片，但字幕和部分画面节奏还需要调整。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(119, 119, 119)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "85b7b1af-48fc-4445-8916-4c108b4521f0",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "第二、三轮：修改字幕、声音和画面节奏",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "8e95d51f-5a64-4bba-8907-b54affb37608",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "第二轮，我把问题集中反馈给 DeepSeek：浅色背景上的字幕要调整，整体混音需要处理，两页停留太久的画面也要增加变化。DeepSeek 据此修改字幕轨、混音和画面动画。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "fc8640fd-523d-4ae8-bf51-ac03fb7153a3",
+        "type": "image",
+        "props": {
+          "url": "pictures/2d1a0d9f90aab843878a88952f796aa6be69a1207e41497a84800e2aaf623654.jpg",
+          "name": "image.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "50c65e6b-c809-4436-ac8f-a96b52b97de3",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "图 10｜浅色背景上的白字幕改为深色字，提升可读性。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(119, 119, 119)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "1a797473-e585-42a7-ae1c-4085885a6884",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "1b9ab122-8416-4d8d-b833-cb313f6b460a",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "第二轮执行到后面时，系统提示下一次请求需要 7 个 VideoLook 积分，而账户当时只有 6 个，这次请求因此无法继续。随后进入第三轮，我回复“继续”，DeepSeek 接着处理尚未完成的工作。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "eb3437e1-a2ba-47f6-93bc-3626f008bd77",
+        "type": "image",
+        "props": {
+          "url": "pictures/76651d2037497547a59d5687b029f925b605160cb1b2f2f0423fa8dd447387c8.jpg",
+          "name": "image.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "b3069e75-4f0e-4039-bb4f-fbab41dd2346",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "图 11｜积分不足时的提示。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(119, 119, 119)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "857f4883-bdc6-431e-b2d2-e44a635f65f6",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "第四轮：发现队列模拟不合理",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "fb837975-cfd8-4d62-97c8-5826052b4606",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "第四轮修改时，我发现左边三个窗口中，最左侧的队伍比另外两条长很多。我把这个现象告诉 DeepSeek：",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "fb2d04c8-b679-4c4f-9622-4578dfa3f970",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "对比段：左边的三个窗口，最左边的窗口长时间人数显著多于另外两个。这在真实世界中完全不合理。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(80, 80, 80)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "09a27e68-aeaf-4b20-9674-2ba702cc9d45",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "问题出在第一版采用了提示词里写明的“随机分配”：新顾客随机进入三条独立队伍，结果可能让某一条队伍长期积压。DeepSeek 随后把规则改成“顾客选择当前人数最少的一队”，平票时再随机选择，并重新运行模拟、更新数据和画面。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "2dadf979-64ef-4874-8d94-d59eeb693dfb",
+        "type": "image",
+        "props": {
+          "url": "pictures/53b9b3b85e69130310dc787907227fe53c31ce3cf77d238a4846951cfda73d7b.jpg",
+          "name": "image.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "c6c3c321-3460-4071-9e91-c97531c0434d",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "图 12｜我指出画面中的异常，DeepSeek 再检查背后的模拟规则。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(119, 119, 119)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "3dca1a46-dcb0-4b4f-bd50-09b2d0b5f114",
+        "type": "image",
+        "props": {
+          "url": "pictures/0855cabd864109ce02e69d96f990de35fb1814f73887892cda56bbb4864fa5cd.jpg",
+          "name": "image.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "be404bda-4e66-4ba0-a7ee-02e32402ad98",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "图 13｜从随机分配改为选择最短队后的画面对比。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(119, 119, 119)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "f4f0ff66-d649-4a87-8094-1382734f421b",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "377b9251-027b-4eac-b153-6e55d98a8763",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这次修改也改变了实验结果：第一版随机分配时，独立队列平均等待约 2.80 分钟，共享队列约 0.76 分钟；改成选择最短队后，最终模拟分别约为 1.20 分钟和 0.89 分钟。两版的分配规则和到达率都变了，因此不能把它们当成同一实验的前后成绩。它们只是各自简化模型下的结果，不代表现实排队的普遍结论。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "6426cd1a-c0a8-497f-b00a-0308f09823d1",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "对我来说，这轮修改最重要的经验是数据、规则和画面必须一致。规则变了，就要重新模拟，画面里的数字也要随之更新。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "2e073c71-6633-44c0-8987-6e2226a90848",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "第五轮：修正预览和人物方向",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "f2099cf4-6d34-40f8-b026-511df2dad7aa",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "第五轮，我在预览里发现似乎有两层字幕，另外 S01、S02、S06、S07 几个镜头里的人物行走方向也反了。我要求 DeepSeek 核实。检查后，它确认双字幕是预览中的字幕轨显示问题，最终视频并没有同时烧录两条字幕；人物方向则确实需要修正。随后它调整了相关镜头和字幕轨，再次渲染。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "539cb921-f9d6-4e55-90b4-54488c0c4a7a",
+        "type": "image",
+        "props": {
+          "url": "pictures/3f7ebc820d7ec0019403acd0fe1afdc0aef91e97896aebed6c5ce4f9894cedae.jpg",
+          "name": "image.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "88ba9815-4292-4d4e-bf4a-b5c750229686",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "图 14｜不确定原因时，也可以先把观察到的问题交给 AI 核实。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(119, 119, 119)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "0253f921-b74f-4ccb-8e27-99dd50392ad7",
+        "type": "heading",
+        "props": {
+          "level": 3,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这次制作里，几方是怎样分工",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "33169698-dc5d-41da-aba8-b9e49df19b43",
+        "type": "table",
+        "props": {
+          "textColor": "default"
+        },
+        "content": {
+          "rows": [
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "rgb(242, 242, 242)"
+                  },
+                  "content": [
+                    {
+                      "text": "参与方",
+                      "type": "text",
+                      "styles": {
+                        "bold": true,
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "rgb(242, 242, 242)"
+                  },
+                  "content": [
+                    {
+                      "text": "负责什么",
+                      "type": "text",
+                      "styles": {
+                        "bold": true,
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "我",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "提出目标、创意讨论、确定旁白和提示词；配置服务；看片、发现问题、决定修改方向",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "VideoLook",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "提供项目环境、制作框架、工作规范、Studio 预览与编辑，以及媒体服务接入",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "CodeBuddy",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "作为接入的智能体工作入口，承接任务并调用工具，在项目中执行制作和修改",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "DeepSeek",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "为智能体提供理解、推理和任务规划能力",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "媒体服务",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "props": {
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "textColor": "default",
+                    "textAlignment": "left",
+                    "backgroundColor": "default"
+                  },
+                  "content": [
+                    {
+                      "text": "按需生成配音、配乐等内容；本片的音效则取自 VideoLook 自带音效库",
+                      "type": "text",
+                      "styles": {
+                        "textColor": "rgb(30, 30, 30)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "type": "tableContent",
+          "columnWidths": [
+            null,
+            null
+          ]
+        },
+        "children": []
+      },
+      {
+        "id": "bc91c139-117d-48b2-b00f-1a02bd9af227",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "简单说，VideoLook 提供制作环境和规则，CodeBuddy 里的智能体负责动手执行，DeepSeek 提供背后的模型能力；我负责方向和验收。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "20658d40-7385-4d8d-b3de-a6b9e5b51bfb",
+        "type": "image",
+        "props": {
+          "url": "pictures/afb76202884dfa503e7d1a7023644eb73e11c9917ab49af3d15b3b168d486836.jpg",
+          "name": "image.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "dbc148fa-5e52-49d2-b29c-51d025b9376f",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "图 15｜最终版关键画面总览。完整观感还要结合视频播放判断。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(119, 119, 119)"
+            }
+          },
+          {
+            "text": " ",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "ecb12d55-3423-4fd4-b43f-ee332f009042",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "五、从项目 011、012、013 看提示词和审美",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(17, 17, 17)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "3cca60e4-e803-4104-9257-2a340add63a6",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这个排队选题，我还做过两版：项目 012 和 013。三个项目的提示词和执行过程并不完全相同，所以不能当作严格的对照实验。这里只说我看片后的直观感受。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "3a5c8b4e-fd71-4bf7-8309-34146adfe4c4",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "011 整体最均衡。",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          },
+          {
+            "text": " 冷调大厅的场景感与暖色信息设计形成两个视觉世界，镜头、旁白和数据的配合比较完整。部分字幕和画面节奏的问题，是后来通过反馈修改的。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "9779e7db-e094-4638-93a9-cce7de9fbe6f",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "012 结构完整，但连续看容易显得平。",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          },
+          {
+            "text": " 信息组织比较清楚，不过部分页面主要依靠大色块和留白支撑，中段变化少了些，容易让人想到动态 PPT。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "9d3a658b-f600-4589-a816-80e111cf63eb",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "23a0eda5-597d-4cb5-b25e-a6efab136f68",
+        "type": "image",
+        "props": {
+          "url": "pictures/ffe02522c374b5b30e7cbc2adb3ec3ae5c0ae06dda14f19626ab2d6ec0d02e19.jpg",
+          "name": "image.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "aaa29a5d-3a2b-4560-ac49-63733a53c383",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "图 16｜012 的开场与实验画面。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(119, 119, 119)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "cd95ee21-9e78-44f1-b6fc-a1ed82172b39",
+        "type": "image",
+        "props": {
+          "url": "pictures/a11d8767990682eee9ee0a4c380e1ab224de0396bbf99671a799777a29baa58c.jpg",
+          "name": "image.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "b02ab509-d56c-4286-8c16-4cd81c6ee1b4",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "图 17｜012 的队列对比页。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(119, 119, 119)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "27c77caf-6a71-4a59-b1d4-9caff8a90b43",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "1c02f89b-4905-4e00-b375-6d57a2db361c",
+        "type": "bulletListItem",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "013 单帧更有个性，但不够易读。",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          },
+          {
+            "text": " 开场、记忆段和结尾的画面辨识度较高，但整体偏暗，字号偏小，还有文字重叠，数据解释也不够充分。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "6128d22e-9292-4639-b3c7-4655d521fee1",
+        "type": "image",
+        "props": {
+          "url": "pictures/0e75dc5f8b75b3d417cbec3c8f2d41c01f628137bda04435436bf32eb215c25e.jpg",
+          "name": "image.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "c19851d3-d54a-4734-8053-5ca7d903f75c",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "图 18｜013 的开场与记忆段画面。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(119, 119, 119)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "c3c85da6-31c8-4e75-acb7-4fd3427d51ae",
+        "type": "image",
+        "props": {
+          "url": "pictures/d3ca30f13798b4370b184cc25a3e3c22fbf01f78cb8b15dcba14085286c247d0.jpg",
+          "name": "image.png",
+          "caption": "",
+          "showPreview": true,
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "children": []
+      },
+      {
+        "id": "f7c67ce6-364b-4c11-b93a-1b8f59021100",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "center",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "图 19｜013 的队列对比页。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(119, 119, 119)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "acf32e29-5dba-4995-ae2f-3c5a99867cf9",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "e245a706-e622-4199-ab71-c152c646d35e",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这三次尝试让我感觉，提示词写得越长，成片不一定越好。写得太细，可能限制 AI 发挥；写得太少，又容易让它误解重点。哪些内容必须说清楚，哪些地方可以留给 AI 自行创作，需要在实际项目里慢慢拿捏。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "76a4b492-5dd8-4a99-9ba7-0c84040de95d",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "还有一点：AI 并不总能理解人说的“好看”。它能听懂“电影感”“高级”“有质感”，但做出来的画面未必真的耐看。创作者还是得自己看片、比较，指出具体问题。因此，除了模型的执行能力，视觉判断和创作能力同样会影响最终作品的上限。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          },
+          {
+            "text": " ",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "fe5dfabb-049e-455a-9321-d699e308b926",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "六、给第一次用 VideoLook 的你",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(17, 17, 17)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "5bb01362-85a4-42ca-ba8c-799c55ffc334",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "先把任务分开。",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          },
+          {
+            "text": " 创意讨论、正式制作、软件配置和故障排查不一定要挤在同一个会话里。每次对话尽量围绕一个明确目标；要接着旧任务做，先让 AI 总结进度和待办。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "90a6d5c6-53ea-4db8-9154-29cc443569f1",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "不懂就问 AI。",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          },
+          {
+            "text": " 不知道怎么设置、服务怎么接入、提示词怎么写，或者遇到报错，都可以把截图、报错原文和预期结果交给 AI，让它帮你解释或排查。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "baaf5aff-863d-44a8-a5d2-93c97e37b7a4",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "把能检查的要求说清楚。",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          },
+          {
+            "text": " 时长、画幅、字幕、声音、数据和交付格式尽量明确；镜头怎么设计、动画怎么表现，则不必每一步都规定死。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "5ca6da29-145a-4ba9-a253-755cf8422877",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "一定要自己看成片。",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(34, 34, 34)"
+            }
+          },
+          {
+            "text": " 代码运行成功、文件生成完整，不代表视频就好看。第一版只是开始，看片后发现问题，再把具体现象和原因告诉 AI。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          },
+          {
+            "text": " ",
+            "type": "text",
+            "styles": {}
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "f513cffd-d452-4918-90b6-54ce19b56ce6",
+        "type": "heading",
+        "props": {
+          "level": 2,
+          "textColor": "default",
+          "isToggleable": false,
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "七、最后：这支片子就停在这里",
+            "type": "text",
+            "styles": {
+              "bold": true,
+              "textColor": "rgb(17, 17, 17)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "cb4b9012-4834-4e08-8c09-8a715c83fb9d",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "011 从群聊里的一道题目开始，经过网页版ChatGPT讨论、提示词整理，再交给 VideoLook 制作和修改，最后成了一支 87.6 秒的视频。它当然不是一支完美的作品。即使到了最终版，我仍然能挑出非常多可以继续改进的地方。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "fbead50a-97bf-472b-b097-fa22c621f6b7",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "但我决定不再继续让 AI 完善，也绝不自己动手修改成片。就让它停在这里，作为我学习用 AI 制作视频的一份记录。以后回头看，可能会觉得今天的作品还有些粗糙；没关系，这就是当时真实的水平。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "9eecabd9-1ba6-43a3-b732-497f14527f03",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "这篇文章本身也是一次 AI 协作：项目过程复盘、文章方案、截图整理、正文撰写和审稿，绝大部分工作都是豆包和 ChatGPT 协助完成的。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "58609fa1-699e-4252-af9d-c56630edd786",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [
+          {
+            "text": "如果你刚开始用 VideoLook，也不必期待第一次就做出完美作品。先把想法说清楚，交给合适的 AI 去做，再认真看它交回来的结果。创作可以交给 AI ，最后的判断还是要留在自己手里。",
+            "type": "text",
+            "styles": {
+              "textColor": "rgb(34, 34, 34)"
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": "cd3630f0-03ad-499b-a5df-73d2d2e998dc",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "2ad6827a-b042-408d-95a7-6664a1e177e4",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      },
+      {
+        "id": "fdea411b-910b-409f-88e8-c734ee2e521d",
+        "type": "paragraph",
+        "props": {
+          "textColor": "default",
+          "textAlignment": "left",
+          "backgroundColor": "default"
+        },
+        "content": [],
+        "children": []
+      }
+    ]
+  },
+  "type": "making-of",
+  "languages": [
+    "zh-CN"
+  ],
+  "cover": "./cover.jpg",
+  "pictures": [
+    {
+      "path": "pictures/55d7fa97dc0f9cf91daac100476489fb00cdb4fa6074bd7ce7ab1e21fd07d4fd.jpg",
+      "url": "./55d7fa97dc0f9cf91daac100476489fb00cdb4fa6074bd7ce7ab1e21fd07d4fd.jpg"
+    },
+    {
+      "path": "pictures/daeffb3293f56722d126662f262da1553cb3636cc9340a6f9af4aa65dd313f48.jpg",
+      "url": "./daeffb3293f56722d126662f262da1553cb3636cc9340a6f9af4aa65dd313f48.jpg"
+    },
+    {
+      "path": "pictures/9cbef2b0902f5b96b678cd41cc6b8cd4652ea08f914ac3d537f80fde154f631a.jpg",
+      "url": "./9cbef2b0902f5b96b678cd41cc6b8cd4652ea08f914ac3d537f80fde154f631a.jpg"
+    },
+    {
+      "path": "pictures/c41fd3f9df4c98468a326a3f37d49e44399294dd6708b870cac2b4af646502f0.jpg",
+      "url": "./c41fd3f9df4c98468a326a3f37d49e44399294dd6708b870cac2b4af646502f0.jpg"
+    },
+    {
+      "path": "pictures/efc1c965c2a2c63f5435be5e531fab0749db77a2a5a08ba82194013b944f66b2.jpg",
+      "url": "./efc1c965c2a2c63f5435be5e531fab0749db77a2a5a08ba82194013b944f66b2.jpg"
+    },
+    {
+      "path": "pictures/b2004ee60b6e7f73ec48d75b5631b82a46ca3ab2fff4205b189e4b9a67a5ef94.jpg",
+      "url": "./b2004ee60b6e7f73ec48d75b5631b82a46ca3ab2fff4205b189e4b9a67a5ef94.jpg"
+    },
+    {
+      "path": "pictures/19d4c60790e3ccdb0f3cf96622a86c2d9361df26809be36ad0b2c8611bd273ea.jpg",
+      "url": "./19d4c60790e3ccdb0f3cf96622a86c2d9361df26809be36ad0b2c8611bd273ea.jpg"
+    },
+    {
+      "path": "pictures/8fb1fb624e48a089910949ae6ad097e409c15601650f0731f3ac97385c9584db.jpg",
+      "url": "./8fb1fb624e48a089910949ae6ad097e409c15601650f0731f3ac97385c9584db.jpg"
+    },
+    {
+      "path": "pictures/2d1a0d9f90aab843878a88952f796aa6be69a1207e41497a84800e2aaf623654.jpg",
+      "url": "./2d1a0d9f90aab843878a88952f796aa6be69a1207e41497a84800e2aaf623654.jpg"
+    },
+    {
+      "path": "pictures/76651d2037497547a59d5687b029f925b605160cb1b2f2f0423fa8dd447387c8.jpg",
+      "url": "./76651d2037497547a59d5687b029f925b605160cb1b2f2f0423fa8dd447387c8.jpg"
+    },
+    {
+      "path": "pictures/53b9b3b85e69130310dc787907227fe53c31ce3cf77d238a4846951cfda73d7b.jpg",
+      "url": "./53b9b3b85e69130310dc787907227fe53c31ce3cf77d238a4846951cfda73d7b.jpg"
+    },
+    {
+      "path": "pictures/0855cabd864109ce02e69d96f990de35fb1814f73887892cda56bbb4864fa5cd.jpg",
+      "url": "./0855cabd864109ce02e69d96f990de35fb1814f73887892cda56bbb4864fa5cd.jpg"
+    },
+    {
+      "path": "pictures/3f7ebc820d7ec0019403acd0fe1afdc0aef91e97896aebed6c5ce4f9894cedae.jpg",
+      "url": "./3f7ebc820d7ec0019403acd0fe1afdc0aef91e97896aebed6c5ce4f9894cedae.jpg"
+    },
+    {
+      "path": "pictures/afb76202884dfa503e7d1a7023644eb73e11c9917ab49af3d15b3b168d486836.jpg",
+      "url": "./afb76202884dfa503e7d1a7023644eb73e11c9917ab49af3d15b3b168d486836.jpg"
+    },
+    {
+      "path": "pictures/ffe02522c374b5b30e7cbc2adb3ec3ae5c0ae06dda14f19626ab2d6ec0d02e19.jpg",
+      "url": "./ffe02522c374b5b30e7cbc2adb3ec3ae5c0ae06dda14f19626ab2d6ec0d02e19.jpg"
+    },
+    {
+      "path": "pictures/a11d8767990682eee9ee0a4c380e1ab224de0396bbf99671a799777a29baa58c.jpg",
+      "url": "./a11d8767990682eee9ee0a4c380e1ab224de0396bbf99671a799777a29baa58c.jpg"
+    },
+    {
+      "path": "pictures/0e75dc5f8b75b3d417cbec3c8f2d41c01f628137bda04435436bf32eb215c25e.jpg",
+      "url": "./0e75dc5f8b75b3d417cbec3c8f2d41c01f628137bda04435436bf32eb215c25e.jpg"
+    },
+    {
+      "path": "pictures/d3ca30f13798b4370b184cc25a3e3c22fbf01f78cb8b15dcba14085286c247d0.jpg",
+      "url": "./d3ca30f13798b4370b184cc25a3e3c22fbf01f78cb8b15dcba14085286c247d0.jpg"
+    }
+  ],
+  "at": "2026-12-02T10:03:14.377Z"
+}

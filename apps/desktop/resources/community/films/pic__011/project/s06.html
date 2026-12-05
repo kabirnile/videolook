@@ -1,0 +1,269 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<link rel="stylesheet" href="lib/base.css">
+<style>
+  .edge { position:absolute; inset:0; box-shadow: inset 0 0 240px 40px rgba(2,5,9,.88); }
+  .note { position:absolute; left:104px; bottom:64px; font-size:20px; letter-spacing:.14em; color:#8FA0B4; opacity:0; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas class="bg" id="c" width="1920" height="1080"></canvas>
+  <div class="edge"></div>
+  <div class="hdr on-dark" id="hdr" style="opacity:0">
+    <div class="kicker">实验 01 · 一车货</div>
+  </div>
+  <div class="hdr-rule on-dark" id="hrule" style="opacity:0"></div>
+  <div class="note" id="note">演示镜头 · 不是概率结论</div>
+</div>
+<script type="module">
+import { Cam, drawFloor, drawWall, drawWindow, drawReflections, drawPerson, drawHaze, vignette, drawGrain, W, H, pathQuad } from "./lib/hall.js";
+import { drawLine, stepGlow, laneOffset } from "./lib/queue.js";
+import { fontsReady, S, io, lerp, easeOut, clamp01, rise, yIn } from "./lib/util.js";
+
+const cv = document.getElementById("c");
+const ctx = cv.getContext("2d");
+const T0 = 36.5, DUR = 9.7;
+const LX = [-2.6, 0, 2.6];
+
+const EV = [
+  [{ t0: 43.15, dur: 0.5 }, { t0: 44.55, dur: 0.5 }],
+  [{ t0: 36.95, dur: 0.5 }],
+  [{ t0: 39.2, dur: 0.5 }],
+];
+
+function people(lane) {
+  const a = [];
+  for (let k = 0; k < 11; k++) {
+    a.push({
+      x: LX[lane] + (k % 2 ? 0.12 : -0.07) + Math.sin(k * 2.3 + lane) * 0.05,
+      h: 1.58 + ((k * 7 + lane * 3) % 6) * 0.045,
+      seed: 1.3 + lane * 1.7 + k * 0.37,
+      sw: 0.94 + ((k * 5 + lane) % 4) * 0.035,
+    });
+  }
+  return a;
+}
+const PL = [people(0), people(1), people(2)];
+
+function camera(t) {
+  const a = io(S(t, 0, 6.0));
+  const b = io(S(t, 5.95, 7.95));
+  let x = lerp(1.62, 1.46, a);
+  x = lerp(x, -1.15, b);
+  const z = lerp(1.95, 2.10, a) - 0.06 * b;
+  const yaw = lerp(-0.045, 0.0, b);
+  return new Cam({ x, y: 1.88, z, yaw, pitch: 0.03, f: 1420 });
+}
+
+function cart(ctx, cam, x, z, t) {
+  const base = cam.project(x, 0, z);
+  if (!base.ok) return;
+  const s = base.s;
+  const pick = (xx, yy, zz) => cam.project(xx, yy, zz);
+  const w = 0.46;
+  // soft backlight so the shape separates from the room
+  const bg = pick(x, 1.1, z + 0.3);
+  const halo = ctx.createRadialGradient(bg.x, bg.y, 0, bg.x, bg.y, 1.7 * s);
+  halo.addColorStop(0, "rgba(247,205,146,0.17)");
+  halo.addColorStop(1, "rgba(247,205,146,0)");
+  ctx.fillStyle = halo;
+  ctx.beginPath(); ctx.arc(bg.x, bg.y, 1.7 * s, 0, 7); ctx.fill();
+
+  // wheels
+  for (const wx of [x - w * 0.66, x + w * 0.66]) {
+    const p = pick(wx, 0.085, z);
+    ctx.fillStyle = "rgba(3,6,10,1)";
+    ctx.beginPath(); ctx.arc(p.x, p.y, 0.075 * p.s, 0, 7); ctx.fill();
+    ctx.strokeStyle = "rgba(252,210,154,0.22)";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(p.x, p.y, 0.075 * p.s, -0.4, 1.6); ctx.stroke();
+    // leg
+    ctx.fillStyle = "rgba(5,9,14,1)";
+    ctx.fillRect(p.x - 1.2, p.y - 0.16 * p.s, 2.4, 0.16 * p.s);
+  }
+  // basket
+  const y0 = 0.17, y1 = 1.0;
+  const q = [pick(x - w, y0, z), pick(x + w, y0, z), pick(x + w * 0.90, y1, z), pick(x - w * 0.90, y1, z)];
+  const g = ctx.createLinearGradient(0, q[3].y, 0, q[0].y);
+  g.addColorStop(0, "#0E1620");
+  g.addColorStop(1, "#05090E");
+  pathQuad(ctx, q); ctx.fillStyle = g; ctx.fill();
+  // wire frame lines
+  ctx.strokeStyle = "rgba(250,208,150,0.24)";
+  ctx.lineWidth = 1;
+  for (let k = 1; k < 4; k++) {
+    const yy = y0 + (y1 - y0) * k / 4;
+    const a1 = pick(x - w * (1 - 0.03 * k), yy, z), a2 = pick(x + w * (1 - 0.03 * k), yy, z);
+    ctx.beginPath(); ctx.moveTo(a1.x, a1.y); ctx.lineTo(a2.x, a2.y); ctx.stroke();
+  }
+  // rim: top edge and the window-facing side
+  ctx.strokeStyle = "rgba(255,226,178,0.72)";
+  ctx.lineWidth = Math.max(1.2, 0.012 * s);
+  ctx.beginPath(); ctx.moveTo(q[3].x, q[3].y); ctx.lineTo(q[2].x, q[2].y); ctx.stroke();
+  ctx.strokeStyle = "rgba(255,220,170,0.42)";
+  ctx.beginPath(); ctx.moveTo(q[2].x, q[2].y); ctx.lineTo(q[1].x, q[1].y); ctx.stroke();
+  // handle
+  ctx.strokeStyle = "rgba(255,222,176,0.26)";
+  ctx.lineWidth = Math.max(1.2, 0.014 * s);
+  const h1 = pick(x + w * 0.92, y1, z), h2 = pick(x + w * 1.10, y1 + 0.34, z);
+  ctx.beginPath(); ctx.moveTo(h1.x, h1.y); ctx.lineTo(h2.x, h2.y); ctx.stroke();
+  const h3 = pick(x + w * 1.10, y1 + 0.34, z), h4 = pick(x + w * 1.10, y1 + 0.34, z - 0.05);
+  ctx.beginPath(); ctx.moveTo(h3.x, h3.y); ctx.lineTo(h4.x, h4.y); ctx.stroke();
+
+  // the load
+  const boxes = [
+    { x0: -0.36, x1: 0.30, y0: 1.00, y1: 1.34 },
+    { x0: -0.30, x1: 0.34, y0: 1.34, y1: 1.64 },
+    { x0: -0.22, x1: 0.26, y0: 1.64, y1: 1.88 },
+  ];
+  boxes.forEach((b, i) => {
+    const bq = [pick(x + b.x0, b.y0, z), pick(x + b.x1, b.y0, z), pick(x + b.x1, b.y1, z), pick(x + b.x0, b.y1, z)];
+    ctx.fillStyle = i % 2 ? "rgba(10,17,26,1)" : "rgba(14,21,31,1)";
+    pathQuad(ctx, bq); ctx.fill();
+    ctx.strokeStyle = "rgba(252,214,160,0.36)";
+    ctx.lineWidth = 1;
+    pathQuad(ctx, bq); ctx.stroke();
+  });
+}
+
+function ring(ctx, cam, x, z, r, col, a) {
+  const p = cam.project(x, 0.012, z);
+  if (!p.ok) return;
+  ctx.save();
+  ctx.translate(p.x, p.y); ctx.scale(1, 0.34);
+  ctx.strokeStyle = col; ctx.globalAlpha = a; ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.arc(0, 0, r * p.s, 0, 7); ctx.stroke();
+  ctx.restore();
+}
+
+function frame(t) {
+  const T = t + T0;
+  ctx.clearRect(0, 0, W, H);
+  const cam = camera(t);
+
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#03070C"); bg.addColorStop(0.5, "#06101C"); bg.addColorStop(1, "#040A12");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+  drawWall(ctx, cam);
+  drawFloor(ctx, cam);
+  drawReflections(ctx, cam, LX.map(x => ({ x, z: 9.4, w: 1.55 })));
+
+  for (const sx of [-1, 1]) {
+    const a = cam.project(sx * 5.15, 0, 13.0), b = cam.project(sx * 5.15, 0, 5.6);
+    const c = cam.project(sx * 5.15, 2.35, 5.6), d = cam.project(sx * 5.15, 2.35, 13.0);
+    ctx.fillStyle = "rgba(3,6,10,0.92)";
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.closePath(); ctx.fill();
+  }
+
+  for (const lx of [-2.6, 0, 2.6]) {
+    const p = cam.project(lx, 2.98, 7.7);
+    if (!p.ok) continue;
+    const r = Math.min(96, Math.max(44, 0.30 * p.s));
+    const lg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+    lg.addColorStop(0, "rgba(255,238,208,0.34)");
+    lg.addColorStop(0.35, "rgba(255,226,186,0.14)");
+    lg.addColorStop(1, "rgba(250,210,160,0)");
+    ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fill();
+  }
+
+  drawHaze(ctx, cam, [
+    { x: LX[0], y: 1.95, z: 9.0, r: 2.8, a: 0.055 },
+    { x: LX[1], y: 1.95, z: 9.0, r: 2.8, a: 0.05 },
+    { x: LX[2], y: 1.95, z: 9.0, r: 2.8, a: 0.05 },
+  ]);
+
+  const z = 9.4;
+  const panel = [cam.project(-3.66, 0.1, z + 0.02), cam.project(3.66, 0.1, z + 0.02), cam.project(3.66, 2.98, z + 0.02), cam.project(-3.66, 2.98, z + 0.02)];
+  const pg = ctx.createLinearGradient(0, panel[3].y, 0, panel[0].y);
+  pg.addColorStop(0, "#0A0E14"); pg.addColorStop(1, "#10151C");
+  ctx.fillStyle = pg;
+  ctx.beginPath(); panel.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath(); ctx.fill();
+  const hb = [cam.project(-3.66, 2.62, z), cam.project(3.66, 2.62, z), cam.project(3.66, 2.98, z), cam.project(-3.66, 2.98, z)];
+  ctx.fillStyle = "rgba(5,8,11,0.92)";
+  ctx.beginPath(); hb.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath(); ctx.fill();
+  for (const dx of [-1.32, 1.32]) {
+    const p1 = cam.project(dx, 0.1, z - 0.01), p2 = cam.project(dx, 2.98, z - 0.01);
+    ctx.strokeStyle = "rgba(0,0,0,0.55)"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+  }
+
+  LX.forEach((x, i) => {
+    const glow = 1 + 0.3 * stepGlow(T, EV[i], 0.9);
+    // B's window dims slowly: the long transaction
+    const dim = i === 1 ? 1 - 0.22 * S(T, 37.4, 45.6) : 1;
+    drawWindow(ctx, cam, { x, z: 9.4, glow: glow * dim, w: 1.5, dx: 0.05 * Math.sin(i * 2.1 + 1) });
+    const p = cam.project(x, 2.80, 9.4);
+    ctx.save();
+    ctx.font = `500 ${Math.max(12, 0.16 * p.s)}px Geist`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = "rgba(232,220,198,0.55)";
+    ctx.fillText("0" + (i + 1), p.x, p.y);
+    ctx.restore();
+  });
+
+  {
+    const zc = 8.62, top = 0.95, x0 = -3.8, x1 = 3.8;
+    const f = [cam.project(x0, 0, zc), cam.project(x1, 0, zc), cam.project(x1, top, zc), cam.project(x0, top, zc)];
+    const fg = ctx.createLinearGradient(0, f[3].y, 0, f[0].y);
+    fg.addColorStop(0, "#12151A"); fg.addColorStop(0.55, "#0A0C10"); fg.addColorStop(1, "#05070A");
+    ctx.beginPath(); f.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath();
+    ctx.fillStyle = fg; ctx.fill();
+    const t2 = [cam.project(x0, top, zc), cam.project(x1, top, zc), cam.project(x1, top, 9.36), cam.project(x0, top, 9.36)];
+    const tg = ctx.createLinearGradient(0, t2[2].y, 0, t2[0].y);
+    tg.addColorStop(0, "rgba(40,35,30,0.98)"); tg.addColorStop(1, "rgba(18,18,17,0.98)");
+    ctx.beginPath(); t2.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath();
+    ctx.fillStyle = tg; ctx.fill();
+    ctx.strokeStyle = "rgba(255,222,176,0.26)"; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(t2[2].x, t2[2].y); ctx.lineTo(t2[3].x, t2[3].y); ctx.stroke();
+  }
+
+  for (let li = 0; li < 3; li++) {
+    drawLine(ctx, cam, {
+      t: T, events: EV[li], n: 11, people: PL[li],
+      zFront: 8.45, spacing: 0.98, visibleMax: 1.55, rim: 0.85,
+    });
+  }
+
+  // the trolley, at lane B's counter
+  cart(ctx, cam, 1.22, 8.58, t);
+
+  // the viewer stands in B now
+  ring(ctx, cam, 0.0, 7.35, 0.42, "rgba(170,208,240,0.5)", 0.85);
+  ring(ctx, cam, 0.0, 7.35, 0.29, "rgba(210,232,250,0.3)", 0.8);
+
+  // two quick services on A: the window warms for a beat, no floating ring
+  for (const e of EV[0]) {
+    const u = S(T, e.t0, e.t0 + 1.4);
+    if (u > 0 && u < 1) {
+      const p = cam.project(-2.6, 1.55, 9.4);
+      const a = Math.sin(u * Math.PI);
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 0.9 * p.s);
+      g.addColorStop(0, `rgba(255,236,198,${0.30 * a})`);
+      g.addColorStop(0.5, `rgba(255,220,170,${0.12 * a})`);
+      g.addColorStop(1, "rgba(255,210,150,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 0.9 * p.s, 0, 7); ctx.fill();
+    }
+  }
+
+  vignette(ctx, 0.92);
+  drawGrain(ctx, 0.04, T);
+
+  document.getElementById("note").style.opacity = (easeOut(S(t, 7.6, 8.4)) * 0.75).toFixed(3);
+
+  const hu = rise(t, 0.28, 0);
+  const hdr = document.getElementById("hdr");
+  hdr.style.opacity = hu;
+  hdr.style.transform = yIn(hu, 10);
+  document.getElementById("hrule").style.opacity = easeOut(S(t, 0.28, 0.88)) * 0.8;
+}
+
+window.film = { frame, duration: DUR, ready: fontsReady() };
+</script>
+</body>
+</html>

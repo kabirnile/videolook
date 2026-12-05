@@ -1,0 +1,31 @@
+{
+  "id": "riverisbuilding/bokeh-fade",
+  "category": "transitions",
+  "pack": "riverisbuilding/transitions",
+  "itemId": "transition/bokeh-fade",
+  "name": {
+    "en": "Bokeh Fade",
+    "es": "Fundido bokeh",
+    "ja": "ボケフェード",
+    "ko": "보케 페이드",
+    "zh-CN": "光斑溶解"
+  },
+  "about": "Soft out-of-focus discs of warm light swell and run together into white over the cut, then drift apart. For gentle, romantic and festive cuts.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "bokeh",
+    "soft",
+    "dreamy",
+    "warm",
+    "romantic",
+    "transition"
+  ],
+  "durationMs": 1200,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

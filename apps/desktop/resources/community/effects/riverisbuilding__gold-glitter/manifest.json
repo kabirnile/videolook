@@ -1,0 +1,32 @@
+{
+  "id": "riverisbuilding/gold-glitter",
+  "category": "effects",
+  "pack": "riverisbuilding/effects",
+  "itemId": "effect/gold-glitter",
+  "name": {
+    "en": "Gold Glitter",
+    "es": "Purpurina dorada",
+    "ja": "金のラメ",
+    "ko": "골드 글리터",
+    "zh-CN": "金色闪粉"
+  },
+  "about": "Fine gold flecks drift down and twinkle, with a few soft glints between them. For luxury, weddings, awards and festive titles.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "glitter",
+    "gold",
+    "sparkle",
+    "luxury",
+    "festive",
+    "loop",
+    "overlay"
+  ],
+  "durationMs": 5000,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

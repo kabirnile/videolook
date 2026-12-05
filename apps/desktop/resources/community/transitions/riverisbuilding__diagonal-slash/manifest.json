@@ -1,0 +1,31 @@
+{
+  "id": "riverisbuilding/diagonal-slash",
+  "category": "transitions",
+  "pack": "riverisbuilding/transitions",
+  "itemId": "transition/diagonal-slash",
+  "name": {
+    "en": "Diagonal Slash",
+    "es": "Corte diagonal",
+    "ja": "ダイアゴナルスラッシュ",
+    "ko": "대각선 슬래시",
+    "zh-CN": "斜切"
+  },
+  "about": "A white edge and a black slab cut across the frame on a slant, cover it on the cut and sweep on out. For sport, action and bold title cuts.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "wipe",
+    "diagonal",
+    "slash",
+    "bold",
+    "action",
+    "transition"
+  ],
+  "durationMs": 800,
+  "files": [
+    "files/overlay.html",
+    "poster.jpg",
+    "preview.mp4",
+    "saved.json"
+  ]
+}

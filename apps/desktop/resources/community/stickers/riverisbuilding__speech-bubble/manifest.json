@@ -1,0 +1,27 @@
+{
+  "id": "riverisbuilding/speech-bubble",
+  "category": "stickers",
+  "pack": "riverisbuilding/stickers",
+  "itemId": "sticker/speech-bubble",
+  "name": {
+    "en": "Speech Bubble",
+    "es": "Bocadillo",
+    "ja": "吹き出し",
+    "ko": "말풍선",
+    "zh-CN": "对话气泡"
+  },
+  "about": "A white hand-drawn speech bubble with a black outline. For thoughts and dialogue on screen.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "bubble",
+    "speech",
+    "handdrawn"
+  ],
+  "durationMs": 3000,
+  "files": [
+    "files/sticker.html",
+    "files/sticker.png",
+    "saved.json"
+  ]
+}

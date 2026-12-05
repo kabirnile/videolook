@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html, body { margin: 0; background: #000; overflow: hidden }</style></head>
+<body>
+<script type="module">
+// 1:33 · The end card. The camera goes back into the monitor, the spark leaves the timeline and lands in the logo as
+// its centre dot, and the card holds as the song fades. The scene itself is in editor.js, which the reveal shares.
+import { ramp, lens } from "./kit.js";
+import { edit, ready } from "./editor.js";
+
+const START = 93;
+const film = lens({ glow: .2, bloom: .7, halo: .35, grain: .05, vig: .5, rain: 0, wet: 0 });
+const draw = T => film(T, edit(T), null, { expo: 1 - .7 * ramp(T, 95.7, 96.5) });      // down with the song, the card still there on the last frame
+
+window.film = { duration: 3.5, ready: ready.then(() => draw(START)), frame: t => draw(START + t) };
+</script>
+</body></html>

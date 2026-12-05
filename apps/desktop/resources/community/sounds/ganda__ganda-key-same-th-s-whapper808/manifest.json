@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-key-same-th-s-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-key-same-th-s-whapper808",
+  "name": {
+    "en": "Key ( same th#s ) @whapper808",
+    "zh-CN": "Key ( same th#s ) @whapper808",
+    "ja": "Key ( same th#s ) @whapper808",
+    "ko": "Key ( same th#s ) @whapper808",
+    "es": "Key ( same th#s ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 5712,
+  "files": [
+    "community-sound-ganda-key-same-th-s-whapper808.m4a",
+    "waves/community-sound-ganda-key-same-th-s-whapper808.png"
+  ]
+}

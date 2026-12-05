@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-ep-hek-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-ep-hek-whapper808",
+  "name": {
+    "en": "EP ( hek' ) @whapper808",
+    "zh-CN": "EP ( hek' ) @whapper808",
+    "ja": "EP ( hek' ) @whapper808",
+    "ko": "EP ( hek' ) @whapper808",
+    "es": "EP ( hek' ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 5548,
+  "files": [
+    "community-sound-ganda-ep-hek-whapper808.m4a",
+    "waves/community-sound-ganda-ep-hek-whapper808.png"
+  ]
+}

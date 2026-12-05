@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-perc-three-two",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-perc-three-two",
+  "name": {
+    "en": "perc   three two",
+    "zh-CN": "perc   three two",
+    "ja": "perc   three two",
+    "ko": "perc   three two",
+    "es": "perc   three two"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 286,
+  "files": [
+    "community-sound-ganda-perc-three-two.m4a",
+    "waves/community-sound-ganda-perc-three-two.png"
+  ]
+}

@@ -1,0 +1,41 @@
+appId: com.deducia.videolook
+productName: VideoLook
+copyright: Copyright © 2026 Deducia Inc.
+asar: true
+protocols:
+  - name: VideoLook
+    schemes:
+      - videolook
+directories:
+  buildResources: build
+  output: ../../dist
+extraResources:
+  - from: resources/community
+    to: community
+win:
+  icon: build/icon.ico
+  artifactName: VideoLook-Setup-${version}-${arch}.${ext}
+  target:
+    - nsis
+    - appx
+nsis:
+  include: build/installer.nsh
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  shortcutName: VideoLook
+  artifactName: VideoLook-Setup-${version}-${arch}.${ext}
+appx:
+  identityName: DeduciaInc.VideoLook
+  publisher: CN=Deducia Inc., O=Deducia Inc., L=Aligarh, S=Uttar Pradesh, C=IN
+  publisherDisplayName: Deducia Inc.
+  applicationId: VideoLook
+  displayName: VideoLook
+  backgroundColor: "#0B0B0F"
+  showNameOnTiles: true
+  languages:
+    - en-US
+  artifactName: VideoLook-${version}-${arch}.msix
+publish: null

@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S17 电灯</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S17 电灯（原片 790–815 帧）：灯泡（自己的屏 13.64 × 13.98 px）亮起来，火花绕着它：停住、乱窜、横着拖过玻璃（300 px 长）、
+// 飞到右边停下。然后闪白：一层白盖上来。最后两帧 X 光频闪进来（S18 的素材，7.2 px 屏）：黑点白底，再白点黑底。
+// 技法：
+//   网点素材 inked('S17-bulb')：灯泡，最后两帧是 X 光；每帧带自己的屏和黑白（white），trueSize
+//   火花    spark()：逐帧的位置是量的（SPARK）
+//   闪白    FLASH + flash(ctx, a)：一层白，不透明度 0.635 → 0.843 → 1（v' = v + a(1 − v)，量的背景亮度）
+import { stage, dots, frameOf, clamp, flash, INK, PAPER } from './lib/core.js';
+import { inked } from './lib/footage.js';
+import { trueSize } from './lib/screen.js';
+import { spark } from './lib/spark.js';
+import { FLASH } from './lib/presets.js';
+
+const N = 26;
+const FLASH_FROM = 21, XRAY_FROM = 24;      // 闪白从原片 811 帧起，X 光从 814 帧起
+// 火花逐帧（原片 790–812）：[x, y, r] 停着的点，[后 x, 后 y, 前 x, 前 y, 宽] 拖影
+const SPARK = [
+  [618.2, 289.8, 40.0],
+  [617.8, 289.5, 39.6],
+  [617.2, 288.8, 30.1],
+  [654.6, 294.0, 40.0],
+  [661.5, 295.5, 685.7, 301.1, 81.0],
+  [809.8, 329.3, 30.1],
+  [803.2, 316.2, 788.6, 286.0, 70.2],
+  [769.5, 249.9, 41.4],
+  [765.6, 245.3, 30.0],
+  [767.0, 249.5, 34.4],
+  [769.0, 255.5, 40.1],
+  [772.2, 265.7, 30.1],
+  [785.6, 290.4, 814.8, 344.4, 79.9],
+  [946.8, 420.5, 40.0],
+  [962.2, 419.4, 1161.8, 406.2, 100.0],
+  [1363.9, 328.7, 1388.3, 313.3, 73.0],
+  [1419.2, 298.3, 39.2],
+  [1423.3, 294.1, 40.3],
+  [1440.5, 278.7, 28.1],
+  [1446.0, 272.6, 37.5],
+  [1445.8, 272.6, 37.0],
+  [1441.9, 272.6, 28.5],
+  [1440.2, 272.8, 30.3],
+];
+
+const s = stage();
+let bulb;
+const ready = inked('S17-bulb').then((f) => { bulb = f; });
+
+window.film = {
+  duration: N / 24,
+  ready,
+  frame(t) {
+    const k = clamp(frameOf(t), 0, N - 1);
+    if (k >= XRAY_FROM) {
+      const { white } = bulb.screenOf(k), ctx = s.begin(white ? PAPER : INK);
+      return dots(ctx, trueSize(ctx, bulb.dots(k)), white ? INK : PAPER);
+    }
+    const ctx = s.begin(INK);
+    if (k < SPARK.length) {                 // 813 帧白层已经盖满，不用画
+      dots(ctx, trueSize(ctx, bulb.dots(k)), PAPER);
+      spark(ctx, SPARK[k]);
+    }
+    if (k >= FLASH_FROM) flash(ctx, FLASH[k - FLASH_FROM]);
+  },
+};
+</script>
+</body>
+</html>

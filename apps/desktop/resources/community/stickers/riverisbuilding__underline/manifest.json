@@ -1,0 +1,27 @@
+{
+  "id": "riverisbuilding/underline",
+  "category": "stickers",
+  "pack": "riverisbuilding/stickers",
+  "itemId": "sticker/underline",
+  "name": {
+    "en": "Underline",
+    "es": "Subrayado",
+    "ja": "二重下線",
+    "ko": "밑줄",
+    "zh-CN": "双下划线"
+  },
+  "about": "Two yellow marker underlines. For stressing a word or a number.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "underline",
+    "highlight",
+    "handdrawn"
+  ],
+  "durationMs": 3000,
+  "files": [
+    "files/sticker.html",
+    "files/sticker.png",
+    "saved.json"
+  ]
+}

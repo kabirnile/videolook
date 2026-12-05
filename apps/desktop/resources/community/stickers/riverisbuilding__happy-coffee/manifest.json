@@ -1,0 +1,27 @@
+{
+  "id": "riverisbuilding/happy-coffee",
+  "category": "stickers",
+  "pack": "riverisbuilding/stickers",
+  "itemId": "sticker/happy-coffee",
+  "name": {
+    "en": "Happy Coffee",
+    "es": "Café feliz",
+    "ja": "ハッピーコーヒー",
+    "ko": "행복한 커피",
+    "zh-CN": "开心咖啡"
+  },
+  "about": "A steaming coffee cup with a happy face. For mornings, cafés and breaks.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "coffee",
+    "morning",
+    "cute"
+  ],
+  "durationMs": 3000,
+  "files": [
+    "files/sticker.html",
+    "files/sticker.png",
+    "saved.json"
+  ]
+}

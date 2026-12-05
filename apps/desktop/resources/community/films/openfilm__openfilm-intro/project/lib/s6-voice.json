@@ -1,0 +1,56 @@
+{
+  "about": "S6's voice (assets/audio/vo/l6-en1.mp3) cut at its pauses and laid out so what happens between has room: each line's place in s6.html (at, s) and its part of the file (from, to). film.html's l6-* voice clips, s6.html, lib/s6-plan.json (by hand) and s6-sound.py read this.",
+  "src": "assets/audio/vo/l6-en1.mp3",
+  "vtt": "assets/audio/vo/l6-en1.vtt",
+  "duration": 21.0143,
+  "lines": [
+    {
+      "at": 0.35,
+      "from": 0,
+      "to": 1.61,
+      "says": "Getting started is easy."
+    },
+    {
+      "at": 2.11,
+      "from": 1.61,
+      "to": 3.87,
+      "says": "Paste this one line into your agent,"
+    },
+    {
+      "at": 4.52,
+      "from": 3.87,
+      "to": 5.67,
+      "says": "then tell it what video you want."
+    },
+    {
+      "at": 6.62,
+      "from": 5.67,
+      "to": 7.74,
+      "says": "The editor opens by itself,"
+    },
+    {
+      "at": 8.84,
+      "from": 7.74,
+      "to": 9.92,
+      "says": "and the film builds, piece by piece."
+    },
+    {
+      "at": 11.17,
+      "from": 9.92,
+      "to": 12.45,
+      "says": "Change your mind? Stop it anytime,"
+    },
+    {
+      "at": 14.01,
+      "from": 12.45,
+      "to": 14.48,
+      "says": "or jump in and edit it yourself."
+    },
+    {
+      "at": 16.46,
+      "from": 14.48,
+      "to": 18.56,
+      "says": "When you're done, export any format, or the whole project."
+    }
+  ]
+}

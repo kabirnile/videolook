@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-fx-pitchtick-2-0-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-fx-pitchtick-2-0-whapper808",
+  "name": {
+    "en": "FX ( pitchtick 2.0 ) @whapper808",
+    "zh-CN": "FX ( pitchtick 2.0 ) @whapper808",
+    "ja": "FX ( pitchtick 2.0 ) @whapper808",
+    "ko": "FX ( pitchtick 2.0 ) @whapper808",
+    "es": "FX ( pitchtick 2.0 ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 2556,
+  "files": [
+    "community-sound-ganda-fx-pitchtick-2-0-whapper808.m4a",
+    "waves/community-sound-ganda-fx-pitchtick-2-0-whapper808.png"
+  ]
+}

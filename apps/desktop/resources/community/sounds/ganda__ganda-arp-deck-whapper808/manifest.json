@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-arp-deck-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-arp-deck-whapper808",
+  "name": {
+    "en": "Arp ( deck ) @whapper808",
+    "zh-CN": "Arp ( deck ) @whapper808",
+    "ja": "Arp ( deck ) @whapper808",
+    "ko": "Arp ( deck ) @whapper808",
+    "es": "Arp ( deck ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 13714,
+  "files": [
+    "community-sound-ganda-arp-deck-whapper808.m4a",
+    "waves/community-sound-ganda-arp-deck-whapper808.png"
+  ]
+}

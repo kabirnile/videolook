@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/busybody",
+  "category": "music",
+  "pack": "riverisbuilding/music",
+  "itemId": "music/busybody",
+  "name": {
+    "en": "Busybody",
+    "es": "Entrometido",
+    "ja": "おせっかい",
+    "ko": "참견쟁이",
+    "zh-CN": "忙忙碌碌"
+  },
+  "about": "A playful, sneaky comedy track for funny and mischievous moments.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "comedy",
+    "playful",
+    "quirky"
+  ],
+  "durationMs": 86200,
+  "files": [
+    "community-music-busybody.m4a",
+    "waves/community-music-busybody.png"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/click",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/click",
+  "name": {
+    "en": "Click",
+    "es": "Clic",
+    "ja": "クリック",
+    "ko": "클릭",
+    "zh-CN": "点击"
+  },
+  "about": "A clean click for a button, a cursor or a menu on screen.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "click",
+    "ui",
+    "button"
+  ],
+  "durationMs": 11,
+  "files": [
+    "community-sound-click.m4a",
+    "waves/community-sound-click.png"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/boom-trailer",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/boom-trailer",
+  "name": {
+    "en": "Trailer Boom",
+    "es": "Golpe de tráiler",
+    "ja": "トレーラーブーム",
+    "ko": "트레일러 붐",
+    "zh-CN": "预告片重击"
+  },
+  "about": "A deep trailer boom for a title, a reveal or the end of a riser.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "boom",
+    "impact",
+    "trailer"
+  ],
+  "durationMs": 5200,
+  "files": [
+    "community-sound-boom-trailer.m4a",
+    "waves/community-sound-boom-trailer.png"
+  ]
+}

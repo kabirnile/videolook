@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/birds-morning",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/birds-morning",
+  "name": {
+    "en": "Morning Birds",
+    "es": "Pájaros al amanecer",
+    "ja": "朝の鳥",
+    "ko": "아침 새소리",
+    "zh-CN": "清晨鸟鸣"
+  },
+  "about": "Birds waking at dawn, for a morning, a garden or a fresh start.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "ambience",
+    "birds",
+    "morning"
+  ],
+  "durationMs": 150000,
+  "files": [
+    "community-sound-birds-morning.m4a",
+    "waves/community-sound-birds-morning.png"
+  ]
+}

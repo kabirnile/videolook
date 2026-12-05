@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/glass-tap",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/glass-tap",
+  "name": {
+    "en": "Glass Tap",
+    "es": "Toque de cristal",
+    "ja": "グラスタップ",
+    "ko": "유리 톡",
+    "zh-CN": "玻璃轻响"
+  },
+  "about": "A light glassy tap for a sparkle or a small highlight.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "glass",
+    "tap",
+    "highlight"
+  ],
+  "durationMs": 129,
+  "files": [
+    "community-sound-glass-tap.m4a",
+    "waves/community-sound-glass-tap.png"
+  ]
+}

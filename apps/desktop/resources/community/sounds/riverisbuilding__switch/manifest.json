@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/switch",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/switch",
+  "name": {
+    "en": "Switch",
+    "es": "Interruptor",
+    "ja": "スイッチ",
+    "ko": "스위치",
+    "zh-CN": "开关"
+  },
+  "about": "A switch click for turning something on or off.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "switch",
+    "toggle",
+    "ui"
+  ],
+  "durationMs": 503,
+  "files": [
+    "community-sound-switch.m4a",
+    "waves/community-sound-switch.png"
+  ]
+}

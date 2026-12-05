@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/drop",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/drop",
+  "name": {
+    "en": "Drop",
+    "es": "Caída",
+    "ja": "ドロップ",
+    "ko": "떨어짐",
+    "zh-CN": "落下"
+  },
+  "about": "A soft drop for an item landing or text settling in.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "drop",
+    "ui",
+    "pop"
+  ],
+  "durationMs": 201,
+  "files": [
+    "community-sound-drop.m4a",
+    "waves/community-sound-drop.png"
+  ]
+}

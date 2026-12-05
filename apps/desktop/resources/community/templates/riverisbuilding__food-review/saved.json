@@ -1,0 +1,226 @@
+{
+  "version": 2,
+  "kind": "group",
+  "clips": [
+    {
+      "track": 0,
+      "at": 0.3,
+      "clip": {
+        "src": "menu-title.html",
+        "time": [
+          0,
+          2.6
+        ],
+        "size": {
+          "w": 1400,
+          "h": 900
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.5,\"y\":0.5,\"fit\":0.72}",
+          "data-props": "[{\"name\":\"Title\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Subtitle\",\"type\":\"text\",\"at\":\".t2\"},{\"name\":\"Episode\",\"type\":\"text\",\"at\":\".t3\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "Tasting Notes"
+          },
+          {
+            "at": ".t2",
+            "text": "RAMEN NIGHT"
+          },
+          {
+            "at": ".t3",
+            "text": "EP. 08"
+          }
+        ]
+      }
+    },
+    {
+      "track": 0,
+      "at": 3.3,
+      "clip": {
+        "src": "rating.html",
+        "time": [
+          0,
+          2
+        ],
+        "size": {
+          "w": 1300,
+          "h": 420
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.3,\"y\":0.8,\"fit\":0.3}",
+          "data-props": "[{\"name\":\"Dish\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Price\",\"type\":\"text\",\"at\":\".t2\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "Tonkotsu Ramen"
+          },
+          {
+            "at": ".t2",
+            "text": "$14"
+          }
+        ]
+      }
+    },
+    {
+      "track": 0,
+      "at": 6,
+      "clip": {
+        "src": "badge.html",
+        "time": [
+          0,
+          1.8
+        ],
+        "size": {
+          "w": 600,
+          "h": 600
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.78,\"y\":0.32,\"fit\":0.48}",
+          "data-props": "[{\"name\":\"Badge\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Note\",\"type\":\"text\",\"at\":\".t2\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "MUST TRY"
+          },
+          {
+            "at": ".t2",
+            "text": "open till 2 am"
+          }
+        ]
+      }
+    },
+    {
+      "track": 0,
+      "at": 8.4,
+      "clip": {
+        "src": "verdict.html",
+        "time": [
+          0,
+          2.6
+        ],
+        "size": {
+          "w": 1400,
+          "h": 800
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.5,\"y\":0.5,\"fit\":0.62}",
+          "data-props": "[{\"name\":\"Score\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Review\",\"type\":\"text\",\"at\":\".t2\"},{\"name\":\"Label\",\"type\":\"text\",\"at\":\".t3\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "9.2"
+          },
+          {
+            "at": ".t2",
+            "text": "Worth the queue."
+          },
+          {
+            "at": ".t3",
+            "text": "VERDICT"
+          },
+          {
+            "fade": [
+              0,
+              0.4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 2.6,
+      "clip": {
+        "src": "circle-wipe.html",
+        "time": [
+          0,
+          0.8
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 5.2,
+      "clip": {
+        "src": "circle-wipe.html",
+        "time": [
+          0,
+          0.8
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 7.8,
+      "clip": {
+        "src": "circle-wipe.html",
+        "time": [
+          0,
+          0.8
+        ]
+      }
+    },
+    {
+      "track": 3,
+      "at": 0,
+      "clip": {
+        "src": "example-1.jpg",
+        "time": [
+          0,
+          3
+        ],
+        "style": "object-fit: cover"
+      }
+    },
+    {
+      "track": 3,
+      "at": 3,
+      "clip": {
+        "src": "example-2.jpg",
+        "time": [
+          0,
+          2.6
+        ],
+        "style": "object-fit: cover"
+      }
+    },
+    {
+      "track": 3,
+      "at": 5.6,
+      "clip": {
+        "src": "example-3.jpg",
+        "time": [
+          0,
+          2.6
+        ],
+        "style": "object-fit: cover"
+      }
+    },
+    {
+      "track": 3,
+      "at": 8.2,
+      "clip": {
+        "src": "example-4.jpg",
+        "time": [
+          0,
+          2.8
+        ],
+        "style": "object-fit: cover",
+        "overrides": [
+          {
+            "fade": [
+              0,
+              0.5
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "durationMs": 11000
+}

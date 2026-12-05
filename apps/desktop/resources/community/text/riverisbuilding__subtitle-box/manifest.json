@@ -1,0 +1,23 @@
+{
+  "id": "riverisbuilding/subtitle-box",
+  "category": "text",
+  "pack": "riverisbuilding/word-art",
+  "itemId": "text/subtitle-box",
+  "name": {
+    "en": "Subtitle Bar",
+    "es": "Subtítulo",
+    "ja": "字幕バー",
+    "ko": "자막 바",
+    "zh-CN": "字幕条"
+  },
+  "about": "Clean white words on a translucent dark bar, readable on any picture. For dialogue, interviews and translations.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "subtitle",
+    "caption",
+    "readable"
+  ],
+  "durationMs": 0,
+  "files": []
+}

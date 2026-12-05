@@ -1,0 +1,207 @@
+{
+  "version": 2,
+  "kind": "group",
+  "clips": [
+    {
+      "track": 0,
+      "at": 0.3,
+      "clip": {
+        "src": "save-date.html",
+        "time": [
+          0,
+          3.3
+        ],
+        "size": {
+          "w": 1600,
+          "h": 800
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.5,\"y\":0.5,\"fit\":0.64}",
+          "data-props": "[{\"name\":\"Event\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Line\",\"type\":\"text\",\"at\":\".t2\"},{\"name\":\"Tag\",\"type\":\"text\",\"at\":\".t3\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "Design Night Vol. 4"
+          },
+          {
+            "at": ".t2",
+            "text": "SAVE THE DATE"
+          },
+          {
+            "at": ".t3",
+            "text": "COMMUNITY MEETUP"
+          }
+        ]
+      }
+    },
+    {
+      "track": 0,
+      "at": 4.35,
+      "clip": {
+        "src": "date-block.html",
+        "time": [
+          0,
+          3
+        ],
+        "size": {
+          "w": 800,
+          "h": 900
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.2,\"y\":0.5,\"fit\":0.56}",
+          "data-props": "[{\"name\":\"Day\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Month\",\"type\":\"text\",\"at\":\".t2\"},{\"name\":\"When\",\"type\":\"text\",\"at\":\".t3\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "12"
+          },
+          {
+            "at": ".t2",
+            "text": "DEC"
+          },
+          {
+            "at": ".t3",
+            "text": "FRI · 7 PM"
+          }
+        ]
+      }
+    },
+    {
+      "track": 0,
+      "at": 8.45,
+      "clip": {
+        "src": "cta.html",
+        "time": [
+          0,
+          3.55
+        ],
+        "size": {
+          "w": 1600,
+          "h": 700
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.5,\"y\":0.5,\"fit\":0.56}",
+          "data-props": "[{\"name\":\"Button\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Where\",\"type\":\"text\",\"at\":\".t2\"},{\"name\":\"Line\",\"type\":\"text\",\"at\":\".t3\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "REGISTER NOW"
+          },
+          {
+            "at": ".t2",
+            "text": "link in bio"
+          },
+          {
+            "at": ".t3",
+            "text": "FREE ENTRY · LIMITED SEATS"
+          },
+          {
+            "fade": [
+              0,
+              0.4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 3.6,
+      "clip": {
+        "src": "grid-wipe.html",
+        "time": [
+          0,
+          0.8
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 4.8,
+      "clip": {
+        "src": "info.html",
+        "time": [
+          0,
+          2.5
+        ],
+        "size": {
+          "w": 1400,
+          "h": 420
+        },
+        "attrs": {
+          "data-place": "{\"x\":0.66,\"y\":0.82,\"fit\":0.26}",
+          "data-props": "[{\"name\":\"Venue\",\"type\":\"text\",\"at\":\".t1\"},{\"name\":\"Programme\",\"type\":\"text\",\"at\":\".t2\"}]"
+        },
+        "overrides": [
+          {
+            "at": ".t1",
+            "text": "The Loft · 88 Harbour St"
+          },
+          {
+            "at": ".t2",
+            "text": "Talks · Demos · Drinks"
+          }
+        ]
+      }
+    },
+    {
+      "track": 1,
+      "at": 7.6,
+      "clip": {
+        "src": "grid-wipe.html",
+        "time": [
+          0,
+          0.8
+        ]
+      }
+    },
+    {
+      "track": 3,
+      "at": 0,
+      "clip": {
+        "src": "example-1.jpg",
+        "time": [
+          0,
+          4
+        ],
+        "style": "object-fit: cover"
+      }
+    },
+    {
+      "track": 3,
+      "at": 4,
+      "clip": {
+        "src": "example-2.jpg",
+        "time": [
+          0,
+          4
+        ],
+        "style": "object-fit: cover"
+      }
+    },
+    {
+      "track": 3,
+      "at": 8,
+      "clip": {
+        "src": "example-3.jpg",
+        "time": [
+          0,
+          4
+        ],
+        "style": "object-fit: cover",
+        "overrides": [
+          {
+            "fade": [
+              0,
+              0.5
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "durationMs": 12000
+}

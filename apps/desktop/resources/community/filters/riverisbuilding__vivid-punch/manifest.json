@@ -1,0 +1,25 @@
+{
+  "id": "riverisbuilding/vivid-punch",
+  "category": "filters",
+  "pack": "riverisbuilding/filters",
+  "itemId": "filter/vivid-punch",
+  "name": {
+    "en": "Vivid Punch",
+    "es": "Vívido",
+    "ja": "ビビッドパンチ",
+    "ko": "비비드 펀치",
+    "zh-CN": "浓郁鲜艳"
+  },
+  "about": "Rich colour and punchy contrast that jumps off the screen. For ads, sport and food.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "vivid",
+    "saturated",
+    "punchy"
+  ],
+  "durationMs": 0,
+  "files": [
+    "sample.jpg"
+  ]
+}

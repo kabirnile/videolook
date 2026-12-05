@@ -1,0 +1,27 @@
+{
+  "id": "riverisbuilding/thumbs-up",
+  "category": "stickers",
+  "pack": "riverisbuilding/stickers",
+  "itemId": "sticker/thumbs-up",
+  "name": {
+    "en": "Thumbs Up",
+    "es": "Pulgar arriba",
+    "ja": "いいね",
+    "ko": "엄지 척",
+    "zh-CN": "点赞"
+  },
+  "about": "A chunky cartoon thumbs-up. For approval, tips and a job well done.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "like",
+    "approve",
+    "hand"
+  ],
+  "durationMs": 3000,
+  "files": [
+    "files/sticker.html",
+    "files/sticker.png",
+    "saved.json"
+  ]
+}

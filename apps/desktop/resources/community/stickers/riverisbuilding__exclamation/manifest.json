@@ -1,0 +1,27 @@
+{
+  "id": "riverisbuilding/exclamation",
+  "category": "stickers",
+  "pack": "riverisbuilding/stickers",
+  "itemId": "sticker/exclamation",
+  "name": {
+    "en": "Exclamation",
+    "es": "Exclamación",
+    "ja": "びっくりマーク",
+    "ko": "느낌표",
+    "zh-CN": "感叹号"
+  },
+  "about": "A bold red exclamation mark. For surprises, warnings and must-knows.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "exclamation",
+    "alert",
+    "handdrawn"
+  ],
+  "durationMs": 3000,
+  "files": [
+    "files/sticker.html",
+    "files/sticker.png",
+    "saved.json"
+  ]
+}

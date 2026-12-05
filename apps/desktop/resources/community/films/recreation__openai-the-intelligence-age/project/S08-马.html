@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S08 马</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S08 马（原片 351–431 帧，3.4 秒）：马。炸开的碎块落在粗屏上，镜头拉远：一匹马和骑手奔跑，马群在后面越来越多，
+// 扬起的尘土变成山丘。
+// 技法：
+//   素材过网 cells('data/S08-horses.png') + halftoneCurve()：马群和尘土是像素动画，按屏的分辨率存，每个点一个明暗，
+//            经网点曲线变回点的大小（马 r 13，尘土 r 8.5）
+//   拉远     屏的间距 89.8 → 30，9 帧，每步约是上一步的 0.8–0.9；开头纵向比横向大（105.7 对 89.8），点从 r 33 缩到 13；
+//            之后屏固定在 30 px，从画面角起。用的是素材布局里逐帧量的间距和相位：PULLBACK 的间距只到 0.1 px，
+//            只换间距差就多到 0.46；纵向怎么收回它也没写，按横向的比例收回差多到 2.3
+//   软边     stage().soft(0.7)
+import { stage, dots, frameOf, clamp, INK, PAPER } from './lib/core.js';
+import { cells, halftoneCurve } from './lib/footage.js';
+
+const toDot = halftoneCurve();
+const s = stage();
+let herd;
+const ready = cells('data/S08-horses.png').then((c) => { herd = c; });
+
+window.film = {
+  duration: 81 / 24,
+  ready,
+  frame(t) {
+    const k = clamp(frameOf(t), 0, 80), ctx = s.begin(PAPER), f = herd.frame(k), out = [];
+    for (const [x, y, v] of f.dots()) if (v >= 0.002) out.push([x, y, toDot(v) * f.s]);
+    s.soft(0.7);
+    dots(ctx, out, INK);
+    s.soft(0);
+  },
+};
+</script>
+</body>
+</html>

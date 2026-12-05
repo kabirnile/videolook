@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S01 点</title>
+<link rel="stylesheet" href="lib/page.css">
+</head>
+<body>
+<canvas></canvas>
+<script type="module">
+// S01 点（原片 0–95 帧，0–4 秒）：白底正中一个黑点。
+// 技法：
+//   呼吸    BREATH：Ø180 停 2 帧，ease.breathe 胀到 Ø280，ease.contract 缩回 Ø176（keys）
+//   弹开颤动 QUIVER：3 帧弹到 Ø295，之后每帧一个直径，在 266–295 之间
+//   出芽    最后一帧右边冒出一个芽：两颗融在一起的球（goo），分裂（S02）从这里接着走
+import { stage, keys, dots, frameOf, INK, PAPER } from './lib/core.js';
+import { goo } from './lib/goo.js';
+import { BREATH, QUIVER } from './lib/presets.js';
+
+// 第 95 帧的芽：[x, y, r, 顺向拉伸, 横向, 角度]
+const BUD = [[1000.33, 546.19, 63.91, 1.342, 0.745, -0.008], [936.22, 547.57, 97.18, 0.929, 1.076, -0.011]];
+
+const s = stage();
+window.film = {
+  duration: 4,
+  frame(t) {
+    const k = frameOf(t), ctx = s.begin(PAPER);
+    if (k >= 95) return goo(ctx, BUD.map(([x, y, r, sx, sy, rot]) => ({ x, y, r, sx, sy, rot })), INK);
+    const d = k < 50 ? keys(BREATH, t) : QUIVER[k - 50];
+    dots(ctx, [[960, k < 50 ? 540 : 540.9, d / 2]], INK);
+  },
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "id": "riverisbuilding/champagne-cork",
+  "category": "sounds",
+  "pack": "riverisbuilding/sounds",
+  "itemId": "sound/champagne-cork",
+  "name": {
+    "en": "Champagne Cork",
+    "es": "Corcho de champán",
+    "ja": "シャンパンの栓",
+    "ko": "샴페인 코르크",
+    "zh-CN": "香槟开瓶"
+  },
+  "about": "A champagne cork popping, for a celebration or good news.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "cork",
+    "pop",
+    "celebration"
+  ],
+  "durationMs": 2632,
+  "files": [
+    "community-sound-champagne-cork.m4a",
+    "waves/community-sound-champagne-cork.png"
+  ]
+}

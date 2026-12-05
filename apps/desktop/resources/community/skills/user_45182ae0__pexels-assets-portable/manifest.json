@@ -1,0 +1,116 @@
+{
+  "id": "user_45182ae0/pexels-assets-portable",
+  "category": "skills",
+  "kind": "skill",
+  "name": "pexels-assets-portable",
+  "owner": "user_45182ae0",
+  "version": "1.2.0",
+  "commit": "0b78eeab83aab565057c91dcef75642551a2e9e7",
+  "files": [
+    {
+      "path": "README.md",
+      "size": 6867,
+      "sha256": "6951871851a743cab25aa2732ebabd0d3c298b8759f82fe8742c24c931215a45"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 8906,
+      "sha256": "a12567de5111caaaf76dc78eb0995cfdace2c658193995049729c85a3f1ab2d9"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 322,
+      "sha256": "d7b6e23083fe765d405ebc6dbfab67c27897f191252610f6cce9b6dfe13f487a"
+    },
+    {
+      "path": "openfilm.json",
+      "size": 3709,
+      "sha256": "83000be001bd7f28c25e3cfc582a188871113f33e32e5cb74ec235b8a399c451"
+    },
+    {
+      "path": "references/annotation-rules.md",
+      "size": 4816,
+      "sha256": "91f2f7b52bff0b1ceaedd00ce75143a78ca55c69a9fe8b4b17f90667771e9312"
+    },
+    {
+      "path": "references/api-notes.md",
+      "size": 2161,
+      "sha256": "fc6853128fe24ea4a64b5d4a0f59c17cede3ffab37c3df3a3cccdb0163b9a2c7"
+    },
+    {
+      "path": "references/local-library.md",
+      "size": 4487,
+      "sha256": "f46f2812676f4f30d64a587fbc32300cd6259b4e7d7b913fa9c4f05542096e28"
+    },
+    {
+      "path": "references/portability.md",
+      "size": 4380,
+      "sha256": "55bf0cd018446b6a2e41046c7f979cff37a3ba5109c5c13d263b0d8e30b00d9e"
+    },
+    {
+      "path": "references/search-confirmation.md",
+      "size": 2181,
+      "sha256": "00e079b1a4c59099d3ef0425cb5237ca27fc372c52b368b8ba68cba695035e39"
+    },
+    {
+      "path": "references/search-order.md",
+      "size": 2558,
+      "sha256": "deddc2b727d353f99af6fabd12ebff10dc9bbbc9bc5475c92ee1b10a13e51f7e"
+    },
+    {
+      "path": "references/usage.md",
+      "size": 5876,
+      "sha256": "26f10165fc749a79eb298013731177b24ffc9ecb524549131851df7842fc6d47"
+    },
+    {
+      "path": "scripts/asset_library.py",
+      "size": 21522,
+      "sha256": "bc893a7ed17792fa894ea54eaf3161fb6d9b43083f0dec3f94cb317e1d6acbef"
+    },
+    {
+      "path": "scripts/pexels_assets.py",
+      "size": 50155,
+      "sha256": "579fec6706a5fdab19e66891514e6d6b21bccd1176122fc47f122f37f96b47a2"
+    },
+    {
+      "path": "scripts/portable_paths.py",
+      "size": 5163,
+      "sha256": "4b99babf0b08b02086d9d77914fe53bf2bb186d940d433de9e21737c186bce49"
+    },
+    {
+      "path": "scripts/safe_http.py",
+      "size": 2793,
+      "sha256": "aa9e611fca3aba7d9da0dd540d0929abeb5ff4c759e213606f90346baf13465e"
+    },
+    {
+      "path": "scripts/search_consent.py",
+      "size": 2196,
+      "sha256": "8419ab55d81e115cce9fcbab59d0dc362ff94a6e492c6b9bf2fd507ca4c3a1a5"
+    },
+    {
+      "path": "scripts/search_preference.py",
+      "size": 848,
+      "sha256": "1ef64e8994fdb9f23acc1f5eb4f79cbf69c5508388dc4883aa1ed6fa560b347a"
+    },
+    {
+      "path": "tests/test_domain_declarations.py",
+      "size": 1643,
+      "sha256": "6dd783a8a537a14bc5e203862c517ad92651528aef1390439454167278891ea3"
+    },
+    {
+      "path": "tests/test_gallery_local_only.py",
+      "size": 4503,
+      "sha256": "1a8e487f1d2cac1d30c57e1558ce4cb05df4aeb132cb98f4f636a7ca6af557bf"
+    },
+    {
+      "path": "tests/test_search_order.py",
+      "size": 4057,
+      "sha256": "35bcf3551b555d15c648ee5efd664c9544d4d2d5fb79c7407b14d0058e227510"
+    },
+    {
+      "path": "tests/test_security_review.py",
+      "size": 9451,
+      "sha256": "27c365e829b23e4a93b379abda59c51f2f918163149ba585f652b67379624e2e"
+    }
+  ]
+}

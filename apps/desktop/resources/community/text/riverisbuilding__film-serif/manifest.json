@@ -1,0 +1,23 @@
+{
+  "id": "riverisbuilding/film-serif",
+  "category": "text",
+  "pack": "riverisbuilding/word-art",
+  "itemId": "text/film-serif",
+  "name": {
+    "en": "Film Title",
+    "es": "Título de cine",
+    "ja": "映画タイトル",
+    "ko": "영화 타이틀",
+    "zh-CN": "电影片名"
+  },
+  "about": "Wide-spaced serif title in warm white with a soft shadow. For film openings, chapter cards and documentaries.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "cinematic",
+    "serif",
+    "title"
+  ],
+  "durationMs": 0,
+  "files": []
+}

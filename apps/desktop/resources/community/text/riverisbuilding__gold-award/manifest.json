@@ -1,0 +1,23 @@
+{
+  "id": "riverisbuilding/gold-award",
+  "category": "text",
+  "pack": "riverisbuilding/word-art",
+  "itemId": "text/gold-award",
+  "name": {
+    "en": "Gold Award",
+    "es": "Oro",
+    "ja": "ゴールドアワード",
+    "ko": "골드 어워드",
+    "zh-CN": "金色奖杯字"
+  },
+  "about": "Gold gradient letters with a dark brown outline and soft shadow. For winners, rankings and big announcements.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "gold",
+    "award",
+    "title"
+  ],
+  "durationMs": 0,
+  "files": []
+}

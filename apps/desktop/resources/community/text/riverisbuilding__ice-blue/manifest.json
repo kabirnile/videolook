@@ -1,0 +1,23 @@
+{
+  "id": "riverisbuilding/ice-blue",
+  "category": "text",
+  "pack": "riverisbuilding/word-art",
+  "itemId": "text/ice-blue",
+  "name": {
+    "en": "Ice Cool",
+    "es": "Hielo",
+    "ja": "アイスクール",
+    "ko": "아이스 쿨",
+    "zh-CN": "冰蓝花字"
+  },
+  "about": "Icy white-to-blue fill with a deep navy outline. For cool, calm or chilly moments and tech reveals.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "variety",
+    "cool",
+    "blue"
+  ],
+  "durationMs": 0,
+  "files": []
+}

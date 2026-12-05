@@ -1,0 +1,27 @@
+{
+  "id": "riverisbuilding/arrow-curve",
+  "category": "stickers",
+  "pack": "riverisbuilding/stickers",
+  "itemId": "sticker/arrow-curve",
+  "name": {
+    "en": "Curved Arrow",
+    "es": "Flecha curva",
+    "ja": "手描き矢印",
+    "ko": "손그림 화살표",
+    "zh-CN": "手绘弯箭头"
+  },
+  "about": "A red hand-drawn arrow curving toward its point. For pointing things out.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "arrow",
+    "handdrawn",
+    "point"
+  ],
+  "durationMs": 3000,
+  "files": [
+    "files/sticker.html",
+    "files/sticker.png",
+    "saved.json"
+  ]
+}

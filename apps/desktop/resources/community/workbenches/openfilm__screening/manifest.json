@@ -1,0 +1,8 @@
+{
+  "id": "openfilm/screening",
+  "category": "workbenches",
+  "title": "Screening",
+  "description": "Watch the film, point at what to change and say it. No editing skills needed.",
+  "author": "Deducia Inc.",
+  "builtin": true
+}

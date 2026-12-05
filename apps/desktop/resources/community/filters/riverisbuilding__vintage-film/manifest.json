@@ -1,0 +1,25 @@
+{
+  "id": "riverisbuilding/vintage-film",
+  "category": "filters",
+  "pack": "riverisbuilding/filters",
+  "itemId": "filter/vintage-film",
+  "name": {
+    "en": "Vintage Film",
+    "es": "Película antigua",
+    "ja": "ヴィンテージフィルム",
+    "ko": "빈티지 필름",
+    "zh-CN": "复古胶片"
+  },
+  "about": "Faded warm highlights with greenish shadows, like old colour stock. For memories and retro edits.",
+  "by": "riverisbuilding",
+  "license": "CC0-1.0",
+  "tags": [
+    "vintage",
+    "film",
+    "retro"
+  ],
+  "durationMs": 0,
+  "files": [
+    "sample.jpg"
+  ]
+}

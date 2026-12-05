@@ -1,0 +1,22 @@
+{
+  "id": "ganda/ganda-synth-wlr-whapper808",
+  "category": "sounds",
+  "pack": "ganda/ganda-hiphop-sounds-and-effects",
+  "itemId": "sound/ganda-synth-wlr-whapper808",
+  "name": {
+    "en": "Synth ( wlr ) @whapper808",
+    "zh-CN": "Synth ( wlr ) @whapper808",
+    "ja": "Synth ( wlr ) @whapper808",
+    "ko": "Synth ( wlr ) @whapper808",
+    "es": "Synth ( wlr ) @whapper808"
+  },
+  "about": "assortment of FX and sounds to mix into videos",
+  "by": "ganda",
+  "license": "CC0-1.0",
+  "tags": [],
+  "durationMs": 3983,
+  "files": [
+    "community-sound-ganda-synth-wlr-whapper808.m4a",
+    "waves/community-sound-ganda-synth-wlr-whapper808.png"
+  ]
+}
